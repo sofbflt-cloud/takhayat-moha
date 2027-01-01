@@ -1,0 +1,55 @@
+{
+  "name": "tekhyat-n11",
+  "productName": "TEKHYAT N11",
+  "version": "1.3.0",
+  "description": "TEKHYAT N11",
+  "author": "TEKHYAT N11",
+  "main": "main.cjs",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/features/*.test.mjs",
+    "patch:build": "node scripts/patch-build.mjs",
+    "verify": "node scripts/verify-build.mjs",
+    "check:release": "node scripts/check-release-inputs.mjs",
+    "build:dir": "npm run check:release && npm run patch:build && npm run verify && electron-builder --dir --x64",
+    "build:win": "npm run check:release && npm run patch:build && npm run verify && electron-builder --win nsis --x64",
+    "build": "npm test && npm run verify && npm run build:win"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.1"
+  },
+  "build": {
+    "appId": "dz.tekhyat.n11",
+    "productName": "TEKHYAT N11",
+    "asar": true,
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "**/*",
+      "!release/**",
+      "!dist/**",
+      "!.git/**",
+      "!node_modules/.cache/**"
+    ],
+    "win": {
+      "icon": "icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "TEKHYAT N11"
+    },
+    "artifactName": "${productName}-${version}-${os}-${arch}.${ext}"
+  }
+}
