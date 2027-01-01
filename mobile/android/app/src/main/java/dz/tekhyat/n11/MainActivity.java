@@ -1,0 +1,398 @@
+package dz.tekhyat.n11;
+
+import android.annotation.SuppressLint;
+import android.app.AlertDialog;
+import android.content.ActivityNotFoundException;
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.content.Context;
+import android.content.Intent;
+import android.graphics.Color;
+import android.net.Uri;
+import android.os.Build;
+import android.os.Bundle;
+import android.util.Log;
+import android.view.View;
+import android.view.WindowInsets;
+import android.view.WindowInsetsController;
+import android.view.WindowManager;
+import android.webkit.ConsoleMessage;
+import android.webkit.JavascriptInterface;
+import android.webkit.WebChromeClient;
+import android.webkit.WebResourceRequest;
+import android.webkit.WebResourceResponse;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
+import android.widget.EditText;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.webkit.WebViewAssetLoader;
+import androidx.webkit.WebViewClientCompat;
+
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
+import java.util.HashMap;
+import java.util.Locale;
+import java.util.Map;
+
+public final class MainActivity extends android.app.Activity {
+    private static final String TAG = "TekhyatMobile";
+    private static final String ACCESS_CODE = "ESSS0122";
+    private static final String PREF_ACTIVE = "activated";
+    private static final String ASSET_HOST = "appassets.androidplatform.net";
+    private static final String GAME_URL = "https://" + ASSET_HOST + "/assets/game/index.html";
+    private static final String TELEGRAM_URL = "https://t.me/tekhyatN11";
+
+    private WebView webView;
+    private boolean pageLoaded;
+
+    @SuppressLint({"SetJavaScriptEnabled", "JavascriptInterface"})
+    @Override
+    protected void onCreate(@Nullable Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        getWindow().setStatusBarColor(Color.rgb(16, 24, 31));
+        getWindow().setNavigationBarColor(Color.rgb(16, 24, 31));
+        getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        applyImmersiveMode();
+
+        webView = new WebView(this);
+        webView.setBackgroundColor(Color.rgb(16, 24, 31));
+        webView.setOverScrollMode(View.OVER_SCROLL_NEVER);
+        webView.setVerticalScrollBarEnabled(false);
+        webView.setHorizontalScrollBarEnabled(false);
+        webView.setLayerType(View.LAYER_TYPE_HARDWARE, null);
+
+        WebView.setWebContentsDebuggingEnabled(BuildConfig.DEBUG);
+        webView.getSettings().setJavaScriptEnabled(true);
+        webView.getSettings().setDomStorageEnabled(true);
+        webView.getSettings().setDatabaseEnabled(true);
+        webView.getSettings().setLoadsImagesAutomatically(true);
+        webView.getSettings().setMediaPlaybackRequiresUserGesture(false);
+        webView.getSettings().setSupportZoom(false);
+        webView.getSettings().setBuiltInZoomControls(false);
+        webView.getSettings().setDisplayZoomControls(false);
+        webView.getSettings().setAllowFileAccess(false);
+        webView.getSettings().setAllowContentAccess(false);
+        webView.getSettings().setJavaScriptCanOpenWindowsAutomatically(false);
+        webView.getSettings().setSupportMultipleWindows(false);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            webView.getSettings().setSafeBrowsingEnabled(true);
+        }
+
+        webView.addJavascriptInterface(new AndroidBridge(), "TekhyatAndroid");
+
+        WebViewAssetLoader assetLoader = new WebViewAssetLoader.Builder()
+                .setDomain(ASSET_HOST)
+                .addPathHandler("/assets/", new GameAssetsHandler(getAssets()))
+                .build();
+
+        webView.setWebViewClient(new WebViewClientCompat() {
+            @Nullable
+            @Override
+            public WebResourceResponse shouldInterceptRequest(
+                    @NonNull WebView view,
+                    @NonNull WebResourceRequest request
+            ) {
+                Uri uri = request.getUrl();
+                if (!ASSET_HOST.equalsIgnoreCase(uri.getHost())) {
+                    return blockedResponse();
+                }
+                return assetLoader.shouldInterceptRequest(uri);
+            }
+
+            @Override
+            public boolean shouldOverrideUrlLoading(
+                    @NonNull WebView view,
+                    @NonNull WebResourceRequest request
+            ) {
+                Uri uri = request.getUrl();
+                if ("https".equalsIgnoreCase(uri.getScheme())
+                        && !ASSET_HOST.equalsIgnoreCase(uri.getHost())) {
+                    openExternal(uri);
+                    return true;
+                }
+                return !ASSET_HOST.equalsIgnoreCase(uri.getHost());
+            }
+
+            @Override
+            public void onPageFinished(WebView view, String url) {
+                super.onPageFinished(view, url);
+                pageLoaded = true;
+            }
+        });
+
+        webView.setWebChromeClient(new WebChromeClient() {
+            @Override
+            public boolean onConsoleMessage(ConsoleMessage message) {
+                int priority = message.messageLevel() == ConsoleMessage.MessageLevel.ERROR
+                        ? Log.ERROR : Log.DEBUG;
+                Log.println(priority, TAG,
+                        message.message() + " @ " + message.sourceId() + ":" + message.lineNumber());
+                return true;
+            }
+        });
+
+        setContentView(webView);
+        if (getPreferences(Context.MODE_PRIVATE).getBoolean(PREF_ACTIVE, false)) {
+            loadGame();
+        } else {
+            showActivationDialog();
+        }
+    }
+
+    private void loadGame() {
+        pageLoaded = false;
+        webView.loadUrl(GAME_URL);
+    }
+
+    private void showActivationDialog() {
+        EditText input = new EditText(this);
+        input.setSingleLine(true);
+        input.setHint("رمز التفعيل");
+        input.setTextColor(Color.WHITE);
+        input.setHintTextColor(0xFF9AA6AF);
+        input.setAllCaps(true);
+        input.setPadding(36, 24, 36, 24);
+
+        LinearLayout container = new LinearLayout(this);
+        container.setOrientation(LinearLayout.VERTICAL);
+        container.setPadding(44, 12, 44, 4);
+
+        TextView message = new TextView(this);
+        message.setText("أدخل رمز التفعيل الذي تستخدمه في نسخة TEKHYAT N11.");
+        message.setTextColor(Color.WHITE);
+        message.setPadding(0, 4, 0, 14);
+        container.addView(message);
+        container.addView(input);
+
+        AlertDialog dialog = new AlertDialog.Builder(this)
+                .setTitle("TEKHYAT N11")
+                .setView(container)
+                .setCancelable(false)
+                .setPositiveButton("تفعيل", null)
+                .setNegativeButton("خروج", (d, which) -> finish())
+                .create();
+
+        dialog.setOnShowListener(ignored ->
+                dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
+                    if (ACCESS_CODE.equals(normalize(input.getText().toString()))) {
+                        getPreferences(Context.MODE_PRIVATE).edit()
+                                .putBoolean(PREF_ACTIVE, true).apply();
+                        dialog.dismiss();
+                        loadGame();
+                    } else {
+                        input.setError("رمز التفعيل غير صحيح");
+                    }
+                }));
+
+        dialog.show();
+        if (dialog.getWindow() != null) {
+            dialog.getWindow().setBackgroundDrawableResource(android.R.color.background_dark);
+        }
+    }
+
+    private static String normalize(String value) {
+        return value == null ? ""
+                : value.toUpperCase(Locale.ROOT).replaceAll("[\\s-]", "");
+    }
+
+    private void applyImmersiveMode() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            WindowInsetsController controller = getWindow().getInsetsController();
+            if (controller != null) {
+                controller.hide(WindowInsets.Type.statusBars() | WindowInsets.Type.navigationBars());
+                controller.setSystemBarsBehavior(
+                        WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
+            }
+        } else {
+            getWindow().getDecorView().setSystemUiVisibility(
+                    View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
+                            | View.SYSTEM_UI_FLAG_FULLSCREEN
+                            | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
+                            | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
+                            | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
+                            | View.SYSTEM_UI_FLAG_LAYOUT_STABLE);
+        }
+    }
+
+    @Override
+    public void onWindowFocusChanged(boolean hasFocus) {
+        super.onWindowFocusChanged(hasFocus);
+        if (hasFocus) applyImmersiveMode();
+    }
+
+    @Override
+    public void onBackPressed() {
+        if (webView != null && pageLoaded) {
+            new AlertDialog.Builder(this)
+                    .setTitle("الخروج من TEKHYAT N11؟")
+                    .setMessage("هل تريد إغلاق اللعبة؟")
+                    .setNegativeButton("متابعة اللعب", (dialog, which) -> dialog.dismiss())
+                    .setPositiveButton("خروج", (dialog, which) -> finish())
+                    .show();
+        } else {
+            super.onBackPressed();
+        }
+    }
+
+    private WebResourceResponse blockedResponse() {
+        return new WebResourceResponse(
+                "text/plain", "UTF-8", 403, "Forbidden", null,
+                new ByteArrayInputStream(new byte[0]));
+    }
+
+    private void openExternal(Uri uri) {
+        try {
+            startActivity(new Intent(Intent.ACTION_VIEW, uri));
+        } catch (ActivityNotFoundException error) {
+            Toast.makeText(this, "لا يوجد تطبيق لفتح هذا الرابط", Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    @Override
+    protected void onPause() {
+        if (webView != null) webView.onPause();
+        super.onPause();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        applyImmersiveMode();
+        if (webView != null) webView.onResume();
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (webView != null) {
+            webView.stopLoading();
+            webView.loadUrl("about:blank");
+            webView.removeJavascriptInterface("TekhyatAndroid");
+            webView.destroy();
+            webView = null;
+        }
+        super.onDestroy();
+    }
+
+    public final class AndroidBridge {
+        @JavascriptInterface
+        public void exitApp() {
+            runOnUiThread(MainActivity.this::finish);
+        }
+
+        @JavascriptInterface
+        public void copyText(String text) {
+            runOnUiThread(() -> {
+                ClipboardManager clipboard =
+                        (ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
+                if (clipboard != null) {
+                    clipboard.setPrimaryClip(ClipData.newPlainText(
+                            "TEKHYAT N11", text == null ? "" : text));
+                }
+            });
+        }
+
+        @JavascriptInterface
+        public void openTelegram() {
+            runOnUiThread(() -> openExternal(Uri.parse(TELEGRAM_URL)));
+        }
+    }
+
+    private static final class GameAssetsHandler implements WebViewAssetLoader.PathHandler {
+        private final android.content.res.AssetManager assets;
+
+        GameAssetsHandler(android.content.res.AssetManager assets) {
+            this.assets = assets;
+        }
+
+        @Nullable
+        @Override
+        public WebResourceResponse handle(@NonNull String path) {
+            String clean = path == null ? "" : path.replace('\\', '/');
+            if (clean.startsWith("/") || clean.contains("..") || clean.isBlank()) return null;
+
+            try {
+                if ("game/index.html".equals(clean)) {
+                    byte[] html = readAll(assets.open(clean));
+                    String source = new String(html, StandardCharsets.UTF_8);
+                    String bridgeScript = "<script src=\"../mobile-bridge.js\"></script>\n";
+                    source = source.replace(
+                            "<script type=\"module\" crossorigin",
+                            bridgeScript + "<script type=\"module\" crossorigin");
+
+                    String csp = "<meta http-equiv=\"Content-Security-Policy\" content=\""
+                            + "default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:; "
+                            + "style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; "
+                            + "media-src 'self' data: blob:; font-src 'self' data:; "
+                            + "connect-src 'self' data: blob:; worker-src 'self' blob:; "
+                            + "object-src 'none'; base-uri 'self'; form-action 'none'\">";
+                    source = source.replace("<head>", "<head>\n" + csp);
+
+                    return new WebResourceResponse(
+                            "text/html", "UTF-8", 200, "OK", headers(),
+                            new ByteArrayInputStream(source.getBytes(StandardCharsets.UTF_8)));
+                }
+
+                String assetPath = "mobile-bridge.js".equals(clean)
+                        ? clean : "game/" + clean;
+                InputStream stream = assets.open(
+                        assetPath, android.content.res.AssetManager.ACCESS_STREAMING);
+                return new WebResourceResponse(
+                        mimeType(clean), encoding(clean), 200, "OK", headers(), stream);
+            } catch (IOException error) {
+                Log.w(TAG, "Asset not found: " + clean, error);
+                return new WebResourceResponse(
+                        "text/plain", "UTF-8", 404, "Not Found", headers(),
+                        new ByteArrayInputStream(new byte[0]));
+            }
+        }
+
+        private static byte[] readAll(InputStream input) throws IOException {
+            try (InputStream in = input; ByteArrayOutputStream out = new ByteArrayOutputStream()) {
+                byte[] buffer = new byte[16 * 1024];
+                int count;
+                while ((count = in.read(buffer)) >= 0) out.write(buffer, 0, count);
+                return out.toByteArray();
+            }
+        }
+
+        private static Map<String, String> headers() {
+            Map<String, String> result = new HashMap<>();
+            result.put("Cache-Control", "no-cache");
+            result.put("X-Content-Type-Options", "nosniff");
+            return result;
+        }
+
+        private static String encoding(String name) {
+            String lower = name.toLowerCase(Locale.ROOT);
+            return lower.endsWith(".html") || lower.endsWith(".js")
+                    || lower.endsWith(".mjs") || lower.endsWith(".css")
+                    || lower.endsWith(".json") ? "UTF-8" : null;
+        }
+
+        private static String mimeType(String name) {
+            String lower = name.toLowerCase(Locale.ROOT);
+            if (lower.endsWith(".html")) return "text/html";
+            if (lower.endsWith(".js") || lower.endsWith(".mjs")) return "text/javascript";
+            if (lower.endsWith(".css")) return "text/css";
+            if (lower.endsWith(".json")) return "application/json";
+            if (lower.endsWith(".wasm")) return "application/wasm";
+            if (lower.endsWith(".flac")) return "audio/flac";
+            if (lower.endsWith(".woff2")) return "font/woff2";
+            if (lower.endsWith(".woff")) return "font/woff";
+            if (lower.endsWith(".jpg") || lower.endsWith(".jpeg")) return "image/jpeg";
+            if (lower.endsWith(".png")) return "image/png";
+            if (lower.endsWith(".webp")) return "image/webp";
+            if (lower.endsWith(".glb")) return "model/gltf-binary";
+            if (lower.endsWith(".svg")) return "image/svg+xml";
+            return "application/octet-stream";
+        }
+    }
+}
