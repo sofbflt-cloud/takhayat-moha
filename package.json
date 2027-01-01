@@ -14,7 +14,9 @@
     "check:release": "node scripts/check-release-inputs.mjs",
     "build:dir": "npm run check:release && npm run patch:build && npm run verify && electron-builder --dir --x64",
     "build:win": "npm run check:release && npm run patch:build && npm run verify && electron-builder --win nsis --x64",
-    "build": "npm test && npm run verify && npm run build:win"
+    "build": "npm test && npm run verify && npm run build:win",
+    "mobile:verify": "node scripts/verify-mobile.mjs",
+    "mobile:build:debug": "npm run mobile:verify && gradle -p mobile/android --no-daemon assembleDebug"
   },
   "devDependencies": {
     "electron": "45.8.2",
@@ -39,7 +41,9 @@
       "target": [
         {
           "target": "nsis",
-          "arch": ["x64"]
+          "arch": [
+            "x64"
+          ]
         }
       ]
     },
