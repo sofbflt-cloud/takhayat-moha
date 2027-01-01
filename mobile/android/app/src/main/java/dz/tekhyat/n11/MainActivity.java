@@ -322,7 +322,7 @@ public final class MainActivity extends android.app.Activity {
                 if ("game/index.html".equals(clean)) {
                     byte[] html = readAll(assets.open(clean));
                     String source = new String(html, StandardCharsets.UTF_8);
-                    String bridgeScript = "<script src=\"../mobile-bridge.js\"></script>\\n";
+                    String bridgeScript = "<script src=\"../mobile-bridge.js\"></script>\n";
                     source = source.replace(
                             "<script type=\"module\" crossorigin",
                             bridgeScript + "<script type=\"module\" crossorigin");
@@ -333,7 +333,7 @@ public final class MainActivity extends android.app.Activity {
                             + "media-src 'self' data: blob:; font-src 'self' data:; "
                             + "connect-src 'self' data: blob:; worker-src 'self' blob:; "
                             + "object-src 'none'; base-uri 'self'; form-action 'none'\">";
-                    source = source.replace("<head>", "<head>\\n" + csp);
+                    source = source.replace("<head>", "<head>\n" + csp);
 
                     return new WebResourceResponse(
                             "text/html", "UTF-8", 200, "OK", headers(),
