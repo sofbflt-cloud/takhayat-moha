@@ -12,11 +12,23 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
+    outputs:
+      has_full_source: ${{ steps.source.outputs.complete }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Detect complete project assets
+        id: source
+        shell: bash
+        run: |
+          if [ -f game/assets/index-BKADp_PW.js ] && [ -f game/map/algiers.bin ] && [ -f main.cjs ] && [ -d game/models/cars ]; then
+            echo "complete=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "complete=false" >> "$GITHUB_OUTPUT"
+            echo "Complete binary project assets are not uploaded to this branch yet."
+          fi
       - name: Unit tests
         if: ${{ hashFiles('test/features/*.test.mjs') != '' }}
         run: npm test
@@ -24,15 +36,12 @@ jobs:
         if: ${{ hashFiles('scripts/verify-build.mjs') != '' }}
         run: npm run verify
       - name: Check release inputs
-        if: ${{ hashFiles('game/assets/index-BKADp_PW.js', 'game/map/algiers.bin', 'main.cjs') != '' }}
+        if: ${{ steps.source.outputs.complete == 'true' }}
         run: npm run check:release
-      - name: Explain pending full-source import
-        if: ${{ hashFiles('game/assets/index-BKADp_PW.js', 'game/map/algiers.bin', 'main.cjs') == '' }}
-        run: echo "Full project assets are not in this branch yet. Run scripts/push-complete-source.ps1 from the extracted project folder to upload them."
 
   windows-installer:
     needs: verify
-    if: ${{ hashFiles('game/assets/index-BKADp_PW.js', 'game/map/algiers.bin', 'game/models/cars/*.glb') != '' }}
+    if: ${{ needs.verify.outputs.has_full_source == 'true' }}
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
