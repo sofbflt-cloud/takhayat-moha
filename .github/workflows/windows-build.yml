@@ -1,0 +1,61 @@
+name: TEKHYAT N11 Windows Build
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, 'feature/**']
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    outputs:
+      has_full_source: ${{ steps.source.outputs.complete }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Detect complete project assets
+        id: source
+        shell: bash
+        run: |
+          if [ -f game/assets/index-BKADp_PW.js ] && [ -f game/map/algiers.bin ] && [ -f main.cjs ] && [ -d game/models/cars ]; then
+            echo "complete=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "complete=false" >> "$GITHUB_OUTPUT"
+            echo "Complete binary project assets are not uploaded to this branch yet."
+          fi
+      - name: Unit tests
+        if: ${{ hashFiles('test/features/*.test.mjs') != '' }}
+        run: npm test
+      - name: Build integrity verification
+        if: ${{ hashFiles('scripts/verify-build.mjs') != '' }}
+        run: npm run verify
+      - name: Check release inputs
+        if: ${{ steps.source.outputs.complete == 'true' }}
+        run: npm run check:release
+
+  windows-installer:
+    needs: verify
+    if: ${{ needs.verify.outputs.has_full_source == 'true' }}
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Build Windows installer
+        run: npm run build:win
+      - name: Upload installer artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: tekhyat-n11-windows-x64
+          path: release/*.exe
+          if-no-files-found: error
+          retention-days: 14
