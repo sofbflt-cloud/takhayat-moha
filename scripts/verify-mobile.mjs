@@ -22,6 +22,7 @@ const checks = [
   ['file access disabled in WebView', java.includes('setAllowFileAccess(false)') && java.includes('setAllowContentAccess(false)')],
   ['WASM and GLB MIME types configured', java.includes('application/wasm') && java.includes('model/gltf-binary')],
   ['game assets copied into APK at build time', gradle.includes('../../game') && gradle.includes('generated/mobileAssets')],
+  ['WebView asset path does not duplicate game prefix', java.includes('String assetPath = clean;') && !java.includes('"game/" + clean')],
   ['mobile bridge injected before game modules', java.includes('../mobile-bridge.js') && (html.includes('type="module"') || configOnly)],
   ['mobile bridge exposes Android exit handler', bridge.includes('TekhyatAndroid') && bridge.includes('exitApp')],
   ['existing offline activation code retained', java.includes('ESSS0122') && (activation.includes('ESSS0122') || configOnly)],
