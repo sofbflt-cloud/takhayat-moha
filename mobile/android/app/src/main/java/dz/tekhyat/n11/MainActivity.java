@@ -340,8 +340,7 @@ public final class MainActivity extends android.app.Activity {
                             new ByteArrayInputStream(source.getBytes(StandardCharsets.UTF_8)));
                 }
 
-                String assetPath = "mobile-bridge.js".equals(clean)
-                        ? clean : "game/" + clean;
+                String assetPath = clean; // PathHandler path already contains the game/ prefix.
                 InputStream stream = assets.open(
                         assetPath, android.content.res.AssetManager.ACCESS_STREAMING);
                 return new WebResourceResponse(
