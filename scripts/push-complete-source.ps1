@@ -8,11 +8,22 @@ param(
 
 $ErrorActionPreference = 'Stop'
 $source = (Resolve-Path $SourceDirectory).Path
-if (-not (Test-Path (Join-Path $source 'package.json'))) {
-  throw "SourceDirectory must point to the extracted Tekhyat-main project root."
+$required = @(
+  'package.json',
+  'game/index.html',
+  'game/assets/index-BKADp_PW.js',
+  'game/map/algiers.bin',
+  'game/models/cars/manifest.json',
+  'mobile/android/app/build.gradle.kts'
+)
+$missing = @($required | Where-Object { -not (Test-Path (Join-Path $source $_)) })
+if ($missing.Count -gt 0) {
+  throw "SourceDirectory is not the complete TEKHYAT N11 Android project. Missing: $($missing -join ', ')"
 }
-if (-not (Test-Path (Join-Path $source 'game/index.html'))) {
-  throw "The source directory is missing game/index.html."
+
+$oversized = @(Get-ChildItem $source -File -Recurse | Where-Object { $_.Length -ge 100MB })
+if ($oversized.Count -gt 0) {
+  throw "GitHub rejects individual files at or above 100 MB. Split or move these files to Git LFS: $($oversized.FullName -join ', ')"
 }
 
 $work = Join-Path ([System.IO.Path]::GetTempPath()) ("tekhyat-github-" + [guid]::NewGuid().ToString('N'))
@@ -23,11 +34,18 @@ try {
   git -C $work fetch origin $BaseBranch
   if ($LASTEXITCODE -ne 0) { throw "Could not fetch base branch $BaseBranch." }
 
-  git -C $work checkout -b $UploadBranch "origin/$BaseBranch"
-  if ($LASTEXITCODE -ne 0) { throw "Could not create upload branch $UploadBranch." }
+  $existingRemoteBranch = git -C $work ls-remote --heads origin $UploadBranch
+  if ($LASTEXITCODE -ne 0) { throw 'Could not query the upload branch on GitHub.' }
+  if ($existingRemoteBranch) {
+    git -C $work fetch origin $UploadBranch
+    if ($LASTEXITCODE -ne 0) { throw "Could not fetch existing upload branch $UploadBranch." }
+    git -C $work checkout -B $UploadBranch "origin/$UploadBranch"
+  } else {
+    git -C $work checkout -b $UploadBranch "origin/$BaseBranch"
+  }
+  if ($LASTEXITCODE -ne 0) { throw "Could not prepare upload branch $UploadBranch." }
 
-  # Copy the complete extracted project, including game assets and models.
-  # Preserve the clone's .git folder and exclude only local build/cache outputs.
+  # Copy the complete project tree, including binary maps, GLB models, audio and WASM.
   robocopy $source $work /E /XD .git node_modules release dist build .gradle /XF *.log
   if ($LASTEXITCODE -gt 7) { throw "robocopy failed with exit code $LASTEXITCODE." }
 
@@ -36,17 +54,18 @@ try {
 
   git -C $work diff --cached --quiet
   if ($LASTEXITCODE -eq 0) {
-    Write-Host 'No changes to upload; branch already matches this source tree.'
+    Write-Host 'No changes to upload; the complete-source branch already matches this project.'
   } else {
-    git -C $work commit -m 'Import complete TEKHYAT N11 project source and assets'
+    git -C $work commit -m 'Import complete TEKHYAT N11 Android and game source'
     if ($LASTEXITCODE -ne 0) { throw 'git commit failed. Configure git user.name and git user.email.' }
   }
 
   git -C $work push --set-upstream origin $UploadBranch
   if ($LASTEXITCODE -ne 0) { throw 'git push failed. Complete GitHub authentication and retry.' }
 
-  Write-Host "Source uploaded to $RepositoryUrl on branch $UploadBranch"
-  Write-Host "Review branch: https://github.com/sofbflt-cloud/takhayat-moha/tree/$UploadBranch"
+  Write-Host "Complete project uploaded to $RepositoryUrl on branch $UploadBranch"
+  Write-Host "Create/review PR: https://github.com/sofbflt-cloud/takhayat-moha/compare/main...$UploadBranch"
+  Write-Host 'The Android GitHub Actions workflow will build and publish a debug APK artifact if all checks pass.'
 }
 finally {
   if (Test-Path $work) { Remove-Item $work -Recurse -Force }
