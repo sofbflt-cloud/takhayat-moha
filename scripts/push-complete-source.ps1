@@ -2,7 +2,7 @@ param(
   [Parameter(Mandatory = $true)]
   [string]$SourceDirectory,
   [string]$RepositoryUrl = 'https://github.com/sofbflt-cloud/takhayat-moha.git',
-  [string]$BaseBranch = 'feature/selected-vehicle-road-hud-systems',
+  [string]$BaseBranch = 'main',
   [string]$UploadBranch = 'feature/full-project-source'
 )
 
@@ -28,7 +28,7 @@ try {
 
   # Copy the complete extracted project, including game assets and models.
   # Preserve the clone's .git folder and exclude only local build/cache outputs.
-  robocopy $source $work /E /XD .git node_modules release dist /XF *.log
+  robocopy $source $work /E /XD .git node_modules release dist build .gradle /XF *.log
   if ($LASTEXITCODE -gt 7) { throw "robocopy failed with exit code $LASTEXITCODE." }
 
   git -C $work add -A
