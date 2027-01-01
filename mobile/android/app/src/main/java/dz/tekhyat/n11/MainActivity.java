@@ -46,7 +46,7 @@ public final class MainActivity extends android.app.Activity {
     private static final String ACCESS_CODE = "ESSS0122"; // Matches the existing offline desktop activation gate.
     private static final String PREF_ACTIVE = "activated";
     private static final String ASSET_HOST = "appassets.androidplatform.net";
-    private static final String GAME_URL = "https://" + ASSET_HOST + "/assets/game/index.html";
+    private static final String GAME_URL = "https://" + ASSET_HOST + "/assets/game/index.html?phone&aa=0";
     private static final String TELEGRAM_URL = "https://t.me/tekhyatN11";
 
     private WebView webView;
@@ -67,6 +67,9 @@ public final class MainActivity extends android.app.Activity {
         webView.setVerticalScrollBarEnabled(false);
         webView.setHorizontalScrollBarEnabled(false);
         webView.setLayerType(View.LAYER_TYPE_HARDWARE, null);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            webView.setRendererPriorityPolicy(WebView.RENDERER_PRIORITY_IMPORTANT, true);
+        }
 
         WebView.setWebContentsDebuggingEnabled(BuildConfig.DEBUG);
         webView.getSettings().setJavaScriptEnabled(true);
@@ -116,6 +119,29 @@ public final class MainActivity extends android.app.Activity {
             public void onPageFinished(WebView view, String url) {
                 super.onPageFinished(view, url);
                 pageLoaded = true;
+            }
+
+            @Override
+            public boolean onRenderProcessGone(@NonNull WebView view, @NonNull android.webkit.RenderProcessGoneDetail detail) {
+                Log.e(TAG, "WebView renderer exited; didCrash=" + detail.didCrash()
+                        + ", priorityAtExit=" + detail.rendererPriorityAtExit());
+                if (view == webView) {
+                    view.stopLoading();
+                    view.destroy();
+                    webView = null;
+                    new AlertDialog.Builder(MainActivity.this)
+                            .setTitle("توقف محرك عرض اللعبة")
+                            .setMessage(detail.didCrash()
+                                    ? "توقف محرك الرسوميات أثناء تشغيل اللعبة. خفّضنا إعدادات الهاتف؛ أعد تشغيل التطبيق للمحاولة مرة أخرى."
+                                    : "أوقف النظام محرك عرض اللعبة بسبب ضغط الذاكرة. أعد تشغيل التطبيق وحاول مرة أخرى.")
+                            .setCancelable(false)
+                            .setPositiveButton("إعادة تشغيل", (dialog, which) -> recreate())
+                            .setNegativeButton("خروج", (dialog, which) -> finish())
+                            .show();
+                } else {
+                    view.destroy();
+                }
+                return true;
             }
         });
 
