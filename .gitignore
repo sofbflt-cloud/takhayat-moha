@@ -1,0 +1,13 @@
+.gradle/
+**/.gradle/
+build/
+**/build/
+local.properties
+node_modules/
+release/
+dist/
+*.jks
+*.keystore
+.DS_Store
+Thumbs.db
+*.log
