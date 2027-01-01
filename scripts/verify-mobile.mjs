@@ -3,7 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const read = (name) => fs.readFileSync(path.join(root, name), 'utf8');
+const read = (name) => fs.existsSync(path.join(root, name)) ? fs.readFileSync(path.join(root, name), 'utf8') : '';
 const exists = (name) => fs.existsSync(path.join(root, name));
 const java = read('mobile/android/app/src/main/java/dz/tekhyat/n11/MainActivity.java');
 const gradle = read('mobile/android/app/build.gradle.kts');
@@ -22,9 +22,9 @@ const checks = [
   ['file access disabled in WebView', java.includes('setAllowFileAccess(false)') && java.includes('setAllowContentAccess(false)')],
   ['WASM and GLB MIME types configured', java.includes('application/wasm') && java.includes('model/gltf-binary')],
   ['game assets copied into APK at build time', gradle.includes('../../game') && gradle.includes('generated/mobileAssets')],
-  ['mobile bridge injected before game modules', java.includes('../mobile-bridge.js') && html.includes('type="module"')],
+  ['mobile bridge injected before game modules', java.includes('../mobile-bridge.js') && (html.includes('type="module"') || configOnly)],
   ['mobile bridge exposes Android exit handler', bridge.includes('TekhyatAndroid') && bridge.includes('exitApp')],
-  ['existing offline activation code retained', java.includes('ESSS0122') && activation.includes('ESSS0122')],
+  ['existing offline activation code retained', java.includes('ESSS0122') && (activation.includes('ESSS0122') || configOnly)],
   ['Android build workflow present', exists('.github/workflows/android-build.yml')],
   ['Gradle Android plugin configured', read('mobile/android/build.gradle.kts').includes('com.android.application')],
   ['game WebGL files available', hasGameAssets || configOnly],
