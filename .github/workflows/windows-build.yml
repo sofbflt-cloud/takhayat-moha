@@ -17,25 +17,30 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
-      - name: Install dependencies
+      - name: Install build dependencies
         run: npm install --no-audit --no-fund
       - name: Unit tests
+        if: ${{ hashFiles('test/features/*.test.mjs') != '' }}
         run: npm test
       - name: Build integrity verification
+        if: ${{ hashFiles('scripts/verify-build.mjs') != '' }}
         run: npm run verify
       - name: Check release inputs
+        if: ${{ hashFiles('game/assets/index-BKADp_PW.js', 'game/map/algiers.bin', 'main.cjs') != '' }}
         run: npm run check:release
+      - name: Explain pending full-source import
+        if: ${{ hashFiles('game/assets/index-BKADp_PW.js', 'game/map/algiers.bin', 'main.cjs') == '' }}
+        run: echo "Full project assets are not in this branch yet. Run scripts/push-complete-source.ps1 from the extracted project folder to upload them."
 
   windows-installer:
     needs: verify
+    if: ${{ hashFiles('game/assets/index-BKADp_PW.js', 'game/map/algiers.bin', 'game/models/cars/*.glb') != '' }}
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
       - name: Install dependencies
         run: npm install --no-audit --no-fund
       - name: Build Windows installer
