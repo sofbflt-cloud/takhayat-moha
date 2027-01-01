@@ -28,6 +28,8 @@ const checks = [
   ['existing offline activation code retained', java.includes('ESSS0122') && (activation.includes('ESSS0122') || configOnly)],
   ['Android build workflow present', exists('.github/workflows/android-build.yml')],
   ['Gradle Android plugin configured', read('mobile/android/build.gradle.kts').includes('com.android.application')],
+  ['BuildConfig generation enabled for debug logging', gradle.includes('buildConfig = true')],
+  ['Dark Android theme configured for activation dialog', read('mobile/android/app/src/main/res/values/styles.xml').includes('Theme.Material.NoActionBar')],
   ['game WebGL files available', hasGameAssets || configOnly],
 ];
 for (const [label, ok] of checks) {
