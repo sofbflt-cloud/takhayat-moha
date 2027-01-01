@@ -1,11 +1,9 @@
-.gradle/
-**/.gradle/
-build/
-**/build/
-local.properties
 node_modules/
 release/
 dist/
+**/.gradle/
+**/build/
+local.properties
 *.jks
 *.keystore
 .DS_Store

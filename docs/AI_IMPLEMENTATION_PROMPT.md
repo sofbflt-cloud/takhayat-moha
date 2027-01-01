@@ -1,35 +1,28 @@
-# برومبت هندسي لمتابعة TEKHYAT N11
+# برومبت هندسي لمواصلة تطوير TEKHYAT N11
 
-تصرّف كمهندس ألعاب خبير في Electron وJavaScript/TypeScript وThree.js وفيزياء المركبات. ابدأ بفحص الملفات الحقيقية ولا تفترض وجود source غير موجود.
+أنت مهندس ألعاب خبير في Electron وJavaScript ES Modules وThree.js وفيزياء المركبات. استخدم المشروع الموجود كقاعدة؛ لا تعِد كتابته، ولا تكرر الأنظمة الموجودة.
 
-## قواعد إلزامية
-1. افحص entry points وphysics وinput وHUD وmap data وGLB assets وpreload/IPC والاختبارات.
-2. لا تكرر الأنظمة الموجودة؛ وسّع الأنظمة القائمة.
-3. اعمل على branch مستقل مع rollback واضح.
-4. أي تعديل في bundle مضغوط يجب أن يكون guarded ويفشل مغلقاً إذا لم يجد تطابقاً واحداً.
-5. كل نظام له module واختبارات، والرسم يرتبط عبر adapters.
-6. لا تؤلف مواقع road events بالتخمين؛ استخدم routeKey وs وx بعد مراجعتها داخل اللعبة.
-7. لا تدّع أن جزء 3D متحرك ما لم يكن له mesh/node ومحور دوران صحيح.
-8. لا تدّع Force Feedback من Web Gamepad API؛ استخدم Native provider فقط مع IPC وأمان للقوة.
-9. حافظ على touch controls وأزرار القوائم الأصلية.
-10. قدّم نتائج tests والفجوات بوضوح، ولا تصف build بأنه certified دون اختبار مرئي وعتادي.
+## قواعد العمل
 
-## الميزات المختارة
-Ignition، Clutch/manual shift/stall، ABS/TCS/ESP، Cruise/limiter، wipers/washer، seat/mirrors، doors/windows/sunroof، traffic lights، roundabouts، railway crossings، toll, paid parking، landmark discovery، steering-wheel/gamepad axes، haptics/FFB، keyboard/gamepad remapping، HUD editor.
+1. ابدأ بقراءة `docs/IMPLEMENTATION.md` وملفات `game/features` و`game/assets/index-*.js` و`game/map` وGLB manifests.
+2. تعامل مع bundle الحالي باعتباره ملف تنفيذ إنتاجياً؛ لا تخترع مسارات `src` غير موجودة.
+3. اجعل كل تعديل داخل module واضح أو patch محدود ومتحقق منه.
+4. لا تغيّر physics solver إلا برقعة محمية تتوقع fragment محدداً مرة واحدة وتفشل إذا تغير.
+5. حافظ على اللمس والاختصارات الأصلية وأنظمة اللعبة الحالية.
+6. لا تضف إحداثيات إشارات/مدارات/قطارات/رسوم إلا بعد authoring ومراجعة `s/x` على المسار.
+7. لا تدّع تحريك باب أو سقف دون GLB node منفصل وpivot صحيح.
+8. لا تسمّ الاهتزاز العادي Force Feedback؛ FFB يحتاج Native integration مختبراً.
+9. أضف اختبارات لكل إصلاح وأعد `npm test` و`node scripts/verify-build.mjs`.
+10. اذكر دائماً ما اختُبر آلياً وما يحتاج اختباراً بصرياً أو جهازاً حقيقياً.
 
-## خوارزمية الدمج
-- انتظر game runtime ready.
-- احفظ الدوال الأصلية وركب adapters قابلة للإزالة.
-- في كل physics step اقرأ input موحداً وtelemetry.
-- حدّث VehicleSystems ثم RoadSystems.
-- طبّق torque/brake/steering modifiers ضمن حدود آمنة.
-- أوقف المركبة عند أحداث الطريق التي تتطلب التوقف.
-- استدعِ solver الأصلي.
-- حدّث المؤثرات البصرية والصوتية خارج المسار الحرج.
-- استعد الدوال الأصلية عند detach.
+## الميزات المعتمدة
 
-## الاختبارات
-اختبر حالات ignition والقابض والقير، ABS off، TCS/ESP bounds، cruise cancel، المطر والمساحات، مخالفات الإشارة مرة واحدة، أولوية المدار، حاجز السكة، الدفع/الرصيد غير الكافي، المواقف، مكافآت المعالم، remapping دون كسر اللمس، gamepad disconnect، HUD persistence، وrollback.
+Ignition؛ Clutch/manual shift/stall؛ ABS/TCS/ESP؛ cruise + limiter؛ wipers/washer؛ seat/mirror; doors/windows/sunroof؛ traffic lights؛ roundabouts؛ rail crossing؛ toll booths؛ paid parking؛ landmark discovery؛ steering wheel and gamepad axes؛ vibration؛ key remapping؛ HUD editor.
+
+## الخوارزمية الأساسية
+
+داخل كل physics step: اقرأ الإدخال الموحد من keyboard/touch/gamepad/wheel، مرره إلى VehicleSystems لمعالجة المحرك والقير والأنظمة المساعدة، ثم RoadSystems لمعالجة الأولوية والإشارات والمعابر والرسوم، وبعدها أعد input إلى solver الأصلي. حدّث مؤثرات المساحات والمرايا والكاميرا وHUD خارج الجزء الحرج. احفظ الإعدادات المحلية، وأزل الربط عند pagehide.
 
 ## التسليم
-ملفات التنفيذ، config الخرائط التي تم التحقق منها، unit/integration tests، تقرير التوافق، الخوارزمية، known gaps، ورابط branch/PR. لا تعلن إكمال أي اعتماد على assets أو native hardware قبل توافره واختباره.
+
+قدّم كوداً قابلاً للإدماج، اختبارات، إعدادات road-events.json موثقة، تقرير فجوات، ونتيجة تشغيل/فحص دقيقة. لا تدمج أي شيء غير مختبر داخل المسار الرئيسي.

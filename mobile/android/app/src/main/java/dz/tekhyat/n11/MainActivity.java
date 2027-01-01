@@ -38,20 +38,18 @@ import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
-import java.util.HashMap;
 import java.util.Locale;
-import java.util.Map;
 
 public final class MainActivity extends android.app.Activity {
     private static final String TAG = "TekhyatMobile";
-    private static final String ACCESS_CODE = "ESSS0122";
+    private static final String ACCESS_CODE = "ESSS0122"; // Matches the existing offline desktop activation gate.
     private static final String PREF_ACTIVE = "activated";
     private static final String ASSET_HOST = "appassets.androidplatform.net";
     private static final String GAME_URL = "https://" + ASSET_HOST + "/assets/game/index.html";
     private static final String TELEGRAM_URL = "https://t.me/tekhyatN11";
 
     private WebView webView;
-    private boolean pageLoaded;
+    private boolean pageLoaded = false;
 
     @SuppressLint({"SetJavaScriptEnabled", "JavascriptInterface"})
     @Override
@@ -87,7 +85,6 @@ public final class MainActivity extends android.app.Activity {
         }
 
         webView.addJavascriptInterface(new AndroidBridge(), "TekhyatAndroid");
-
         WebViewAssetLoader assetLoader = new WebViewAssetLoader.Builder()
                 .setDomain(ASSET_HOST)
                 .addPathHandler("/assets/", new GameAssetsHandler(getAssets()))
@@ -96,10 +93,7 @@ public final class MainActivity extends android.app.Activity {
         webView.setWebViewClient(new WebViewClientCompat() {
             @Nullable
             @Override
-            public WebResourceResponse shouldInterceptRequest(
-                    @NonNull WebView view,
-                    @NonNull WebResourceRequest request
-            ) {
+            public WebResourceResponse shouldInterceptRequest(@NonNull WebView view, @NonNull WebResourceRequest request) {
                 Uri uri = request.getUrl();
                 if (!ASSET_HOST.equalsIgnoreCase(uri.getHost())) {
                     return blockedResponse();
@@ -108,13 +102,9 @@ public final class MainActivity extends android.app.Activity {
             }
 
             @Override
-            public boolean shouldOverrideUrlLoading(
-                    @NonNull WebView view,
-                    @NonNull WebResourceRequest request
-            ) {
+            public boolean shouldOverrideUrlLoading(@NonNull WebView view, @NonNull WebResourceRequest request) {
                 Uri uri = request.getUrl();
-                if ("https".equalsIgnoreCase(uri.getScheme())
-                        && !ASSET_HOST.equalsIgnoreCase(uri.getHost())) {
+                if ("https".equalsIgnoreCase(uri.getScheme()) && !ASSET_HOST.equalsIgnoreCase(uri.getHost())) {
                     openExternal(uri);
                     return true;
                 }
@@ -131,11 +121,14 @@ public final class MainActivity extends android.app.Activity {
         webView.setWebChromeClient(new WebChromeClient() {
             @Override
             public boolean onConsoleMessage(ConsoleMessage message) {
-                int priority = message.messageLevel() == ConsoleMessage.MessageLevel.ERROR
-                        ? Log.ERROR : Log.DEBUG;
-                Log.println(priority, TAG,
-                        message.message() + " @ " + message.sourceId() + ":" + message.lineNumber());
+                int priority = message.messageLevel() == ConsoleMessage.MessageLevel.ERROR ? Log.ERROR : Log.DEBUG;
+                Log.println(priority, TAG, message.message() + " @ " + message.sourceId() + ":" + message.lineNumber());
                 return true;
+            }
+
+            @Override
+            public void onProgressChanged(WebView view, int newProgress) {
+                super.onProgressChanged(view, newProgress);
             }
         });
 
@@ -153,7 +146,7 @@ public final class MainActivity extends android.app.Activity {
     }
 
     private void showActivationDialog() {
-        EditText input = new EditText(this);
+        final EditText input = new EditText(this);
         input.setSingleLine(true);
         input.setHint("رمز التفعيل");
         input.setTextColor(Color.WHITE);
@@ -164,7 +157,6 @@ public final class MainActivity extends android.app.Activity {
         LinearLayout container = new LinearLayout(this);
         container.setOrientation(LinearLayout.VERTICAL);
         container.setPadding(44, 12, 44, 4);
-
         TextView message = new TextView(this);
         message.setText("أدخل رمز التفعيل الذي تستخدمه في نسخة TEKHYAT N11.");
         message.setTextColor(Color.WHITE);
@@ -179,40 +171,34 @@ public final class MainActivity extends android.app.Activity {
                 .setPositiveButton("تفعيل", null)
                 .setNegativeButton("خروج", (d, which) -> finish())
                 .create();
-
-        dialog.setOnShowListener(ignored ->
-                dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
-                    if (ACCESS_CODE.equals(normalize(input.getText().toString()))) {
-                        getPreferences(Context.MODE_PRIVATE).edit()
-                                .putBoolean(PREF_ACTIVE, true).apply();
-                        dialog.dismiss();
-                        loadGame();
-                    } else {
-                        input.setError("رمز التفعيل غير صحيح");
-                    }
-                }));
-
+        dialog.setOnShowListener(ignored -> dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
+            String entered = normalize(input.getText().toString());
+            if (ACCESS_CODE.equals(entered)) {
+                getPreferences(Context.MODE_PRIVATE).edit().putBoolean(PREF_ACTIVE, true).apply();
+                dialog.dismiss();
+                loadGame();
+            } else {
+                input.setError("رمز التفعيل غير صحيح");
+            }
+        }));
         dialog.show();
-        if (dialog.getWindow() != null) {
-            dialog.getWindow().setBackgroundDrawableResource(android.R.color.background_dark);
-        }
+        dialog.getWindow().setBackgroundDrawableResource(android.R.color.background_dark);
     }
 
     private static String normalize(String value) {
-        return value == null ? ""
-                : value.toUpperCase(Locale.ROOT).replaceAll("[\\s-]", "");
+        return value == null ? "" : value.toUpperCase(Locale.ROOT).replaceAll("[\\s-]", "");
     }
 
     private void applyImmersiveMode() {
+        Window window = getWindow();
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            WindowInsetsController controller = getWindow().getInsetsController();
+            WindowInsetsController controller = window.getInsetsController();
             if (controller != null) {
                 controller.hide(WindowInsets.Type.statusBars() | WindowInsets.Type.navigationBars());
-                controller.setSystemBarsBehavior(
-                        WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
+                controller.setSystemBarsBehavior(WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
             }
         } else {
-            getWindow().getDecorView().setSystemUiVisibility(
+            window.getDecorView().setSystemUiVisibility(
                     View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
                             | View.SYSTEM_UI_FLAG_FULLSCREEN
                             | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
@@ -243,14 +229,14 @@ public final class MainActivity extends android.app.Activity {
     }
 
     private WebResourceResponse blockedResponse() {
-        return new WebResourceResponse(
-                "text/plain", "UTF-8", 403, "Forbidden", null,
+        return new WebResourceResponse("text/plain", "UTF-8", 403, "Forbidden", null,
                 new ByteArrayInputStream(new byte[0]));
     }
 
     private void openExternal(Uri uri) {
         try {
-            startActivity(new Intent(Intent.ACTION_VIEW, uri));
+            Intent intent = new Intent(Intent.ACTION_VIEW, uri);
+            startActivity(intent);
         } catch (ActivityNotFoundException error) {
             Toast.makeText(this, "لا يوجد تطبيق لفتح هذا الرابط", Toast.LENGTH_SHORT).show();
         }
@@ -290,12 +276,8 @@ public final class MainActivity extends android.app.Activity {
         @JavascriptInterface
         public void copyText(String text) {
             runOnUiThread(() -> {
-                ClipboardManager clipboard =
-                        (ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
-                if (clipboard != null) {
-                    clipboard.setPrimaryClip(ClipData.newPlainText(
-                            "TEKHYAT N11", text == null ? "" : text));
-                }
+                ClipboardManager clipboard = (ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
+                if (clipboard != null) clipboard.setPrimaryClip(ClipData.newPlainText("TEKHYAT N11", text == null ? "" : text));
             });
         }
 
@@ -317,39 +299,22 @@ public final class MainActivity extends android.app.Activity {
         public WebResourceResponse handle(@NonNull String path) {
             String clean = path == null ? "" : path.replace('\\', '/');
             if (clean.startsWith("/") || clean.contains("..") || clean.isBlank()) return null;
-
             try {
                 if ("game/index.html".equals(clean)) {
                     byte[] html = readAll(assets.open(clean));
                     String source = new String(html, StandardCharsets.UTF_8);
-                    String bridgeScript = "<script src=\"../mobile-bridge.js\"></script>\n";
-                    source = source.replace(
-                            "<script type=\"module\" crossorigin",
-                            bridgeScript + "<script type=\"module\" crossorigin");
-
-                    String csp = "<meta http-equiv=\"Content-Security-Policy\" content=\""
-                            + "default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:; "
-                            + "style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; "
-                            + "media-src 'self' data: blob:; font-src 'self' data:; "
-                            + "connect-src 'self' data: blob:; worker-src 'self' blob:; "
-                            + "object-src 'none'; base-uri 'self'; form-action 'none'\">";
+                    String mobileScript = "<script src=\"../mobile-bridge.js\"></script>\n";
+                    source = source.replace("<script type=\"module\" crossorigin", mobileScript + "<script type=\"module\" crossorigin");
+                    String csp = "<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'\">";
                     source = source.replace("<head>", "<head>\n" + csp);
-
-                    return new WebResourceResponse(
-                            "text/html", "UTF-8", 200, "OK", headers(),
-                            new ByteArrayInputStream(source.getBytes(StandardCharsets.UTF_8)));
+                    return new WebResourceResponse("text/html", "UTF-8", 200, "OK", headers(), new ByteArrayInputStream(source.getBytes(StandardCharsets.UTF_8)));
                 }
-
-                String assetPath = clean; // PathHandler path already contains the game/ prefix.
-                InputStream stream = assets.open(
-                        assetPath, android.content.res.AssetManager.ACCESS_STREAMING);
-                return new WebResourceResponse(
-                        mimeType(clean), encoding(clean), 200, "OK", headers(), stream);
+                String assetPath = clean; // The PathHandler path already includes the game/ prefix.
+                InputStream stream = assets.open(assetPath, android.content.res.AssetManager.ACCESS_STREAMING);
+                return new WebResourceResponse(mimeType(clean), encoding(clean), 200, "OK", headers(), stream);
             } catch (IOException error) {
                 Log.w(TAG, "Asset not found: " + clean, error);
-                return new WebResourceResponse(
-                        "text/plain", "UTF-8", 404, "Not Found", headers(),
-                        new ByteArrayInputStream(new byte[0]));
+                return new WebResourceResponse("text/plain", "UTF-8", 404, "Not Found", headers(), new ByteArrayInputStream(new byte[0]));
             }
         }
 
@@ -362,18 +327,15 @@ public final class MainActivity extends android.app.Activity {
             }
         }
 
-        private static Map<String, String> headers() {
-            Map<String, String> result = new HashMap<>();
+        private static java.util.Map<String, String> headers() {
+            java.util.Map<String, String> result = new java.util.HashMap<>();
             result.put("Cache-Control", "no-cache");
             result.put("X-Content-Type-Options", "nosniff");
             return result;
         }
 
         private static String encoding(String name) {
-            String lower = name.toLowerCase(Locale.ROOT);
-            return lower.endsWith(".html") || lower.endsWith(".js")
-                    || lower.endsWith(".mjs") || lower.endsWith(".css")
-                    || lower.endsWith(".json") ? "UTF-8" : null;
+            return name.endsWith(".html") || name.endsWith(".js") || name.endsWith(".mjs") || name.endsWith(".css") || name.endsWith(".json") ? "UTF-8" : null;
         }
 
         private static String mimeType(String name) {

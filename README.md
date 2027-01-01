@@ -1,12 +1,12 @@
-# TEKHYAT N11
+# TEKHYAT N11 — Android-first mobile project
 
-TEKHYAT N11 includes a native Android mobile application project and the modular feature integration layer for the existing Three.js/WebGL driving game. The desktop Electron shell remains separate from the Android runtime.
+TEKHYAT N11 now includes a native Android application project that hosts the existing Three.js/WebGL driving game. The Electron desktop shell is retained as a separate target; Android does not run Electron.
 
 ## Android mobile app
 
-Android source is in `mobile/android/`. It uses a native Activity and Android System WebView with WebViewAssetLoader on a secure local HTTPS origin. It launches in landscape immersive mode, keeps the game's touch controls, serves maps/models/audio/fonts/WASM from APK assets, retains the existing offline activation gate, and exposes a small Android bridge for exit, clipboard and Telegram actions.
+The native Android project is under `mobile/android/`. It uses an Android Activity and a hardware-accelerated WebView with `WebViewAssetLoader` on a secure local HTTPS origin. The application starts in landscape immersive mode, packages the game files locally inside the APK, keeps the original touch controls, retains the offline activation gate, and exposes a restricted native bridge for exit, clipboard, and Telegram actions.
 
-Build requirements: JDK 17, Android SDK Platform 35, Build Tools 35.0.0, Gradle 8.11.1.
+Build requirements: JDK 17, Android SDK Platform 35, Android Build Tools 35.0.0, and Gradle 8.11.1.
 
 ```bash
 npm test
@@ -15,20 +15,32 @@ npm run mobile:verify
 npm run mobile:build:debug
 ```
 
-Debug APK output: `mobile/android/app/build/outputs/apk/debug/app-debug.apk`.
+The debug APK is produced at `mobile/android/app/build/outputs/apk/debug/app-debug.apk`. GitHub Actions in `.github/workflows/android-build.yml` builds and uploads the APK after all game assets are present in the repository. A Play Store release still requires a signing key, release signing configuration, and physical-device testing.
 
-GitHub Actions in `.github/workflows/android-build.yml` builds and uploads the debug APK only after the complete game bundle, maps and model assets exist in the branch. A signed Play Store release still requires signing secrets and physical-device testing.
+## Project layout
 
-## Full project asset upload status
+- `main.cjs`, `preload.cjs`, `activation.cjs`: Electron desktop shell and its offline activation flow.
+- `game/`: game client, maps, vehicle and traffic models, audio, fonts, Draco files, and extension modules.
+- `game/features/`: vehicle systems, road rules, controller input, HUD editor, UI, and bootstrap.
+- `mobile/android/`: native Android app, WebView asset host, manifest, icon, and Gradle configuration.
+- `test/features/`: Node.js unit tests for the game feature layer.
+- `scripts/`: guarded bundle patch, integrity checks, release preflight, mobile verification, and source-upload helper.
+- `docs/`: engineering plan, algorithms, Android notes, and road-event authoring instructions.
 
-The complete application ZIP (game bundle, maps, GLB models, audio, WASM, fonts and Electron shell) is available in the supplied project delivery, but those large binary assets have not yet been transferred into GitHub. The GitHub connector in this session can write text source files, while the shell has no direct network route for a full binary git push.
+The core WebGL client under `game/assets/index-*.js` is the supplied production bundle. New gameplay features are kept in separate ES modules under `game/features/`.
 
-To import every project file from a network-enabled Windows machine, extract the latest project ZIP, open PowerShell in the extracted `Tekhyat-main` root and run:
+## Full source upload to GitHub
+
+The GitHub repository currently has the application configuration and Android project files, but the large binary game files (compiled WebGL bundle, maps, GLB models, audio, fonts, and WASM assets) still need to be transferred. The ChatGPT execution environment cannot push this 45 MB binary project archive directly.
+
+On a network-connected Windows computer, extract the complete project ZIP, open PowerShell in the extracted `Tekhyat-main` folder, and run:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\scripts\push-complete-source.ps1 -SourceDirectory (Get-Location).Path
 ```
 
-This creates and pushes `feature/full-project-source` with the complete source and binary assets. That push triggers the Android APK build workflow.
+This creates `feature/full-project-source`, copies the complete project (excluding generated build/cache folders), commits it, and pushes it. The Android workflow then detects the game assets and creates the debug APK if the build passes. Open a PR from that branch to `main` after reviewing the uploaded tree.
 
-The project-level feature PR is [Pull Request #1](https://github.com/sofbflt-cloud/takhayat-moha/pull/1).
+## Verification boundary
+
+Local checks: 17/17 feature unit tests, 6/6 bundle integrity checks, 13/13 release preflight inputs, and 15/15 Android static integration checks passed. The Android SDK and Gradle are not installed in the ChatGPT execution environment, so an APK has not yet been compiled here. The GitHub Android workflow currently verifies its configuration but skips the APK build while the large game assets are absent from the repository.

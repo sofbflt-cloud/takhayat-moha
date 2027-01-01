@@ -22,19 +22,16 @@ const checks = [
   ['file access disabled in WebView', java.includes('setAllowFileAccess(false)') && java.includes('setAllowContentAccess(false)')],
   ['WASM and GLB MIME types configured', java.includes('application/wasm') && java.includes('model/gltf-binary')],
   ['game assets copied into APK at build time', gradle.includes('../../game') && gradle.includes('generated/mobileAssets')],
-  ['WebView asset path does not duplicate game prefix', java.includes('String assetPath = clean;') && !java.includes('"game/" + clean')],
+  ['WebView asset path does not duplicate game prefix', java.includes('String assetPath = clean;') && !java.includes('\"game/\" + clean')],
   ['mobile bridge injected before game modules', java.includes('../mobile-bridge.js') && (html.includes('type="module"') || configOnly)],
   ['mobile bridge exposes Android exit handler', bridge.includes('TekhyatAndroid') && bridge.includes('exitApp')],
   ['existing offline activation code retained', java.includes('ESSS0122') && (activation.includes('ESSS0122') || configOnly)],
-  ['Android build workflow present', exists('.github/workflows/android-build.yml')],
-  ['Gradle Android plugin configured', read('mobile/android/build.gradle.kts').includes('com.android.application')],
+  ['Android build workflow present', exists('.github/workflows/android-build.yml')] ,
+  ['Gradle Android plugin configured', read('mobile/android/build.gradle.kts').includes('com.android.application')] ,
   ['BuildConfig generation enabled for debug logging', gradle.includes('buildConfig = true')],
   ['Dark Android theme configured for activation dialog', read('mobile/android/app/src/main/res/values/styles.xml').includes('Theme.Material.NoActionBar')],
   ['game WebGL files available', hasGameAssets || configOnly],
 ];
-for (const [label, ok] of checks) {
-  const status = label === 'game WebGL files available' && !hasGameAssets ? 'SKIP' : ok ? 'PASS' : 'FAIL';
-  console.log(`${status} ${label}`);
-}
+for (const [label, ok] of checks) console.log(`${ok ? (label === 'game WebGL files available' && !hasGameAssets ? 'SKIP' : 'PASS') : 'FAIL'} ${label}`);
 if (checks.some(([, ok]) => !ok)) process.exitCode = 1;
 else console.log(`Mobile static verification passed (${checks.length}/${checks.length}${configOnly && !hasGameAssets ? '; game assets pending full-source upload' : ''}).`);

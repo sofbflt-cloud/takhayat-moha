@@ -14,7 +14,7 @@ This is a native Android application shell around the existing TEKHYAT N11 WebGL
 
 ## Build
 
-Requirements: JDK 17, Android SDK Platform 35, Android Build Tools 35.0.0, Gradle 8.11.1.
+Requirements: JDK 17, Android SDK Platform 35, Android Build Tools installed, Gradle 8.11.1.
 
 From this directory:
 
@@ -23,8 +23,11 @@ gradle --no-daemon assembleDebug
 ```
 
 APK output:
+
 `app/build/outputs/apk/debug/app-debug.apk`
 
-The debug APK is installable for testing. A Play Store release requires a signing key, signed release build, and physical device/GPU testing.
+The debug APK is installable for testing. For a public Play Store release, configure an Android signing key in CI secrets, replace the debug target with a signed release build, and complete device/GPU testing.
 
-Gradle copies the root `game/` directory to APK assets under `game/`. Electron-specific `main.cjs` and `preload.cjs` are not included in the Android runtime.
+## Project source
+
+Gradle copies `../../game` into generated APK assets, preserving the `game/` path. Do not copy Electron's `main.cjs` or `preload.cjs` into Android: they are desktop-only. The Android shell uses a minimal bridge for native exit/clipboard/Telegram functions.
