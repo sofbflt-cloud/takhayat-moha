@@ -1,0 +1,49 @@
+name: TEKHYAT N11 Windows Build
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, 'feature/**']
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Unit tests
+        run: npm test
+      - name: Build integrity verification
+        run: npm run verify
+      - name: Check release inputs
+        run: npm run check:release
+
+  windows-installer:
+    needs: verify
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Build Windows installer
+        run: npm run build:win
+      - name: Upload installer artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: tekhyat-n11-windows-x64
+          path: release/*.exe
+          if-no-files-found: error
+          retention-days: 14
