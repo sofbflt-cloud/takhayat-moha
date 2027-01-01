@@ -5,6 +5,7 @@ plugins {
 val generatedGameAssets = layout.buildDirectory.dir("generated/mobileAssets")
 
 val syncGameAssets by tasks.registering(Sync::class) {
+    // Preserve the game's directory structure under APK assets/game/.
     from(rootProject.layout.projectDirectory.dir("../../game"))
     into(generatedGameAssets.map { it.dir("game") })
 }
@@ -13,12 +14,17 @@ android {
     namespace = "dz.tekhyat.n11"
     compileSdk = 35
 
+    buildFeatures {
+        buildConfig = true
+    }
+
     defaultConfig {
         applicationId = "dz.tekhyat.n11"
         minSdk = 26
         targetSdk = 35
         versionCode = 130
         versionName = "1.3.0"
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
     buildTypes {
