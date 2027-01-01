@@ -1,46 +1,31 @@
 # TEKHYAT N11
 
-This branch adds a modular feature layer and Windows build configuration for the supplied TEKHYAT N11 Electron project.
+The repository is being prepared for the complete TEKHYAT N11 Electron project and its feature integrations.
 
-## Important repository status
+## Current upload status
 
-The GitHub repository initially contained only a README and the planning PR. The complete original application archive is present in the user-provided project bundle, but its large binary runtime assets (game bundle, map data, GLB models, audio, fonts and WASM files) have not yet been uploaded into GitHub by this execution environment. The ChatGPT runner has no DNS/network route for a direct `git push`, and the GitHub connector can create text files but cannot transfer the attached 45 MB binary project archive as a repository tree.
+The full application archive (including maps, 3D models, audio, fonts, wasm and other binary assets) is available in the project ZIP provided in the ChatGPT conversation. The GitHub repository does not yet contain that complete application tree. The GitHub-connected execution environment can write repository text files, but cannot upload the 45 MB mixed binary archive, and its shell cannot resolve github.com for a direct git push.
 
-The branch therefore contains the build configuration, documentation, preflight and a PowerShell helper for importing the complete project from a network-enabled Windows machine. Do not treat the repository as a complete checkout until `feature/full-project-source` has been uploaded with that helper.
+The branch `feature/selected-vehicle-road-hud-systems` contains the build configuration, validation scripts, documentation, and a PowerShell import helper:
+`scripts/push-complete-source.ps1`.
 
-## Project layout in the supplied archive
+## Upload the full source
 
-- `main.cjs`, `preload.cjs`, `activation.cjs`: Electron shell and activation flow.
-- `game/`: client, maps, models, audio, fonts, and feature modules.
-- `game/features/`: vehicle systems, road rules, controller input, HUD editor, UI and bootstrap.
-- `test/features/`: Node.js unit tests.
-- `scripts/`: guarded bundle patch, integrity verification, release preflight and upload helper.
-- `docs/`: engineering plan, build notes, algorithm, road authoring and test report.
-
-## Verify and build
-
-Requirements: Node.js 22+, npm, Windows 10/11 x64, and internet access for first install.
-
-```powershell
-npm install
-npm test
-npm run verify
-npm run check:release
-npm run build:win
-```
-
-The Windows installer is created under `release/`. GitHub Actions in `.github/workflows/windows-build.yml` runs verification and the Windows NSIS packaging job after the complete project is on the branch.
-
-## Upload the complete project to GitHub
-
-From PowerShell on a machine that has Git and GitHub authentication, run the helper from the extracted project root:
+1. Extract `TEKHYAT-N11-Original-Integrated.zip` on a Windows machine with Git installed and GitHub authentication configured.
+2. Open PowerShell in the extracted `Tekhyat-main` project folder.
+3. Run:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\scripts\push-complete-source.ps1 -SourceDirectory (Get-Location).Path
 ```
 
-It clones this repository, copies the complete project (including binary assets) into `feature/full-project-source`, commits and pushes that branch. Review the branch and open a PR before merging.
+The helper creates `feature/full-project-source`, copies the complete source tree and binary assets (excluding generated dependencies/build output), commits and pushes it.
 
-## Validation boundary
+## Build and verify
 
-The supplied project passed 17/17 unit tests, 6/6 build-integrity checks and release preflight. The local Windows installer build was blocked because this container has neither Electron nor electron-builder installed and cannot reach npm. No EXE has been generated here.
+The Windows GitHub Actions workflow is installed on `main` and listens to pushes on `feature/**`. Once the full-source branch is pushed, it runs the project checks and builds a Windows x64 NSIS installer. The installer is uploaded as the `tekhyat-n11-windows-x64` Actions artifact.
+
+Local validation of the supplied archive: 17/17 unit tests, 6/6 integration checks, and 13/13 release preflight paths passed. A local EXE was not produced in the offline ChatGPT execution environment because `electron-builder` could not be installed there.
+
+See the open Pull Request #1 for the integration and build configuration:
+https://github.com/sofbflt-cloud/takhayat-moha/pull/1
