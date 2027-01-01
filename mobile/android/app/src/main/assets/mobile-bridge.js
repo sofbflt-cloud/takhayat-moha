@@ -3,6 +3,12 @@
   'use strict';
   const nativeBridge = window.TekhyatAndroid || null;
   window.tekhyatMobile = true;
+  // Native phones start with the light graphics preset unless the player already chose one.
+  try {
+    if (localStorage.getItem('tekhyat.graphics') === null) {
+      localStorage.setItem('tekhyat.graphics', 'eco');
+    }
+  } catch (_) {}
   window.tekhyatDesktop = Object.freeze({
     quit() {
       if (nativeBridge && typeof nativeBridge.exitApp === 'function') nativeBridge.exitApp();
