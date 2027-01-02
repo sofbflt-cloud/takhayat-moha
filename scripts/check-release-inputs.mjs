@@ -4,7 +4,6 @@ import path from 'node:path';
 const required = [
   'main.cjs',
   'preload.cjs',
-  'activation.cjs',
   'icon.ico',
   'game/index.html',
   'game/assets/index-BKADp_PW.js',
@@ -13,6 +12,9 @@ const required = [
   'game/map/algiers.json',
   'game/models/cars',
   'game/features/boot.mjs',
+  'game/features/text-loader.mjs',
+  'game/features/text-runtime.mjs',
+  'game/texts/ar.json',
   'scripts/patch-build.mjs',
   'scripts/verify-build.mjs'
 ];
