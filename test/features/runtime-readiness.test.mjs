@@ -14,7 +14,7 @@ test('reports a main-engine constructor failure instead of timing out', async ()
       now: () => elapsed,
       delay: async (ms) => { elapsed += ms; }
     }),
-    /فشل إنشاء محرك نطيرو \\[game engine\\]: Error creating WebGL context/
+    /فشل إنشاء محرك نطيرو \[game engine\]: Error creating WebGL context/
   );
 
   assert.equal(elapsed, 0);
