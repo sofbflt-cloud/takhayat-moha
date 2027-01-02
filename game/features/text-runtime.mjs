@@ -93,6 +93,27 @@ export async function installTextCatalog({ url = new URL('../texts/ar.json', imp
     for (const child of node.childNodes ?? []) scan(child);
   }
 
+  const canvasPatches = [];
+  const canvasPrototypes = [
+    globalThis.CanvasRenderingContext2D?.prototype,
+    globalThis.OffscreenCanvasRenderingContext2D?.prototype
+  ].filter(Boolean);
+  for (const prototype of new Set(canvasPrototypes)) {
+    for (const method of ['fillText', 'strokeText', 'measureText']) {
+      const original = prototype[method];
+      if (typeof original !== 'function') continue;
+      const wrapped = function(text, ...args) {
+        return original.call(this, translateText(text, dictionary), ...args);
+      };
+      try {
+        prototype[method] = wrapped;
+        canvasPatches.push({ prototype, method, original, wrapped });
+      } catch (error) {
+        console.warn('[TEKHYAT texts] Canvas text hook unavailable', method, error);
+      }
+    }
+  }
+
   const originalAttachShadow = Element.prototype.attachShadow;
   let patched = false;
   try {
@@ -112,6 +133,9 @@ export async function installTextCatalog({ url = new URL('../texts/ar.json', imp
     count: Object.keys(dictionary).length,
     disconnect() {
       observer.disconnect();
+      for (const patch of canvasPatches) {
+        if (patch.prototype[patch.method] === patch.wrapped) patch.prototype[patch.method] = patch.original;
+      }
       if (patched && Element.prototype.attachShadow !== originalAttachShadow) {
         Element.prototype.attachShadow = originalAttachShadow;
       }
