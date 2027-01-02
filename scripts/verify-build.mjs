@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import os from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
 
@@ -12,7 +13,10 @@ const controls = read('game/features/controls.mjs');
 const bundleName = html.match(/src=["']\.\/assets\/(index-[^"']+\.js)["']/)?.[1];
 if (!bundleName) throw new Error('Game bundle reference is missing');
 const bundle = read(`game/assets/${bundleName}`);
-const bundleSyntax = spawnSync(process.execPath, ['--check', path.join(root, 'game/assets', bundleName)], { encoding: 'utf8' });
+const syntaxPath = path.join(os.tmpdir(), 'natiru-game-bundle-check.mjs');
+fs.writeFileSync(syntaxPath, bundle);
+const bundleSyntax = spawnSync(process.execPath, ['--check', syntaxPath], { encoding: 'utf8' });
+try { fs.unlinkSync(syntaxPath); } catch { /* temporary parser input cleanup is best-effort */ }
 const checks = [
   ['feature bootstrap referenced once', html.split('./features/boot.mjs').length - 1 === 1],
   ['main game JavaScript bundle parses without syntax errors', bundleSyntax.status === 0],
