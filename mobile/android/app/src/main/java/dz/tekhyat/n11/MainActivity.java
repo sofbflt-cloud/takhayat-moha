@@ -418,7 +418,12 @@ public final class MainActivity extends android.app.Activity {
 
         private static java.util.Map<String, String> headers() {
             java.util.Map<String, String> result = new java.util.HashMap<>();
-            result.put("Cache-Control", "no-cache");
+            // Explicit same-origin headers keep module and resource fetches consistent across WebView versions.
+            result.put("Access-Control-Allow-Origin", "https://" + ASSET_HOST);
+            result.put("Access-Control-Allow-Methods", "GET, HEAD, OPTIONS");
+            result.put("Access-Control-Allow-Headers", "Content-Type, Range");
+            result.put("Cross-Origin-Resource-Policy", "same-origin");
+            result.put("Cache-Control", "no-store");
             result.put("X-Content-Type-Options", "nosniff");
             return result;
         }
