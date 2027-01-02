@@ -1,0 +1,115 @@
+name: Import Algerian vehicles and city assets
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/import-algerian-assets.yml"
+      - "scripts/import-algerian-assets.mjs"
+      - "scripts/patch-build.mjs"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import-assets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Download and reassemble all 33 source parts
+        shell: bash
+        run: |
+          set -euo pipefail
+          ROOT="$RUNNER_TEMP/cars-cities-import"
+          mkdir -p "$ROOT/parts" "$ROOT/extracted"
+          cd "$ROOT/parts"
+          for i in $(seq 1 33); do
+            printf -v name 'CARS ALGIRAN%02d.zip' "$i"
+            printf -v url 'https://raw.githubusercontent.com/sofbflt-cloud/CARS-AND-CITIS/main/CARS%%20ALGIRAN%02d.zip' "$i"
+            curl --fail --location --retry 4 --retry-all-errors --connect-timeout 30 "$url" -o "$name"
+            test -s "$name"
+          done
+          cat CARS\ ALGIRAN*.zip > "$ROOT/CARS-AND-CITIS-combined.zip"
+          python3 - "$ROOT" <<'PY'
+          import sys, zipfile, pathlib, shutil, json
+          root=pathlib.Path(sys.argv[1])
+          archive=root/"CARS-AND-CITIS-combined.zip"
+          extracted=root/"extracted"
+          report={"combined_zip_valid":False,"nested_archives":[],"crc_failures":[],"unsafe_members":[]}
+          with zipfile.ZipFile(archive) as z:
+            bad=z.testzip()
+            if bad: raise SystemExit("Combined source ZIP CRC failure: "+bad)
+            report["combined_zip_valid"]=True
+            for info in z.infolist():
+              if info.is_dir(): continue
+              rel=pathlib.PurePosixPath(info.filename)
+              if rel.is_absolute() or ".." in rel.parts or ((info.external_attr>>16)&0o170000)==0o120000 or info.flag_bits&1:
+                report["unsafe_members"].append(info.filename); continue
+              dest=extracted.joinpath(*rel.parts)
+              dest.parent.mkdir(parents=True,exist_ok=True)
+              with z.open(info) as src,dest.open("wb") as dst: shutil.copyfileobj(src,dst)
+          processed=set()
+          expanded=0
+          while True:
+            candidates=[p for p in sorted(extracted.rglob("*.zip")) if str(p.resolve()) not in processed]
+            if not candidates: break
+            for zpath in candidates:
+              processed.add(str(zpath.resolve()))
+              out=zpath.parent/(zpath.stem+"__extracted")
+              out.mkdir(exist_ok=True)
+              record={"archive":str(zpath.relative_to(extracted)),"extracted":0,"crc_errors":[]}
+              try:
+                with zipfile.ZipFile(zpath) as z:
+                  for info in z.infolist():
+                    if info.is_dir(): continue
+                    rel=pathlib.PurePosixPath(info.filename)
+                    if rel.is_absolute() or ".." in rel.parts or ((info.external_attr>>16)&0o170000)==0o120000 or info.flag_bits&1:
+                      report["unsafe_members"].append(str(zpath)+":"+info.filename); continue
+                    expanded+=info.file_size
+                    if expanded>3*1024**3: raise RuntimeError("Nested archive extraction limit exceeded (3 GiB).")
+                    dest=out.joinpath(*rel.parts)
+                    dest.parent.mkdir(parents=True,exist_ok=True)
+                    try:
+                      with z.open(info) as src,dest.open("wb") as dst: shutil.copyfileobj(src,dst)
+                      record["extracted"]+=1
+                    except Exception as e:
+                      try: dest.unlink()
+                      except FileNotFoundError: pass
+                      record["crc_errors"].append({"member":info.filename,"error":str(e)[:180]})
+                      report["crc_failures"].append({"archive":record["archive"],"member":info.filename,"error":str(e)[:180]})
+              except Exception as e:
+                record["archive_error"]=str(e)[:180]
+              report["nested_archives"].append(record)
+          (root/"source-extraction-report.json").write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding="utf-8")
+          print("Nested ZIP archives:",len(report["nested_archives"]))
+          print("Member CRC failures:",len(report["crc_failures"]))
+          print("Unsafe members skipped:",len(report["unsafe_members"]))
+          PY
+          echo "ALGIRAN_SOURCE=$ROOT/extracted/CARS ALGIRAN" >> "$GITHUB_ENV"
+      - name: Import, normalize and catalogue GLB assets
+        run: node scripts/import-algerian-assets.mjs "$ALGIRAN_SOURCE"
+      - name: Patch runtime catalogue and verify project
+        run: |
+          npm test
+          npm run patch:build
+          npm run verify
+      - name: Commit imported models and manifests
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add game/models/cars game/models/traffic/manifest.json game/models/cities assets/algerian-pack docs/ALGERIAN_ASSET_IMPORT.md game/assets
+          if git diff --cached --quiet; then
+            echo "No Algerian asset changes to commit."
+            exit 0
+          fi
+          git commit -m "Import Algerian police, emergency, truck and city assets"
+          git push origin HEAD:main
