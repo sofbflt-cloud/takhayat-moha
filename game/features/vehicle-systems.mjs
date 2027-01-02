@@ -36,16 +36,87 @@ export class VehicleSystems {
     return !!this.settings.value.manualTransmission || game.spec?.gearbox === 'manual';
   }
 
+  _playEngineStateSound(game, event) {
+    const sound = game?.sound;
+    if (!sound) return false;
+
+    const emit = () => {
+      const context = sound.ctx;
+      if (!context || !sound.bus || context.state === 'closed') return false;
+      const at = context.currentTime + 0.015;
+      const burst = (...args) => {
+        try { sound.burst?.(...args); } catch (error) { console.warn('[نطيرو] engine transition sound failed', error); }
+      };
+
+      if (event === 'shutdown') {
+        burst(0.22, 'lowpass', 220, 52, 0.85, 0.09);
+        return true;
+      }
+      if (event === 'stall') {
+        burst(0.11, 'lowpass', 190, 55, 0.8, 0.12);
+        burst(0.085, 'bandpass', 760, 220, 1.2, 0.065, 0.07);
+        return true;
+      }
+      if (event === 'fired') {
+        burst(0.045, 'highpass', 3600, 1100, 1, 0.028);
+        return true;
+      }
+      if (event !== 'starter') return false;
+
+      const diesel = !!game.spec?.diesel;
+      const crank = context.createOscillator();
+      const whirr = context.createOscillator();
+      const filter = context.createBiquadFilter();
+      const envelope = context.createGain();
+      crank.type = 'sawtooth';
+      whirr.type = 'triangle';
+      filter.type = 'lowpass';
+      filter.frequency.value = diesel ? 390 : 560;
+      crank.frequency.setValueAtTime(diesel ? 63 : 86, at);
+      crank.frequency.exponentialRampToValueAtTime(diesel ? 43 : 58, at + 0.62);
+      whirr.frequency.setValueAtTime(diesel ? 132 : 178, at);
+      whirr.frequency.exponentialRampToValueAtTime(diesel ? 91 : 124, at + 0.62);
+      envelope.gain.setValueAtTime(0.0001, at);
+      envelope.gain.linearRampToValueAtTime(diesel ? 0.082 : 0.068, at + 0.045);
+      envelope.gain.setValueAtTime(diesel ? 0.062 : 0.052, at + 0.23);
+      envelope.gain.exponentialRampToValueAtTime(0.0001, at + 0.66);
+      crank.connect(filter);
+      whirr.connect(filter);
+      filter.connect(envelope).connect(sound.bus);
+      crank.start(at);
+      whirr.start(at);
+      crank.stop(at + 0.68);
+      whirr.stop(at + 0.68);
+      burst(0.04, 'bandpass', 2600, 850, 1, 0.025);
+      return true;
+    };
+
+    try {
+      if (sound.ctx) return emit();
+      sound.start?.();
+      const ready = sound.starting;
+      if (ready && typeof ready.then === 'function') {
+        ready.then(emit).catch((error) => console.warn('[نطيرو] engine audio could not start', error));
+        return true;
+      }
+    } catch (error) {
+      console.warn('[نطيرو] engine audio transition skipped', error);
+    }
+    return false;
+  }
+
   toggleIgnition(game = null) {
     if (this.engineState === 'RUNNING') {
       this.engineState = 'OFF';
       this.cruiseEnabled = false;
+      this._playEngineStateSound(game, 'shutdown');
       this.notify('تم إطفاء المحرك');
     } else {
       if (game && this.isManual(game) && this.clutch < 0.65) { this.notify('اضغط القابض قبل تشغيل المحرك'); return false; }
       this.engineState = 'STARTING';
       this.startTimer = 0.95;
       this.stallTimer = 0;
+      this._playEngineStateSound(game, 'starter');
       this.notify('جاري تشغيل المحرك…');
     }
     this.settings.set('ignition', this.engineState);
@@ -281,6 +352,7 @@ export class VehicleSystems {
       if (this.startTimer === 0) {
         this.engineState = 'RUNNING';
         this.settings.set('ignition', 'RUNNING');
+        this._playEngineStateSound(game, 'fired');
         this.notify('المحرك يعمل');
       }
     }
@@ -340,6 +412,7 @@ export class VehicleSystems {
         this.cruiseEnabled = false;
         phys.pull = 0;
         result.throttle = 0;
+        this._playEngineStateSound(game, 'stall');
         this.notify('توقف المحرك: اضغط القابض ثم أعد التشغيل بالمفتاح I');
       }
     }
