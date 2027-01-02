@@ -1,10 +1,19 @@
-# TEKHYAT N11 — Android-first mobile project
+# TEKHYAT N11 — Android application
 
-TEKHYAT N11 now includes a native Android application project that hosts the existing Three.js/WebGL driving game. The Electron desktop shell is retained as a separate target; Android does not run Electron.
+TEKHYAT N11 includes a native Android application under `mobile/android/`. The app hosts the existing Three.js/WebGL game in an accelerated Android WebView and packages the game and its assets locally in the APK.
 
-## Android mobile app
+## Android compatibility
 
-The native Android project is under `mobile/android/`. It uses an Android Activity and a hardware-accelerated WebView with `WebViewAssetLoader` on a secure local HTTPS origin. The application starts in landscape immersive mode, packages the game files locally inside the APK, keeps the original touch controls, retains the offline activation gate, and exposes a restricted native bridge for exit, clipboard, and Telegram actions.
+- Minimum Android version: **Android 5.0 (API 21)**.
+- The APK is a single, universal APK; the Android wrapper has no ABI-specific native libraries.
+- The game engine is Three.js r188 and requires **WebGL 2**. Actual playability therefore also depends on the device GPU, its graphics driver, and an up-to-date Android System WebView. Android version alone cannot guarantee WebGL 2 support.
+- The app checks WebGL 2 at startup. Unsupported devices display a compatibility explanation instead of leaving the player with a blank game screen.
+- The mobile profile starts with the low graphics preset, disables MSAA, and keeps the existing player settings if they were already selected.
+- If the renderer exits or loading fails, the app records the device, Android, WebView, JavaScript-console, HTTP, and renderer details. The diagnostic report can be copied from the in-app error prompt.
+
+The app retains the offline activation gate and the limited Android bridge for exit, copy, and Telegram actions. Game files are served from a local HTTPS origin through `WebViewAssetLoader`; direct file access is disabled.
+
+## Build and verification
 
 Build requirements: JDK 17, Android SDK Platform 35, Android Build Tools 35.0.0, and Gradle 8.11.1.
 
@@ -15,32 +24,23 @@ npm run mobile:verify
 npm run mobile:build:debug
 ```
 
-The debug APK is produced at `mobile/android/app/build/outputs/apk/debug/app-debug.apk`. GitHub Actions in `.github/workflows/android-build.yml` builds and uploads the APK after all game assets are present in the repository. A Play Store release still requires a signing key, release signing configuration, and physical-device testing.
+The universal debug APK is produced at:
+
+`mobile/android/app/build/outputs/apk/debug/app-debug.apk`
+
+GitHub Actions runs the feature tests, Android static verification, Android Lint (including minimum-API checks), builds the APK, verifies the package name/version/minimum SDK, and uploads the APK artifact.
 
 ## Project layout
 
-- `main.cjs`, `preload.cjs`, `activation.cjs`: Electron desktop shell and its offline activation flow.
 - `game/`: game client, maps, vehicle and traffic models, audio, fonts, Draco files, and extension modules.
 - `game/features/`: vehicle systems, road rules, controller input, HUD editor, UI, and bootstrap.
-- `mobile/android/`: native Android app, WebView asset host, manifest, icon, and Gradle configuration.
+- `mobile/android/`: native Android app, WebView asset host, bridge, manifest, icon, and Gradle configuration.
+- `.github/workflows/android-build.yml`: Android lint/build/artifact workflow.
+- `scripts/`: bundle patch, integrity checks, release preflight, and Android verification.
 - `test/features/`: Node.js unit tests for the game feature layer.
-- `scripts/`: guarded bundle patch, integrity checks, release preflight, mobile verification, and source-upload helper.
-- `docs/`: engineering plan, algorithms, Android notes, and road-event authoring instructions.
 
-The core WebGL client under `game/assets/index-*.js` is the supplied production bundle. New gameplay features are kept in separate ES modules under `game/features/`.
+## Release and device testing
 
-## Full source upload to GitHub
+The debug APK is suitable for installation and testing outside the Play Store. A Play Store release still requires a production signing key, release-signing configuration, store compliance checks, and physical-device testing.
 
-The GitHub repository currently has the application configuration and Android project files, but the large binary game files (compiled WebGL bundle, maps, GLB models, audio, fonts, and WASM assets) still need to be transferred. The ChatGPT execution environment cannot push this 45 MB binary project archive directly.
-
-On a network-connected Windows computer, extract the complete project ZIP, open PowerShell in the extracted `Tekhyat-main` folder, and run:
-
-```powershell
-powershell -ExecutionPolicy Bypass -File .\scripts\push-complete-source.ps1 -SourceDirectory (Get-Location).Path
-```
-
-This creates `feature/full-project-source`, copies the complete project (excluding generated build/cache folders), commits it, and pushes it. The Android workflow then detects the game assets and creates the debug APK if the build passes. Open a PR from that branch to `main` after reviewing the uploaded tree.
-
-## Verification boundary
-
-Local checks: 17/17 feature unit tests, 6/6 bundle integrity checks, 13/13 release preflight inputs, and 15/15 Android static integration checks passed. The Android SDK and Gradle are not installed in the ChatGPT execution environment, so an APK has not yet been compiled here. The GitHub Android workflow currently verifies its configuration but skips the APK build while the large game assets are absent from the repository.
+The CI build confirms compilation and packaging, not successful gameplay on every phone. The final compatibility matrix must be tested on real devices across Android versions, GPU families, and WebView providers. Devices without WebGL 2 are not supported by the current Three.js renderer; the app now reports that limitation explicitly.

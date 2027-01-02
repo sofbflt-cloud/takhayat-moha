@@ -3,7 +3,7 @@ name: TEKHYAT N11 Android APK
 on:
   workflow_dispatch:
   push:
-    branches: [main, 'feature/**']
+    branches: [main, 'feature/**', 'fix/**']
   pull_request:
 
 permissions:
@@ -52,19 +52,26 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.11.1'
-      - name: Build Android debug APK
+      - name: Run Android compatibility lint and build universal APK
         if: ${{ steps.source.outputs.complete == 'true' }}
         working-directory: mobile/android
-        run: gradle --no-daemon --stacktrace assembleDebug
-      - name: Verify APK artifact
+        run: gradle --no-daemon --stacktrace lintDebug assembleDebug
+      - name: Verify universal APK metadata
         if: ${{ steps.source.outputs.complete == 'true' }}
         shell: bash
-        run: test -s mobile/android/app/build/outputs/apk/debug/app-debug.apk
-      - name: Upload Android APK
+        run: |
+          APK="mobile/android/app/build/outputs/apk/debug/app-debug.apk"
+          AAPT="$ANDROID_HOME/build-tools/35.0.0/aapt"
+          test -s "$APK"
+          "$AAPT" dump badging "$APK" | tee /tmp/tekhyat-apk-badging.txt
+          grep -F "package: name='dz.tekhyat.n11.debug' versionCode='140' versionName='1.4.0-debug'" /tmp/tekhyat-apk-badging.txt
+          grep -F "sdkVersion:'21'" /tmp/tekhyat-apk-badging.txt
+          grep -F "targetSdkVersion:'35'" /tmp/tekhyat-apk-badging.txt
+      - name: Upload universal Android APK
         if: ${{ steps.source.outputs.complete == 'true' }}
         uses: actions/upload-artifact@v4
         with:
-          name: tekhyat-n11-android-debug-apk
+          name: tekhyat-n11-android-universal-1.4.0
           path: mobile/android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 30

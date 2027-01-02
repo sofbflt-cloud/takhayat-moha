@@ -39,6 +39,7 @@ import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayDeque;
 import java.util.Locale;
 
 public final class MainActivity extends android.app.Activity {
@@ -51,6 +52,7 @@ public final class MainActivity extends android.app.Activity {
 
     private WebView webView;
     private boolean pageLoaded = false;
+    private final ArrayDeque<String> recentDiagnostics = new ArrayDeque<>();
 
     @SuppressLint({"SetJavaScriptEnabled", "JavascriptInterface"})
     @Override
@@ -60,6 +62,8 @@ public final class MainActivity extends android.app.Activity {
         getWindow().setNavigationBarColor(Color.rgb(16, 24, 31));
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         applyImmersiveMode();
+        recordDiagnostic("APP", "Started on " + Build.MANUFACTURER + " " + Build.MODEL
+                + ", Android " + Build.VERSION.RELEASE + " (API " + Build.VERSION.SDK_INT + ")");
 
         webView = new WebView(this);
         webView.setBackgroundColor(Color.rgb(16, 24, 31));
@@ -116,11 +120,34 @@ public final class MainActivity extends android.app.Activity {
             }
 
             @Override
+            public void onPageStarted(WebView view, String url, android.graphics.Bitmap favicon) {
+                super.onPageStarted(view, url, favicon);
+                recordDiagnostic("PAGE", "Started: " + url);
+            }
+
+            @Override
             public void onPageFinished(WebView view, String url) {
                 super.onPageFinished(view, url);
                 pageLoaded = true;
+                recordDiagnostic("PAGE", "Finished: " + url);
             }
 
+            @Override
+            public void onReceivedError(@NonNull WebView view, int errorCode,
+                                        @NonNull String description, @NonNull String failingUrl) {
+                super.onReceivedError(view, errorCode, description, failingUrl);
+                recordDiagnostic("LOAD", "code=" + errorCode + " " + description + " " + failingUrl);
+            }
+
+            @androidx.annotation.RequiresApi(api = Build.VERSION_CODES.M)
+            @Override
+            public void onReceivedHttpError(@NonNull WebView view, @NonNull WebResourceRequest request,
+                                           @NonNull WebResourceResponse response) {
+                super.onReceivedHttpError(view, request, response);
+                recordDiagnostic("HTTP", response.getStatusCode() + " " + request.getUrl());
+            }
+
+            @androidx.annotation.RequiresApi(api = Build.VERSION_CODES.O)
             @Override
             public boolean onRenderProcessGone(@NonNull WebView view, @NonNull android.webkit.RenderProcessGoneDetail detail) {
                 Log.e(TAG, "WebView renderer exited; didCrash=" + detail.didCrash()
@@ -132,9 +159,10 @@ public final class MainActivity extends android.app.Activity {
                     new AlertDialog.Builder(MainActivity.this)
                             .setTitle("توقف محرك عرض اللعبة")
                             .setMessage(detail.didCrash()
-                                    ? "توقف محرك الرسوميات أثناء تشغيل اللعبة. خفّضنا إعدادات الهاتف؛ أعد تشغيل التطبيق للمحاولة مرة أخرى."
+                                    ? "انهار محرك عرض اللعبة أثناء التشغيل. أعد تشغيل التطبيق؛ وإذا تكرر الخطأ انسخ تقرير التشخيص وأرسله للدعم."
                                     : "أوقف النظام محرك عرض اللعبة بسبب ضغط الذاكرة. أعد تشغيل التطبيق وحاول مرة أخرى.")
                             .setCancelable(false)
+                            .setNeutralButton("نسخ تقرير التشخيص", (dialog, which) -> copyDiagnosticsToClipboard())
                             .setPositiveButton("إعادة تشغيل", (dialog, which) -> recreate())
                             .setNegativeButton("خروج", (dialog, which) -> finish())
                             .show();
@@ -148,8 +176,12 @@ public final class MainActivity extends android.app.Activity {
         webView.setWebChromeClient(new WebChromeClient() {
             @Override
             public boolean onConsoleMessage(ConsoleMessage message) {
+                boolean isProblem = message.messageLevel() == ConsoleMessage.MessageLevel.ERROR
+                        || message.messageLevel() == ConsoleMessage.MessageLevel.WARNING;
                 int priority = message.messageLevel() == ConsoleMessage.MessageLevel.ERROR ? Log.ERROR : Log.DEBUG;
-                Log.println(priority, TAG, message.message() + " @ " + message.sourceId() + ":" + message.lineNumber());
+                String line = message.message() + " @ " + message.sourceId() + ":" + message.lineNumber();
+                if (isProblem) recordDiagnostic("JS " + message.messageLevel(), line);
+                Log.println(priority, TAG, line);
                 return true;
             }
 
@@ -255,6 +287,56 @@ public final class MainActivity extends android.app.Activity {
         }
     }
 
+    private void recordDiagnostic(String source, String message) {
+        String safe = message == null ? "(no details)" : message.replace('\n', ' ').replace('\r', ' ');
+        if (safe.length() > 1200) safe = safe.substring(0, 1200);
+        String entry = System.currentTimeMillis() + " [" + source + "] " + safe;
+        synchronized (recentDiagnostics) {
+            while (recentDiagnostics.size() >= 80) recentDiagnostics.removeFirst();
+            recentDiagnostics.addLast(entry);
+        }
+        Log.println("JS".equals(source) || source.startsWith("JS ") || "HTTP".equals(source)
+                ? Log.WARN : Log.INFO, TAG, entry);
+    }
+
+    private String buildDiagnosticReport() {
+        StringBuilder report = new StringBuilder();
+        report.append("TEKHYAT N11 diagnostic report\n");
+        report.append("App version: ").append(BuildConfig.VERSION_NAME).append('\n');
+        report.append("Manufacturer: ").append(Build.MANUFACTURER).append('\n');
+        report.append("Model: ").append(Build.MODEL).append('\n');
+        report.append("Android: ").append(Build.VERSION.RELEASE).append(" (API ")
+                .append(Build.VERSION.SDK_INT).append(")\n");
+        report.append("ABIs: ");
+        for (int i = 0; i < Build.SUPPORTED_ABIS.length; i++) {
+            if (i > 0) report.append(", ");
+            report.append(Build.SUPPORTED_ABIS[i]);
+        }
+        report.append('\n');
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            android.content.pm.PackageInfo webViewPackage = WebView.getCurrentWebViewPackage();
+            if (webViewPackage != null) {
+                report.append("WebView: ").append(webViewPackage.packageName).append(" ")
+                        .append(webViewPackage.versionName).append('\n');
+            }
+        }
+        report.append("\nRecent events:\n");
+        synchronized (recentDiagnostics) {
+            for (String entry : recentDiagnostics) report.append(entry).append('\n');
+        }
+        return report.toString();
+    }
+
+    private void copyDiagnosticsToClipboard() {
+        ClipboardManager clipboard = (ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
+        if (clipboard == null) {
+            Toast.makeText(this, "تعذر فتح الحافظة", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        clipboard.setPrimaryClip(ClipData.newPlainText("TEKHYAT N11 diagnostics", buildDiagnosticReport()));
+        Toast.makeText(this, "تم نسخ تقرير التشخيص", Toast.LENGTH_LONG).show();
+    }
+
     private WebResourceResponse blockedResponse() {
         return new WebResourceResponse("text/plain", "UTF-8", 403, "Forbidden", null,
                 new ByteArrayInputStream(new byte[0]));
@@ -312,6 +394,16 @@ public final class MainActivity extends android.app.Activity {
         public void openTelegram() {
             runOnUiThread(() -> openExternal(Uri.parse(TELEGRAM_URL)));
         }
+
+        @JavascriptInterface
+        public void logError(String message) {
+            recordDiagnostic("JS", message);
+        }
+
+        @JavascriptInterface
+        public void copyDiagnostics() {
+            runOnUiThread(MainActivity.this::copyDiagnosticsToClipboard);
+        }
     }
 
     private static final class GameAssetsHandler implements WebViewAssetLoader.PathHandler {
@@ -325,7 +417,7 @@ public final class MainActivity extends android.app.Activity {
         @Override
         public WebResourceResponse handle(@NonNull String path) {
             String clean = path == null ? "" : path.replace('\\', '/');
-            if (clean.startsWith("/") || clean.contains("..") || clean.isBlank()) return null;
+            if (clean.startsWith("/") || clean.contains("..") || clean.trim().isEmpty()) return null;
             try {
                 if ("game/index.html".equals(clean)) {
                     byte[] html = readAll(assets.open(clean));

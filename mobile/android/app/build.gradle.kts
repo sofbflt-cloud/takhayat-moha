@@ -20,10 +20,10 @@ android {
 
     defaultConfig {
         applicationId = "dz.tekhyat.n11"
-        minSdk = 26
+        minSdk = 21
         targetSdk = 35
-        versionCode = 131
-        versionName = "1.3.1"
+        versionCode = 140
+        versionName = "1.4.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
