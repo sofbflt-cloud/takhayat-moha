@@ -9,8 +9,8 @@
 ```json
 {
   "texts": {
-    "يلا نسوقو": "ابدأ القيادة",
-    "إعدادات اللعبة": "الضبط",
+    "يلا نسوقو": "يلا نسوقو",
+    "إعدادات اللعبة": "إعدادات اللعبة",
     "El Hamiz": "الحميز"
   }
 }
@@ -30,7 +30,7 @@
 المصادر تشمل:
 
 - `game/assets/index-BKADp_PW.js`: واجهة اللعبة الأساسية والرسائل المضمنة في الحزمة.
-- `game/features/*.mjs`: الإعدادات والتحكم وأنظمة السيارة والطريق.
+- `game/features/boot.mjs` و`controls.mjs` و`touch-arrows.mjs` و`vehicle-systems.mjs` و`road-systems.mjs`: تشغيل أنظمة القيادة والتحكم والطريق.
 - `game/map/algiers.json` و`game/map/oran.json`: أسماء المواقع والأحياء على الخريطة.
 - `game/models/cars/manifest.json` و`game/models/traffic/manifest.json`: أسماء السيارات والمركبات.
 - `game/index.html`: عنوان الصفحة وبياناتها الوصفية.

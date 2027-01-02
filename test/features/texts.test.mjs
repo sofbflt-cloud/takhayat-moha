@@ -48,3 +48,20 @@ test('text loader is placed after the game bundle and before the UI bootstrap', 
   const bootstrap = html.indexOf('./features/boot.mjs');
   assert.ok(loader >= 0 && bundle > loader && bootstrap > bundle);
 });
+
+
+test('Algerian Arabic replacements are the visible values and legacy settings entries are removed', () => {
+  const values = Object.values(catalog.texts);
+  for (const phrase of [
+    'الصابلات! واش رايكم نوقفو نشربو قهوة؟',
+    'المطار قريب، بصح مازال ما حانش وقت الطيارة!',
+    'الملعب! نهار الديربي، ما تدوزش من هنا!',
+    'باب الواد! يا سلام على ريحة السردين!',
+    'بالشوية، هاذ الطريق كامل دورانات!',
+    'الرويبة؟ وقيلا فوتنا الطريق تاع الدار!',
+    'الجاية قريبة ·',
+    'الفلاشر'
+  ]) assert.ok(values.includes(phrase), phrase);
+  assert.ok(!Object.values(catalog.references).some(refs => refs.includes('game/features/ui.mjs')));
+  assert.ok(!Object.values(catalog.references).some(refs => refs.includes('game/features/hud-editor.mjs')));
+});

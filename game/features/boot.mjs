@@ -1,9 +1,8 @@
 import { SettingsStore, clamp } from './core.mjs';
 import { Controls } from './controls.mjs';
+import { TouchArrows } from './touch-arrows.mjs';
 import { VehicleSystems } from './vehicle-systems.mjs';
 import { RoadSystems } from './road-systems.mjs';
-import { HudEditor } from './hud-editor.mjs';
-import { FeatureUI } from './ui.mjs';
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -57,6 +56,7 @@ async function boot() {
     else if (action === 'gamepadDisconnected') notify('تم فصل وحدة التحكم');
   });
   vehicle = new VehicleSystems(settings, controls, notify);
+  const touchArrows = new TouchArrows(game.input);
   road = new RoadSystems(settings, notify);
 
   const route = String(game.mapId || 'n11');
@@ -89,8 +89,6 @@ async function boot() {
     }
   };
 
-  const hudEditor = new HudEditor(settings, document.body);
-  const ui = new FeatureUI({ settings, vehicle, controls, road, hudEditor, game });
 
   const extensionApi = {
     version: '1.0.0',
@@ -98,15 +96,13 @@ async function boot() {
     controls,
     vehicle,
     road,
-    hudEditor,
-    ui,
+    touchArrows,
     detach() {
       if (detached) return;
       detached = true;
       if (game.input.read !== originalRead) game.input.read = originalRead;
       if (game.step !== originalStep) game.step = originalStep;
-      ui.dispose();
-      hudEditor.dispose();
+      touchArrows.dispose();
       controls.dispose();
       delete api.extensions;
       window.removeEventListener('pagehide', onPageHide);
@@ -117,7 +113,7 @@ async function boot() {
   api.extensions = extensionApi;
   window.__tekhyatFeatures = extensionApi;
   console.info('[TEKHYAT N11] extended systems ready', { route, state: game.state, car: game.spec?.id });
-  notify('تم تحميل اللعبة. اضغط زر الإعدادات لفتح مركز التحكم.', 4200);
+  notify('التحكم جاهز: الأسهم أو المقود على الشاشة.', 3200);
 }
 
 boot().catch((error) => {

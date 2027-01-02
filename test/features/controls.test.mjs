@@ -113,3 +113,33 @@ test('remapped base-game actions invoke the original game action bridge', () => 
     else delete globalThis.navigator;
   }
 });
+
+
+test('keyboard arrow keys and on-screen steering arrows share the steering path', () => {
+  const oldWindow = globalThis.window;
+  const oldNavigator = Object.getOwnPropertyDescriptor(globalThis, 'navigator');
+  globalThis.window = new FakeWindow();
+  Object.defineProperty(globalThis, 'navigator', { configurable: true, value: { getGamepads: () => [] } });
+  try {
+    const input = { down: new Set(), touch: { steer: 0, steerArrows: 0 } };
+    const controls = new Controls(makeSettings(), input);
+    window.dispatch('keydown', { code: 'ArrowLeft', repeat: false });
+    assert.equal(controls.read().steer, 1);
+    window.dispatch('keyup', { code: 'ArrowLeft' });
+    window.dispatch('keydown', { code: 'ArrowRight', repeat: false });
+    assert.equal(controls.read().steer, -1);
+    window.dispatch('keyup', { code: 'ArrowRight' });
+    input.touch.steerArrows = 1;
+    assert.equal(controls.read().steer, 1);
+    input.touch.steerArrows = -1;
+    assert.equal(controls.read().steer, -1);
+    input.touch.steerArrows = 0;
+    input.touch.steer = 0.4;
+    assert.equal(controls.read().steer, 0.4);
+    controls.dispose();
+  } finally {
+    globalThis.window = oldWindow;
+    if (oldNavigator) Object.defineProperty(globalThis, 'navigator', oldNavigator);
+    else delete globalThis.navigator;
+  }
+});

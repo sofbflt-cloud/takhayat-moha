@@ -17,7 +17,7 @@ The Android and Windows desktop versions now open the game directly without an a
 
 All editable display phrases are centralized in `game/texts/ar.json`. Change the value on the right side of an entry in `texts`, and keep the original phrase on the left unchanged. The `references` section maps each phrase to the original source file where it appears. The runtime loader applies the catalog to game text and dynamically created interface elements.
 
-The in-game settings panel has been redesigned as a responsive control center with vehicle, controls, road, and HUD sections. Changes continue to save locally on the device.
+The original game settings interface is retained; the additional extension settings panel and HUD editor have been removed. Mobile steering supports the on-screen wheel and dedicated left/right buttons, while keyboard arrows and physical Gamepad/steering-wheel axes are supported. Android starts with balanced normal graphics and keeps adaptive quality scaling enabled.
 
 ## Build and verification
 

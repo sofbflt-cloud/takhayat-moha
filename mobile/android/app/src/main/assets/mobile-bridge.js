@@ -5,10 +5,15 @@
   const nativeBridge = window.TekhyatAndroid || null;
   window.tekhyatMobile = true;
 
-  // Native phones start with the light graphics preset unless the player already chose one.
+  // Balanced clarity with the game's adaptive quality scaling. Keep explicit ultra/normal choices.
+  // Previous versions forced eco; migrate that default once so the image is clearer without disabling adaptation.
   try {
-    if (localStorage.getItem('tekhyat.graphics') === null) {
-      localStorage.setItem('tekhyat.graphics', 'eco');
+    if (localStorage.getItem('tekhyat.mobile.profile') !== 'balanced-v2') {
+      const current = localStorage.getItem('tekhyat.graphics');
+      if (current === null || current === 'eco') {
+        localStorage.setItem('tekhyat.graphics', 'normal');
+      }
+      localStorage.setItem('tekhyat.mobile.profile', 'balanced-v2');
     }
   } catch (_) {}
 

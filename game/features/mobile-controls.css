@@ -1,0 +1,50 @@
+/* Separate left/right touch steering; the original wheel stays in place. */
+#touch .touch-arrows {
+  position: absolute;
+  z-index: 30;
+  left: max(16px, env(safe-area-inset-left));
+  bottom: calc(min(46vh, 184px) + 20px);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  pointer-events: auto;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+#touch .touch-arrow {
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  padding: 0;
+  border: 1px solid #ffffff55;
+  border-radius: 15px;
+  background: linear-gradient(145deg, #263741ef, #111a20ef);
+  color: #f5ead5;
+  font: 900 23px/1 Arial, sans-serif;
+  text-shadow: 0 1px 4px #000;
+  box-shadow: 0 6px 18px #0007, inset 0 1px #ffffff20;
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+#touch .touch-arrow.is-pressed {
+  border-color: #f4ce83;
+  background: linear-gradient(145deg, #d49b42, #875a20);
+  color: #17130d;
+  transform: translateY(1px) scale(.97);
+}
+#ui :is(button, label, input, select, textarea, span, p, small, b, strong, h1, h2, h3, h4, output, kbd),
+#touch :is(button, b) {
+  -webkit-text-stroke: .13px currentColor;
+  text-rendering: optimizeLegibility;
+}
+@media (max-height: 520px) {
+  #touch .touch-arrow { width: 44px; height: 44px; border-radius: 13px; font-size: 21px; }
+  #touch .touch-arrows { gap: 8px; bottom: calc(min(46vh, 160px) + 18px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #touch .touch-arrow { transition: none; }
+}

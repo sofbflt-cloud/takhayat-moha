@@ -30,6 +30,9 @@ jobs:
       - name: Run game feature unit tests
         if: ${{ hashFiles('test/features/*.test.mjs') != '' }}
         run: npm test
+      - name: Verify game bundle and extension integration
+        if: ${{ hashFiles('scripts/verify-build.mjs') != '' }}
+        run: npm run verify
       - name: Verify Android project configuration
         if: ${{ steps.source.outputs.complete == 'true' }}
         run: npm run mobile:verify
@@ -64,14 +67,14 @@ jobs:
           AAPT="$ANDROID_HOME/build-tools/35.0.0/aapt"
           test -s "$APK"
           "$AAPT" dump badging "$APK" | tee /tmp/tekhyat-apk-badging.txt
-          grep -F "package: name='dz.tekhyat.n11.debug' versionCode='140' versionName='1.4.0-debug'" /tmp/tekhyat-apk-badging.txt
+          grep -F "package: name='dz.tekhyat.n11.debug' versionCode='141' versionName='1.4.1-debug'" /tmp/tekhyat-apk-badging.txt
           grep -F "sdkVersion:'21'" /tmp/tekhyat-apk-badging.txt
           grep -F "targetSdkVersion:'35'" /tmp/tekhyat-apk-badging.txt
       - name: Upload universal Android APK
         if: ${{ steps.source.outputs.complete == 'true' }}
         uses: actions/upload-artifact@v4
         with:
-          name: tekhyat-n11-android-universal-1.4.0
+          name: tekhyat-n11-android-universal-1.4.1
           path: mobile/android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 30

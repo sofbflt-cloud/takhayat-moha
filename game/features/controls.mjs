@@ -120,7 +120,8 @@ export class Controls {
     const dz = clamp(gp.deadzone ?? 0.08, 0, 0.35);
     const axis = pad ? axisValue(pad.axes?.[gp.steerAxis ?? 0] ?? 0, dz, !!gp.invertSteer) : 0;
     const keyboardSteer = (keys('steerLeft') ? 1 : 0) - (keys('steerRight') ? 1 : 0);
-    const steer = clamp(keyboardSteer + (Number(touch.steer) || 0) - axis, -1, 1);
+    const touchArrows = Number(touch.steerArrows) || 0;
+    const steer = clamp(keyboardSteer + (Number(touch.steer) || 0) + touchArrows - axis, -1, 1);
     const handbrake = keys('handbrake') || !!touch.hand || (pad ? buttonValue(pad.buttons?.[gp.handbrakeButton ?? 0]) > 0.55 : false);
     const pedalAxis = (index) => {
       const value = Number(pad?.axes?.[index]);
