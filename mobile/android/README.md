@@ -8,8 +8,10 @@ This is a native Android application shell around the existing TEKHYAT N11 WebGL
 - Local game assets are copied into the APK at build time from the repository's `game/` directory.
 - WebViewAssetLoader serves the game from the secure virtual HTTPS origin `appassets.androidplatform.net`; no file:// access or cleartext HTTP is enabled.
 - WebAssembly, Draco, GLB, audio, fonts, maps, ES modules and styles have explicit MIME types.
-- Original offline activation gate is retained using the same access code and locally persisted activation state.
+- The game opens directly; there is no activation-code screen.
 - Touch input remains the game's own implementation; Android back/exit and copy/Telegram bridges are native.
+- The shared text catalog at `game/texts/ar.json` is included in the APK and loaded at runtime. Edit values in `texts` and keep each original phrase key unchanged.
+- The settings UI is a responsive in-game control center with vehicle, controller, road and HUD sections.
 - WebView debugging is enabled only in debug builds.
 
 ## Build
@@ -27,6 +29,10 @@ APK output:
 `app/build/outputs/apk/debug/app-debug.apk`
 
 The debug APK is installable for testing. For a public Play Store release, configure an Android signing key in CI secrets, replace the debug target with a signed release build, and complete device/GPU testing.
+
+## Editing game text
+
+Edit `game/texts/ar.json`. Each `texts` key is the original phrase and its value is the visible phrase. The `references` object lists the source path(s) for each key. The catalog loader observes the main document and open Shadow DOM panels, so changes also apply to UI created while playing.
 
 ## Project source
 
