@@ -9,9 +9,7 @@ const FRENCH_FALLBACKS = Object.freeze({
   'انعطاف يسار': 'Tourner à gauche',
   'انعطاف يمين': 'Tourner à droite',
   'الصغيرة': 'Petite citadine',
-  'انتهت مهلة انتظار محرك TEKHYAT N11': 'Le moteur TEKHYAT N11 a dépassé le délai de démarrage',
-  'تخياط · الصابلات': 'TEKHYAT · Les Sablettes',
-  'تخياط N11': 'TEKHYAT N11',
+  'انتهت مهلة انتظار محرك نطيرو': 'Le moteur de نطيرو a dépassé le délai de démarrage',
   'الصابلات! نحبسو على كريمة؟': 'Les Sablettes ! On s’arrête prendre une glace ?',
   'المطار قريب، بصح ما راناش نطيرو': 'L’aéroport est proche, mais on ne décolle pas.',
   'الملعب! نهار الدربي ما تفوتش من هنا': 'Le stade ! C’est le jour du derby, ne passe pas par ici.',
@@ -92,7 +90,7 @@ export async function installTextCatalog({
       throw new Error('Unsupported text catalog format');
     }
   } catch (error) {
-    console.warn('[TEKHYAT texts] external catalog unavailable; source text remains active', error);
+    console.warn('[نطيرو texts] external catalog unavailable; source text remains active', error);
     return { loaded: false, count: 0, setLocale() {}, disconnect() {} };
   }
 
@@ -207,7 +205,7 @@ export async function installTextCatalog({
         prototype[method] = wrapped;
         canvasPatches.push({ prototype, method, original, wrapped });
       } catch (error) {
-        console.warn('[TEKHYAT texts] Canvas text hook unavailable', method, error);
+        console.warn('[نطيرو texts] Canvas text hook unavailable', method, error);
       }
     }
   }
@@ -222,7 +220,7 @@ export async function installTextCatalog({
     };
     patched = true;
   } catch (error) {
-    console.warn('[TEKHYAT texts] Shadow DOM hook unavailable', error);
+    console.warn('[نطيرو texts] Shadow DOM hook unavailable', error);
   }
 
   function setLocale(locale) {
