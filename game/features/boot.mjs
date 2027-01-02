@@ -10,17 +10,33 @@ async function waitForRuntime(timeoutMs = 90000) {
   const started = performance.now();
   while (performance.now() - started < timeoutMs) {
     const api = window.__tekhyat;
-    if (api?.game && api?.ready) {
-      const remaining = Math.max(1, timeoutMs - (performance.now() - started));
-      await new Promise((resolve, reject) => {
-        const timer = setTimeout(() => reject(new Error('انتهت مهلة تهيئة محرك نطيرو بعد تحميل موارد المركبات')), remaining);
-        Promise.resolve(api.ready).then(
-          (value) => { clearTimeout(timer); resolve(value); },
-          (error) => { clearTimeout(timer); reject(error); }
-        );
-      });
-      // Physics is created when a vehicle is spawned; it is not a startup prerequisite.
-      if (api.game?.input && typeof api.game?.step === 'function') return api;
+    const game = api?.game;
+    // A usable game API is authoritative; some builds do not expose api.ready.
+    if (game?.input && typeof game.input.read === 'function' && typeof game.step === 'function') {
+      const ready = api.ready;
+      if (ready === false) {
+        await sleep(80);
+        continue;
+      }
+      if (ready && typeof ready.then === 'function') {
+        const remaining = Math.max(1, timeoutMs - (performance.now() - started));
+        try {
+          await new Promise((resolve, reject) => {
+            const timer = setTimeout(() => reject(new Error('انتهت مهلة تهيئة محرك نطيرو')), remaining);
+            Promise.resolve(ready).then(
+              (value) => { clearTimeout(timer); resolve(value); },
+              (error) => { clearTimeout(timer); reject(error); }
+            );
+          });
+        } catch (error) {
+          if (window.__tekhyat?.game?.input?.read && typeof window.__tekhyat.game.step === 'function') {
+            console.warn('[نطيرو] runtime readiness promise rejected; usable game API detected', error);
+            return window.__tekhyat;
+          }
+          throw error;
+        }
+      }
+      return api;
     }
     await sleep(80);
   }
@@ -127,8 +143,12 @@ async function boot() {
 boot().catch((error) => {
   console.error('[نطيرو] feature bootstrap failed', error);
   const message = document.createElement('div');
-  message.textContent = `تعذر تحميل الإضافات: ${error.message}`;
-  message.style.cssText = 'position:fixed;z-index:2147483647;bottom:12px;left:12px;max-width:80vw;padding:10px 14px;border-radius:10px;background:#6a2424;color:white;font:13px Arial,sans-serif';
+  message.textContent = `تعذر تحميل الإضافات: ${error?.message || error || 'خطأ غير معروف'}`;
+  message.style.cssText = 'position:fixed;z-index:2147483647;bottom:12px;left:12px;max-width:92vw;max-height:38vh;overflow:auto;padding:12px 14px;border-radius:10px;background:#6a2424;color:white;font:13px/1.6 Arial,sans-serif;white-space:pre-wrap;direction:rtl';
+  const details = document.createElement('small');
+  details.textContent = error?.stack ? String(error.stack).slice(0, 1800) : 'تحقق من تقرير التشخيص في التطبيق لمعرفة الملف أو المورد الذي فشل.';
+  details.style.cssText = 'display:block;margin-top:6px;opacity:.85;direction:ltr;text-align:left;font:11px/1.4 monospace';
+  message.append(details);
   document.body.append(message);
   setTimeout(() => message.remove(), 10000);
 });
