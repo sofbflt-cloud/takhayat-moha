@@ -48,3 +48,76 @@
 @media (prefers-reduced-motion: reduce) {
   #touch .touch-arrow { transition: none; }
 }
+
+
+/* Mobile control preferences live in Settings, not in the permanent driving HUD. */
+#sets .tekhyat-control-setting {
+  grid-template-columns: minmax(104px, 30%) minmax(0, 1fr);
+  align-items: center;
+  gap: 6px 12px;
+  padding: 11px 0;
+}
+#sets .tekh-setting-label b {
+  display: block;
+  font-size: 14px;
+  line-height: 1.35;
+}
+#sets .tekh-setting-label small {
+  display: block;
+  margin-top: 2px;
+  color: var(--dim);
+  font-size: 11px;
+  font-weight: 600;
+}
+#sets .tekh-control-setting .chips {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 0;
+}
+#sets .tekh-control-setting .chips button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 76px;
+  min-height: 40px;
+  padding: 7px 11px;
+  border: 1px solid #ffffff2a;
+  border-radius: 12px;
+  background: #18232b;
+  color: #e8edf0;
+  font: 800 12px/1.25 Cairo, Arial, sans-serif;
+  transition: background .16s ease, border-color .16s ease, transform .16s ease;
+}
+#sets .tekh-control-setting .chips button.on {
+  border-color: #e9b44c;
+  background: linear-gradient(145deg,#e7b85e,#a8712c);
+  color: #17130b;
+  box-shadow: 0 5px 14px #0005,inset 0 1px #fff8;
+}
+html[data-locale="ar"] #sets .tekh-control-setting [lang="fr"],
+html[data-locale="fr"] #sets .tekh-control-setting [lang="ar"] {
+  display: none !important;
+}
+html[data-locale="ar"] #sets .tekh-control-setting .tekh-setting-label {
+  text-align: right;
+  direction: rtl;
+}
+html[data-locale="fr"] #sets .tekh-control-setting .tekh-setting-label {
+  text-align: left;
+  direction: ltr;
+}
+html[data-steering-wheel="0"] #ui.phone #touch .whl {
+  display: none !important;
+}
+#n11-language-toggle {
+  display: none !important;
+}
+#sets .tekh-setting-option:focus-visible {
+  outline: 2px solid #f2cb80;
+  outline-offset: 2px;
+}
+@media (max-height: 520px) {
+  #sets .tekhyat-control-setting { padding: 7px 0; }
+  #sets .tekh-control-setting .chips button { min-height: 36px; padding: 5px 9px; }
+}
