@@ -18,7 +18,7 @@ const checks = [
   ['native Android activity present', java.includes('class MainActivity extends android.app.Activity')],
   ['Android 5.0 minimum supported by the WebView dependency', /minSdk\s*=\s*21/.test(gradle)],
   ['legacy-safe asset path validation avoids String.isBlank API 33', java.includes('clean.trim().isEmpty()') && !java.includes('clean.isBlank()')],
-  ['WebView and JavaScript startup failures are recorded for diagnostics', java.includes('onReceivedHttpError') && bridge.includes("addEventListener('error'") && java.includes('public void logError')],
+  ['WebView and JavaScript startup failures are recorded for diagnostics', java.includes('onReceivedError') && java.includes('onReceivedHttpError') && bridge.includes("addEventListener('error'") && java.includes('public void logError')],
   ['device diagnostic report can be copied from the Android app', java.includes('copyDiagnosticsToClipboard') && java.includes('public void copyDiagnostics')],
   ['renderer callback is annotated for Android 8 and newer', java.includes('@androidx.annotation.RequiresApi(api = Build.VERSION_CODES.O)')],
   ['HTTP diagnostics callback is guarded for Android 6 and newer', java.includes('@androidx.annotation.RequiresApi(api = Build.VERSION_CODES.M)')],
