@@ -200,7 +200,7 @@ public final class MainActivity extends android.app.Activity {
 
     private void showWebViewUnavailableDialog() {
         new AlertDialog.Builder(this)
-                .setTitle("TEKHYAT N11")
+                .setTitle("نطيرو")
                 .setMessage("تعذر تشغيل محرك العرض. حدّث أو فعّل Android System WebView وGoogle Chrome ثم أعد فتح التطبيق.")
                 .setCancelable(false)
                 .setNeutralButton("نسخ تقرير التشخيص", (dialog, which) -> {
@@ -246,7 +246,7 @@ public final class MainActivity extends android.app.Activity {
     public void onBackPressed() {
         if (webView != null && pageLoaded) {
             new AlertDialog.Builder(this)
-                    .setTitle("الخروج من TEKHYAT N11؟")
+                    .setTitle("الخروج من نطيرو؟")
                     .setMessage("هل تريد إغلاق اللعبة؟")
                     .setNegativeButton("متابعة اللعب", (dialog, which) -> dialog.dismiss())
                     .setPositiveButton("خروج", (dialog, which) -> finish())
@@ -270,7 +270,7 @@ public final class MainActivity extends android.app.Activity {
 
     private String buildDiagnosticReport() {
         StringBuilder report = new StringBuilder();
-        report.append("TEKHYAT N11 diagnostic report\n");
+        report.append("نطيرو diagnostic report\n");
         report.append("App version: ").append(BuildConfig.VERSION_NAME).append('\n');
         report.append("Manufacturer: ").append(Build.MANUFACTURER).append('\n');
         report.append("Model: ").append(Build.MODEL).append('\n');
@@ -303,7 +303,7 @@ public final class MainActivity extends android.app.Activity {
             Toast.makeText(this, "تعذر فتح الحافظة", Toast.LENGTH_SHORT).show();
             return;
         }
-        clipboard.setPrimaryClip(ClipData.newPlainText("TEKHYAT N11 diagnostics", buildDiagnosticReport()));
+        clipboard.setPrimaryClip(ClipData.newPlainText("نطيرو diagnostics", buildDiagnosticReport()));
         Toast.makeText(this, "تم نسخ تقرير التشخيص", Toast.LENGTH_LONG).show();
     }
 
@@ -356,7 +356,7 @@ public final class MainActivity extends android.app.Activity {
         public void copyText(String text) {
             runOnUiThread(() -> {
                 ClipboardManager clipboard = (ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
-                if (clipboard != null) clipboard.setPrimaryClip(ClipData.newPlainText("TEKHYAT N11", text == null ? "" : text));
+                if (clipboard != null) clipboard.setPrimaryClip(ClipData.newPlainText("نطيرو", text == null ? "" : text));
             });
         }
 
