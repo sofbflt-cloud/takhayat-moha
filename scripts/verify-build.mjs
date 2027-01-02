@@ -6,11 +6,15 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (relative) => fs.readFileSync(path.join(root, relative), 'utf8');
 const html = read('game/index.html');
 const main = read('main.cjs');
+const settingsUi = read('game/features/ui.mjs');
 const bundleName = html.match(/src=["']\.\/assets\/(index-[^"']+\.js)["']/)?.[1];
 if (!bundleName) throw new Error('Game bundle reference is missing');
 const bundle = read(`game/assets/${bundleName}`);
 const checks = [
   ['feature bootstrap referenced once', html.split('./features/boot.mjs').length - 1 === 1],
+  ['Windows app launches directly without an activation page', main.includes('show(HOME)') && !main.includes('activation.cjs') && !main.includes('gate.html')],
+  ['legacy activation source and screen removed', !fs.existsSync(path.join(root, 'activation.cjs')) && !fs.existsSync(path.join(root, 'shell/gate.html'))],
+  ['settings panel is a responsive modal control center', settingsUi.includes('aria-modal="true"') && settingsUi.includes('grid-template-columns:repeat(2,minmax(0,1fr))') && settingsUi.includes('data-tab="vehicle"') && settingsUi.includes('data-tab="controls"') && settingsUi.includes('data-tab="road"') && settingsUi.includes('data-tab="hud"')],
   ['external text loader runs before feature UI bootstrap', html.indexOf('./features/text-loader.mjs') >= 0 && html.indexOf('./features/text-loader.mjs') < html.indexOf('./assets/' + bundleName) && html.indexOf('./assets/' + bundleName) < html.indexOf('./features/boot.mjs')],
   ['external editable text catalog and runtime loader exist', fs.existsSync(path.join(root, 'game/texts/ar.json')) && fs.existsSync(path.join(root, 'game/features/text-runtime.mjs'))],
   ['text catalog keys have original-file references', (() => { const catalog = JSON.parse(read('game/texts/ar.json')); return Object.keys(catalog.texts || {}).length > 0 && Object.keys(catalog.texts).every((key) => Array.isArray(catalog.references?.[key]) && catalog.references[key].length > 0); })()],
