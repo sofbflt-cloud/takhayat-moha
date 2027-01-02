@@ -15,7 +15,7 @@ function formatStartupError(failure) {
   const source = failure.source ? ` [${failure.source}]` : '';
   const message = String(failure.message || failure).slice(0, 900);
   const stack = String(failure.stack || '').slice(0, 1400);
-  return `فشل إنشاء محرك نطيرو${source}: ${message}${stack ? `\\n${stack}` : ''}`;
+  return `فشل إنشاء محرك نطيرو${source}: ${message}${stack ? `\n${stack}` : ''}`;
 }
 
 function observeEngineInitialization(api, onReadyError) {
