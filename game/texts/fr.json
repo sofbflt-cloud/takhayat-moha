@@ -533,7 +533,11 @@
     "عين أزال": "Aïn Azel",
     "Aïn Azel": "Aïn Azel",
     "بريكة": "Barika",
-    "Barika": "Barika"
+    "Barika": "Barika",
+    "الأخضرية": "Lakhdaria",
+    "Lakhdaria": "Lakhdaria",
+    "نقاوس": "N’Gaous",
+    "N’Gaous": "N’Gaous"
   },
   "references": {
     "0 كم/س": [
@@ -1818,7 +1822,7 @@
       "game/assets/index-BKADp_PW.js"
     ],
     "Alger": [
-      "game/assets/index-BKADp_PW.js"
+      "game/map/algiers.json"
     ],
     "زرالدة": [
       "game/assets/index-BKADp_PW.js"
@@ -2182,6 +2186,18 @@
     ],
     "Barika": [
       "game/assets/index-BKADp_PW.js"
+    ],
+    "الأخضرية": [
+      "game/features/algerian-routes.json"
+    ],
+    "Lakhdaria": [
+      "game/features/algerian-routes.json"
+    ],
+    "نقاوس": [
+      "game/features/algerian-routes.json"
+    ],
+    "N’Gaous": [
+      "game/features/algerian-routes.json"
     ]
   },
   "sources": [
