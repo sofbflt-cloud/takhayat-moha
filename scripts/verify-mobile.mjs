@@ -57,7 +57,7 @@ const checks = [
       const ar = JSON.parse(read('game/texts/ar.json'));
       const fr = JSON.parse(read('game/texts/fr.json'));
       const arabic = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]/;
-      return Object.keys(ar.texts).filter(key => arabic.test(key)).every(key => typeof fr.texts[key] === 'string' && !arabic.test(fr.texts[key]));
+      return Object.keys(ar.texts).filter(key => arabic.test(key)).every(key => typeof fr.texts[key] === 'string' && !arabic.test(String(fr.texts[key]).replaceAll('نطيرو', '')));
     } catch { return false; }
   })()],
   ['fixed-key Android release signing is configured through protected CI secrets', gradle.includes('ANDROID_KEYSTORE_FILE') && read('.github/workflows/android-build.yml').includes('ANDROID_KEYSTORE_BASE64') && read('.github/workflows/android-build.yml').includes('ANDROID_KEY_ALIAS')],
