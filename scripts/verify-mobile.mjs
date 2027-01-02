@@ -56,7 +56,7 @@ const checks = [
     try {
       const ar = JSON.parse(read('game/texts/ar.json'));
       const fr = JSON.parse(read('game/texts/fr.json'));
-      const arabic = /[\\u0600-\\u06FF\\u0750-\\u077F\\u08A0-\\u08FF]/;
+      const arabic = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]/;
       return Object.keys(ar.texts).filter(key => arabic.test(key)).every(key => typeof fr.texts[key] === 'string' && !arabic.test(fr.texts[key]));
     } catch { return false; }
   })()],
