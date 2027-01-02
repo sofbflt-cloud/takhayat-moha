@@ -1032,7 +1032,8 @@
     "الأخضرية": "الأخضرية",
     "Lakhdaria": "الأخضرية",
     "نقاوس": "نقاوس",
-    "N’Gaous": "نقاوس"
+    "N’Gaous": "نقاوس",
+    "أخطر خياط في نطيرو": "أخطر خياط في نطيرو"
   },
   "stats": {
     "entries": 917,
@@ -4195,6 +4196,9 @@
     ],
     "N’Gaous": [
       "game/features/algerian-routes.json"
+    ],
+    "أخطر خياط في نطيرو": [
+      "game/assets/index-BKADp_PW.js"
     ]
   }
 }
