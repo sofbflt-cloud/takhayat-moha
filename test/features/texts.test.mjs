@@ -94,7 +94,7 @@ test('intro copy contains an accessible skip button and faster typing interval',
   assert.ok(bundle.includes('opening-skip'));
   assert.ok(bundle.includes('Passer l’introduction'));
   assert.ok(bundle.includes('/.014'));
-  assert.ok(bundle.includes('Bienvenue dans TEKHYAT N11.'));
+  assert.ok(bundle.includes('Bienvenue dans نطيرو.'));
 });
 
 
@@ -117,7 +117,7 @@ test('every Arabic source phrase has a French value without Arabic-script leakag
   for (const key of Object.keys(catalog.texts)) {
     if (!arabicScript.test(key)) continue;
     assert.ok(Object.prototype.hasOwnProperty.call(fr.texts, key), `missing French translation: ${key}`);
-    assert.doesNotMatch(fr.texts[key], arabicScript, `Arabic characters remain in French value: ${key}`);
+    assert.doesNotMatch(String(fr.texts[key]).replaceAll('نطيرو', ''), arabicScript, `Arabic characters remain in French value: ${key}`);
   }
 });
 
@@ -134,11 +134,15 @@ test('language and optional touch controls are configured from the original Sett
   const arrows = fs.readFileSync(path.join(root, 'game/features/touch-arrows.mjs'), 'utf8');
   const mobileCss = fs.readFileSync(path.join(root, 'game/features/mobile-controls.css'), 'utf8');
   assert.ok(language.includes('tekh-language-setting'));
-  assert.ok(language.includes('tekh-arrows-setting'));
-  assert.ok(language.includes('tekh-wheel-setting'));
+  assert.ok(language.includes('tekh-steering-mode-setting'));
+  assert.ok(language.includes('applySteeringMode'));
+  assert.ok(!language.includes('tekh-arrows-setting'));
+  assert.ok(!language.includes('tekh-wheel-setting'));
   assert.ok(!language.includes('n11-language-toggle'));
   assert.ok(arrows.includes('setEnabled(enabled)'));
-  assert.ok(mobileCss.includes('data-steering-wheel="0"'));
+  assert.ok(mobileCss.includes('data-steering-mode="arrows"'));
+  assert.ok(mobileCss.includes('data-steering-mode="wheel"'));
+  assert.ok(mobileCss.includes('width:clamp(64px,20vw,86px)'));
 });
 
 test('text catalog startup runs asynchronously after the main game bundle', () => {
@@ -173,4 +177,33 @@ test('Arabic driving UI includes localized labels and prompts', () => {
   assert.equal(catalog.texts['Copier le défi'], 'نسخ التحدي');
   assert.equal(catalog.texts['Même route, mêmes voitures, contre ton fantôme'], 'نفس الطريق ونفس السيارات في مواجهة مسارك السابق');
   assert.equal(catalog.texts['Vertical, prêt pour une story. Rien n’est envoyé.'], 'عمودي وجاهز للنشر في القصة. لن يتم إرسال أي شيء.');
+});
+
+
+test('the complete game identity is exactly نطيرو', () => {
+  const html = fs.readFileSync(path.join(root, 'game/index.html'), 'utf8');
+  const bundle = fs.readFileSync(path.join(root, 'game/assets/index-BKADp_PW.js'), 'utf8');
+  assert.match(html, /<title>نطيرو<\\/title>/);
+  assert.ok(bundle.includes('globalThis.__natiruWorldVersion=1'));
+  assert.ok(bundle.includes('Bienvenue dans نطيرو.'));
+  assert.ok(!bundle.includes('TEKHYAT N11'));
+  assert.ok(!bundle.includes('تخياط N11'));
+});
+
+test('new Algerian car models are selectable in the showroom', () => {
+  const bundle = fs.readFileSync(path.join(root, 'game/assets/index-BKADp_PW.js'), 'utf8');
+  for (const id of ['taxi-sedan', 'van-compact', 'hatch-ace', 'hatch-milano']) {
+    assert.ok(bundle.includes('id:"' + id + '"'), 'missing selectable vehicle: ' + id);
+  }
+});
+
+test('Algerian city routes are connected and have multiple named waypoints', () => {
+  const catalogRoutes = JSON.parse(fs.readFileSync(path.join(root, 'game/features/algerian-routes.json'), 'utf8')).routes;
+  const bundle = fs.readFileSync(path.join(root, 'game/assets/index-BKADp_PW.js'), 'utf8');
+  assert.equal(catalogRoutes.length, 7);
+  for (const route of catalogRoutes) {
+    assert.ok(route.places.length >= 6, 'route needs connected city waypoints: ' + route.id);
+    assert.ok(bundle.includes(route.id), 'route missing from game: ' + route.id);
+    assert.ok(bundle.includes(route.city), 'city map missing from game: ' + route.city);
+  }
 });
