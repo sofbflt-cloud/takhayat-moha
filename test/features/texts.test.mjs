@@ -183,7 +183,7 @@ test('Arabic driving UI includes localized labels and prompts', () => {
 test('the complete game identity is exactly نطيرو', () => {
   const html = fs.readFileSync(path.join(root, 'game/index.html'), 'utf8');
   const bundle = fs.readFileSync(path.join(root, 'game/assets/index-BKADp_PW.js'), 'utf8');
-  assert.match(html, /<title>نطيرو<\\/title>/);
+  assert.ok(html.includes('<title>نطيرو</title>'));
   assert.ok(bundle.includes('globalThis.__natiruWorldVersion=1'));
   assert.ok(bundle.includes('Bienvenue dans نطيرو.'));
   assert.ok(!bundle.includes('TEKHYAT N11'));
