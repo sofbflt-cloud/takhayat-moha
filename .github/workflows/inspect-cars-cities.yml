@@ -36,11 +36,18 @@ jobs:
             actual="$(sha256sum "$name" | cut -d' ' -f1)"
             expected="${EXPECTED[$name]}"
             test "$actual" = "$expected" || { echo "SHA256 mismatch for $name"; exit 1; }
-            unzip -tqq "$name"
+            file "$name"
             ls -lh "$name"
             echo "SHA256 verified: $actual"
             echo "::endgroup::"
           done
+          cat CARS.ALGIRAN1.zip CARS.ALGIRAN2.zip CARS.ALGIRAN3.zip CARS.ALGIRAN4.zip > CARS.ALGIRAN.full.zip
+          echo "::group::Validate reconstructed archive"
+          file CARS.ALGIRAN.full.zip
+          ls -lh CARS.ALGIRAN.full.zip
+          unzip -tqq CARS.ALGIRAN.full.zip
+          echo "All four volumes reconstructed and ZIP integrity passed."
+          echo "::endgroup::"
       - name: Inspect archive contents and 3D model metadata
         shell: bash
         run: |
@@ -79,7 +86,7 @@ jobs:
               except Exception as e:
                   return {"valid_glb_header": False, "error": str(e)[:240]}
 
-          for archive in sorted(root.glob("CARS.ALGIRAN*.zip")):
+          for archive in sorted(root.glob("CARS.ALGIRAN.full.zip")):
               files = []
               with zipfile.ZipFile(archive) as z:
                   bad = z.testzip()
