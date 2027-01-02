@@ -61,6 +61,19 @@ const checks = [
     } catch { return false; }
   })()],
   ['fixed-key Android release signing is configured through protected CI secrets', gradle.includes('ANDROID_KEYSTORE_FILE') && read('.github/workflows/android-build.yml').includes('ANDROID_KEYSTORE_BASE64') && read('.github/workflows/android-build.yml').includes('ANDROID_KEY_ALIAS')],
+  ['Arabic map labels match the native place names in both map datasets', (() => {
+    try {
+      const catalog = JSON.parse(read('game/texts/ar.json'));
+      return ['game/map/algiers.json', 'game/map/oran.json'].every(path => {
+        const map = JSON.parse(read(path));
+        return (map.places || []).every(place => !place[3] || !place[4] || catalog.texts[place[4]] === place[3]);
+      });
+    } catch { return false; }
+  })()],
+  ['Arabic driving UI labels are localized', (() => {
+    const catalog = JSON.parse(read('game/texts/ar.json'));
+    return ['Droit sur la route (Entrée)', 'Échap pour revenir', 'Copier le défi', 'Même route, mêmes voitures, contre ton fantôme'].every(key => typeof catalog.texts[key] === 'string' && catalog.texts[key] !== key);
+  })()],
 ];
 for (const [label, ok] of checks) console.log(`${ok ? (label === 'game WebGL files available' && !hasGameAssets ? 'SKIP' : 'PASS') : 'FAIL'} ${label}`);
 if (checks.some(([, ok]) => !ok)) process.exitCode = 1;
