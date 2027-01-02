@@ -7,7 +7,7 @@ async function loadCatalog(name) {
 }
 
 function readLocale() {
-  try { return localStorage.getItem('tekhyat.locale') === 'fr' ? 'fr' : 'ar'; }
+  try { return localStorage.getItem('natiru.locale') === 'fr' ? 'fr' : 'ar'; }
   catch { return 'ar'; }
 }
 
