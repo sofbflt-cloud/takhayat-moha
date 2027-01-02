@@ -505,13 +505,9 @@
     "Sidi Okba": "Sidi Okba",
     "بسكرة": "Biskra",
     "Biskra": "Biskra",
-    "طاكسي قديم": "Taxi populaire",
     "Taxi populaire": "Taxi populaire",
-    "فان شعبي": "Fourgon populaire",
     "Fourgon populaire": "Fourgon populaire",
-    "سيارة صغيرة": "Citadine populaire",
     "Citadine populaire": "Citadine populaire",
-    "ميلانو 95": "Milano 95",
     "Milano 95": "Milano 95",
     "Dix voitures modélisées pour ce jeu : نطيرو.": "Dix voitures modélisées pour ce jeu : نطيرو.",
     "الجزائر · وهران": "Alger · Oran",
@@ -2100,25 +2096,13 @@
     "Biskra": [
       "game/assets/index-BKADp_PW.js"
     ],
-    "طاكسي قديم": [
-      "game/assets/index-BKADp_PW.js"
-    ],
     "Taxi populaire": [
-      "game/assets/index-BKADp_PW.js"
-    ],
-    "فان شعبي": [
       "game/assets/index-BKADp_PW.js"
     ],
     "Fourgon populaire": [
       "game/assets/index-BKADp_PW.js"
     ],
-    "سيارة صغيرة": [
-      "game/assets/index-BKADp_PW.js"
-    ],
     "Citadine populaire": [
-      "game/assets/index-BKADp_PW.js"
-    ],
-    "ميلانو 95": [
       "game/assets/index-BKADp_PW.js"
     ],
     "Milano 95": [
