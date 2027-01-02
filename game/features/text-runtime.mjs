@@ -1,7 +1,7 @@
 const TEXT_ATTRIBUTES = ['aria-label', 'placeholder', 'title', 'alt'];
 const SKIP_TAGS = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT', 'TEXTAREA', 'CODE', 'PRE']);
 
-const ARABIC_SCRIPT = /[\\u0600-\\u06FF\\u0750-\\u077F\\u08A0-\\u08FF]/;
+const ARABIC_SCRIPT = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]/;
 
 const FRENCH_FALLBACKS = Object.freeze({
   'الصغيرة': 'Petite citadine',
@@ -45,10 +45,10 @@ const LATIN = Object.freeze({
 export function transliterateArabic(value) {
   return String(value ?? '')
     .normalize('NFC')
-    .replace(/[\\u064B-\\u065F\\u0670]/g, '')
-    .replace(/[\\u0600-\\u06FF\\u0750-\\u077F\\u08A0-\\u08FF]/g, (character) => LATIN[character] ?? '')
-    .replace(/\\s+([,.;!?])/g, '$1')
-    .replace(/\\s{2,}/g, ' ')
+    .replace(/[\u064B-\u065F\u0670]/g, '')
+    .replace(/[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]/g, (character) => LATIN[character] ?? '')
+    .replace(/\s+([,.;!?])/g, '$1')
+    .replace(/\s{2,}/g, ' ')
     .trim();
 }
 
