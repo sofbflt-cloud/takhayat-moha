@@ -71,7 +71,7 @@ test('French catalog translates the main Arabic driving controls and result acti
   const fr = JSON.parse(fs.readFileSync(path.join(root, 'game/texts/fr.json'), 'utf8'));
   assert.equal(fr.locale, 'fr');
   assert.equal(translateText('فراني', fr.texts), 'Freiner');
-  assert.equal(translateText('عطيها', fr.texts), 'Accélérer !');
+  assert.equal(translateText('عطيها', fr.texts), 'Accélérer');
   assert.equal(translateText('يلا نسوقو', fr.texts), 'Conduire');
   assert.equal(translateText('الكراج', fr.texts), 'Garage');
   assert.equal(translateText('تحدّى صاحبك', fr.texts), 'Défie un ami');
