@@ -105,7 +105,7 @@ else if (!bundle.includes(trafficPathAfter)) throw new Error('Traffic GLB asset 
 
 const algerianCarLabels = '"police-sprinter":{name:`Sprinter Police DZ`,engine:`2.2 Diesel`},"bri-armored":{name:`BRI blindé`,engine:`3.0 Diesel`},"civil-protection":{name:`Protection civile`,engine:`3.0 Diesel`},"mercedes-zetros":{name:`Mercedes Zetros`,engine:`12.8 Diesel`},"police-suv":{name:`SUV Police DZ`,engine:`3.0 Diesel`}}';
 const algerianLabelAnchor = '"minibus-shvan":{name:`Minibus`,engine:`2.0 Diesel`}},words:';
-if (!bundle.includes('"police-sprinter":{name:')) bundle = replaceOnce(bundle, algerianLabelAnchor, '"minibus-shvan":{name:`Minibus`,engine:`2.0 Diesel`},' + algerianCarLabels.slice(1), 'Algerian vehicle display labels');
+if (!bundle.includes('"police-sprinter":{name:')) bundle = replaceOnce(bundle, algerianLabelAnchor, '"minibus-shvan":{name:`Minibus`,engine:`2.0 Diesel`},' + algerianCarLabels, 'Algerian vehicle display labels');
 
 const algerianTrafficModels = [
   {id:"police-sprinter",file:"cars/police-sprinter.glb",weight:.018,heavy:!1,plateClass:3,yearFrom:2019,yearTo:2024,releaseSafe:!0},
