@@ -81,13 +81,13 @@ export class FeatureUI {
       const x = clamp(drag.left + event.clientX - drag.x, 4, innerWidth - this.panel.offsetWidth - 4);
       const y = clamp(drag.top + event.clientY - drag.y, 4, innerHeight - 90);
       this.panel.style.left = `${x}px`; this.panel.style.right = 'auto'; this.panel.style.top = `${y}px`; this.panel.style.transform = 'none';
-      this.settings.set('hud.panelX', x); this.settings.set('hud.panelY', y);
+      this.settings.set('hud.modalX', x); this.settings.set('hud.modalY', y);
     });
     const end = () => { drag = null; };
     bar.addEventListener('pointerup', end); bar.addEventListener('pointercancel', end);
     const hud = this.settings.value.hud;
-    if (Number.isFinite(hud.panelX)) { this.panel.style.left = `${hud.panelX}px`; this.panel.style.right = 'auto'; this.panel.style.transform = 'none'; }
-    if (Number.isFinite(hud.panelY)) { this.panel.style.top = `${hud.panelY}px`; if (Number.isFinite(hud.panelX)) this.panel.style.transform = 'none'; }
+    if (Number.isFinite(hud.modalX)) { this.panel.style.left = `${hud.modalX}px`; this.panel.style.right = 'auto'; this.panel.style.transform = 'none'; }
+    if (Number.isFinite(hud.modalY)) { this.panel.style.top = `${hud.modalY}px`; if (Number.isFinite(hud.modalX)) this.panel.style.transform = 'none'; }
     this.panel.style.opacity = String(hud.opacity ?? 0.96);
     this.panel.style.scale = String(hud.scale ?? 1);
     if (hud.panelHidden) this.toggle(false);
