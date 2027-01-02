@@ -1,6 +1,7 @@
-const LOCALE_KEY = 'tekhyat.locale';
+const LOCALE_KEY = 'natiru.locale';
 const ARROWS_KEY = 'tekhyat.mobile.arrows';
 const WHEEL_KEY = 'tekhyat.mobile.wheel';
+const STEERING_MODE_KEY = 'natiru.mobile.steering';
 const ROOT = document.documentElement;
 
 function readString(key, fallback) {
@@ -31,22 +32,28 @@ function applyLocale(locale) {
   ROOT.lang = selected;
   writeString(LOCALE_KEY, selected);
   const applied = window.__tekhyatTextCatalog?.setLocale?.(selected);
-  if (applied === false) console.warn('[TEKHYAT language] requested locale is unavailable:', selected);
+  if (applied === false) console.warn('[نطيرو language] requested locale is unavailable:', selected);
   return selected;
 }
 
-function applyArrows(enabled) {
-  const selected = Boolean(enabled);
-  ROOT.dataset.steeringArrows = selected ? '1' : '0';
-  writeString(ARROWS_KEY, selected ? '1' : '0');
-  window.__tekhyatFeatures?.touchArrows?.setEnabled?.(selected);
-  return selected;
+function currentSteeringMode() {
+  const stored = readString(STEERING_MODE_KEY, '');
+  if (stored === 'wheel' || stored === 'arrows') return stored;
+  // Migrate the previous independent toggles to one exclusive choice.
+  return readBoolean(WHEEL_KEY, false) ? 'wheel' : 'arrows';
 }
 
-function applyWheel(enabled) {
-  const selected = Boolean(enabled);
-  ROOT.dataset.steeringWheel = selected ? '1' : '0';
-  writeString(WHEEL_KEY, selected ? '1' : '0');
+function applySteeringMode(mode) {
+  const selected = mode === 'wheel' ? 'wheel' : 'arrows';
+  const arrows = selected === 'arrows';
+  ROOT.dataset.steeringMode = selected;
+  ROOT.dataset.steeringArrows = arrows ? '1' : '0';
+  ROOT.dataset.steeringWheel = arrows ? '0' : '1';
+  writeString(STEERING_MODE_KEY, selected);
+  writeString(ARROWS_KEY, arrows ? '1' : '0');
+  writeString(WHEEL_KEY, arrows ? '0' : '1');
+  // The original wheel is controlled by CSS; the optional arrow layer follows this mode.
+  window.__tekhyatFeatures?.touchArrows?.setEnabled?.(arrows);
   return selected;
 }
 
@@ -130,31 +137,22 @@ function mountSettings() {
     ));
   }
 
-  if (!document.getElementById('tekh-arrows-setting')) {
-    rows.append(makeSettingRow(
-      'tekh-arrows-setting',
-      'أزرار الأسهم',
-      'Flèches tactiles',
-      [
-        { value: '1', ar: 'إظهار', fr: 'Afficher' },
-        { value: '0', ar: 'إخفاء', fr: 'Masquer' }
-      ],
-      () => readBoolean(ARROWS_KEY, false) ? '1' : '0',
-      (value) => applyArrows(value === '1')
-    ));
-  }
+  // Remove the old independent show/hide toggles. A single radio choice keeps
+  // the wheel and arrows mutually exclusive and avoids overlapping controls.
+  document.getElementById('tekh-arrows-setting')?.remove();
+  document.getElementById('tekh-wheel-setting')?.remove();
 
-  if (!document.getElementById('tekh-wheel-setting')) {
+  if (!document.getElementById('tekh-steering-mode-setting')) {
     rows.append(makeSettingRow(
-      'tekh-wheel-setting',
-      'المقود',
-      'Volant tactile',
+      'tekh-steering-mode-setting',
+      'طريقة التوجيه',
+      'Direction',
       [
-        { value: '1', ar: 'إظهار', fr: 'Afficher' },
-        { value: '0', ar: 'إخفاء', fr: 'Masquer' }
+        { value: 'arrows', ar: 'الأسهم', fr: 'Flèches' },
+        { value: 'wheel', ar: 'المقود', fr: 'Volant' }
       ],
-      () => readBoolean(WHEEL_KEY, false) ? '1' : '0',
-      (value) => applyWheel(value === '1')
+      currentSteeringMode,
+      applySteeringMode
     ));
   }
 
@@ -164,8 +162,7 @@ function mountSettings() {
 const initialLocale = currentLocale();
 ROOT.dataset.locale = initialLocale;
 ROOT.lang = initialLocale;
-applyArrows(readBoolean(ARROWS_KEY, false));
-applyWheel(readBoolean(WHEEL_KEY, false));
+applySteeringMode(currentSteeringMode());
 
 const settingsObserver = new MutationObserver(() => {
   if (mountSettings()) settingsObserver.disconnect();
