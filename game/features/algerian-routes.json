@@ -44,7 +44,8 @@
         ]
       ],
       "cityNameAr": "تيبازة",
-      "cityNameFr": "Tipaza"
+      "cityNameFr": "Tipaza",
+      "mapCity": "algiers"
     },
     {
       "id": "alger-tizi",
@@ -88,7 +89,8 @@
         ]
       ],
       "cityNameAr": "تيزي وزو",
-      "cityNameFr": "Tizi Ouzou"
+      "cityNameFr": "Tizi Ouzou",
+      "mapCity": "algiers"
     },
     {
       "id": "tizi-bejaia",
@@ -128,7 +130,8 @@
         ]
       ],
       "cityNameAr": "بجاية",
-      "cityNameFr": "Béjaïa"
+      "cityNameFr": "Béjaïa",
+      "mapCity": "algiers"
     },
     {
       "id": "constantine-setif",
@@ -172,7 +175,8 @@
         ]
       ],
       "cityNameAr": "سطيف",
-      "cityNameFr": "Sétif"
+      "cityNameFr": "Sétif",
+      "mapCity": "algiers"
     },
     {
       "id": "constantine-annaba",
@@ -212,7 +216,8 @@
         ]
       ],
       "cityNameAr": "عنابة",
-      "cityNameFr": "Annaba"
+      "cityNameFr": "Annaba",
+      "mapCity": "algiers"
     },
     {
       "id": "oran-tlemcen",
@@ -252,7 +257,8 @@
         ]
       ],
       "cityNameAr": "تلمسان",
-      "cityNameFr": "Tlemcen"
+      "cityNameFr": "Tlemcen",
+      "mapCity": "oran"
     },
     {
       "id": "batna-biskra",
@@ -292,7 +298,8 @@
         ]
       ],
       "cityNameAr": "بسكرة",
-      "cityNameFr": "Biskra"
+      "cityNameFr": "Biskra",
+      "mapCity": "algiers"
     },
     {
       "id": "alger-oran",
@@ -332,7 +339,8 @@
           "وهران",
           "Oran"
         ]
-      ]
+      ],
+      "mapCity": "algiers"
     },
     {
       "id": "alger-setif",
@@ -368,7 +376,8 @@
           "سطيف",
           "Sétif"
         ]
-      ]
+      ],
+      "mapCity": "algiers"
     },
     {
       "id": "setif-batna",
@@ -404,7 +413,8 @@
           "باتنة",
           "Batna"
         ]
-      ]
+      ],
+      "mapCity": "algiers"
     }
   ]
 }
