@@ -112,4 +112,6 @@ jobs:
             exit 0
           fi
           git commit -m "Import Algerian police, emergency, truck and city assets"
+          git fetch origin main
+          git rebase origin/main
           git push origin HEAD:main
