@@ -39,7 +39,7 @@ import java.util.ArrayDeque;
 import java.util.Locale;
 
 public final class MainActivity extends android.app.Activity {
-    private static final String TAG = "TekhyatMobile";
+    private static final String TAG = "NatiruMobile"
     private static final String ASSET_HOST = "appassets.androidplatform.net";
     private static final String GAME_URL = "https://" + ASSET_HOST + "/assets/game/index.html?phone&aa=0";
     private static final String TELEGRAM_URL = "https://t.me/tekhyatN11";
@@ -93,7 +93,7 @@ public final class MainActivity extends android.app.Activity {
             webView.getSettings().setSafeBrowsingEnabled(true);
         }
 
-        webView.addJavascriptInterface(new AndroidBridge(), "TekhyatAndroid");
+        webView.addJavascriptInterface(new AndroidBridge(), "NatiruAndroid");
         WebViewAssetLoader assetLoader = new WebViewAssetLoader.Builder()
                 .setDomain(ASSET_HOST)
                 .addPathHandler("/assets/", new GameAssetsHandler(getAssets()))

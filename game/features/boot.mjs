@@ -28,7 +28,7 @@ async function loadRoadDefaults(route) {
     if (parsed.routes && typeof parsed.routes === 'object') return parsed.routes[route] || null;
     return parsed.route === route ? parsed : null;
   } catch (error) {
-    console.warn('[TEKHYAT extensions] no road defaults loaded', error);
+    console.warn('[نطيرو] no road defaults loaded', error);
     return null;
   }
 }
@@ -39,7 +39,7 @@ async function boot() {
   const settings = new SettingsStore();
   const notify = (message, duration = 2600) => {
     try { game.hud?.toast?.(String(message), duration); }
-    catch (error) { console.warn('[TEKHYAT extensions] toast failed', error); }
+    catch (error) { console.warn('[نطيرو] toast failed', error); }
   };
 
   let vehicle;

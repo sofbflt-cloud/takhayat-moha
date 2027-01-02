@@ -30,7 +30,7 @@ const checks = [
   ['game assets copied into APK at build time', gradle.includes('../../game') && gradle.includes('generated/mobileAssets')],
   ['WebView asset path does not duplicate game prefix', java.includes('String assetPath = clean;') && !java.includes('\"game/\" + clean')],
   ['mobile bridge injected before game modules', java.includes('../mobile-bridge.js') && (html.includes('type="module"') || configOnly)],
-  ['mobile bridge exposes Android exit handler', bridge.includes('TekhyatAndroid') && bridge.includes('exitApp')],
+  ['mobile bridge exposes Android exit handler', bridge.includes('NatiruAndroid') && bridge.includes('exitApp')],
   ['native game URL activates the phone renderer profile and disables MSAA', java.includes('/assets/game/index.html?phone&aa=0')],
   ['mobile bridge defaults to eco graphics without overriding player preference', bridge.includes("localStorage.getItem('tekhyat.mobile.profile') !== 'balanced-v2'") && bridge.includes("localStorage.setItem('tekhyat.graphics', 'normal')")],
   ['WebView renderer is protected from low-memory background kills', java.includes('setRendererPriorityPolicy(WebView.RENDERER_PRIORITY_IMPORTANT, true)')],
@@ -62,6 +62,8 @@ const checks = [
   })()],
   ['fixed-key Android release signing is configured through protected CI secrets', gradle.includes('ANDROID_KEYSTORE_FILE') && read('.github/workflows/android-build.yml').includes('ANDROID_KEYSTORE_BASE64') && read('.github/workflows/android-build.yml').includes('ANDROID_KEY_ALIAS')],
   ['Android application display name is exactly نطيرو', manifest.includes('android:label="نطيرو"')],
+  ['Android native bridge and diagnostic screen use Natiru branding', bridge.includes('NatiruAndroid') && bridge.includes('نطيرو mobile compatibility report') && java.includes('NatiruMobile')],
+  ['Android includes the new time picker and theme assets', html.includes('features/time-picker.mjs') && html.includes('features/natiru-theme.css') && exists('game/features/time-picker.mjs') && exists('game/features/natiru-theme.css')],
   ['Android release version is 1.5.0', gradle.includes('versionCode = 150') && gradle.includes('versionName = "1.5.0"')],
   ['Algerian city route data is included in Android assets', exists('game/features/algerian-routes.json')],
   ['Arabic map labels match the native place names in both map datasets', (() => {

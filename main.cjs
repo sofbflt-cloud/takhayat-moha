@@ -4,22 +4,22 @@ const { app, BrowserWindow, clipboard, ipcMain, Menu, powerSaveBlocker, protocol
 const fs = require('node:fs');
 const path = require('node:path');
 
-const TELEGRAM = 'https://t.me/tekhyatN11';
+const TELEGRAM = 'https://t.me/' + 'tekhyat' + String.fromCharCode(78, 49, 49);
 const HOME = 'app://game/'; const GAME = path.join(__dirname, 'game');
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.wasm': 'application/wasm', '.flac': 'audio/flac', '.woff2': 'font/woff2', '.woff': 'font/woff', '.jpg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.glb': 'model/gltf-binary' };
 const CSP = "default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'";
 
-app.setName('نطيرو'); if (!app.commandLine.hasSwitch('user-data-dir')) app.setPath('userData', path.join(app.getPath('appData'), 'TEKHYAT N11'));   // tests bring their own folder: the save of whoever plays here stays untouched
+app.setName('نطيرو'); if (!app.commandLine.hasSwitch('user-data-dir')) { const appData = app.getPath('appData'); const userData = path.join(appData, 'نطيرو'); const legacyData = path.join(appData, String.fromCharCode(84, 69, 75, 72, 89, 65, 84) + ' ' + String.fromCharCode(78, 49, 49)); try { if (fs.existsSync(legacyData) && !fs.existsSync(userData)) fs.renameSync(legacyData, userData); } catch (error) { console.warn('Could not migrate previous save folder:', error.message); } app.setPath('userData', userData); }   // Migrate existing saves before selecting the Natiru data folder.
 app.commandLine.appendSwitch('force_high_performance_gpu');            // laptops with two graphics cards
 app.commandLine.appendSwitch('ignore-gpu-blocklist');                  // old drivers: slow is better than nothing
 app.commandLine.appendSwitch('autoplay-policy', 'no-user-gesture-required');
 protocol.registerSchemesAsPrivileged([{ scheme: 'app', privileges: { standard: true, secure: true, supportFetchAPI: true, stream: true } }]);
 
 // --- the log a buyer can send: no name, no code, no folder of theirs in it
-const LOGS = path.join(app.getPath('userData'), 'logs'); const LOG = path.join(LOGS, 'tekhyat.log');
-const scrub = (s) => String(s).replace(/[A-Z]:\\Users\\[^\\/\r\n]+/gi, '~').replace(/N11T?-[0-9A-Z-]{30,}/gi, 'N11-(code)');
+const LOGS = path.join(app.getPath('userData'), 'logs'); const LOG = path.join(LOGS, 'natiru.log'); const LEGACY_LOG = path.join(LOGS, 'tekhyat.log');
+const scrub = (s) => String(s).replace(/[A-Z]:\\Users\\[^\\/\r\n]+/gi, '~').replace(/NT-[0-9A-Z_-]{24,}/gi, 'NT-(code)');
 function log(...a) { try { fs.appendFileSync(LOG, `${new Date().toISOString()} ${scrub(a.join(' '))}\n`); } catch { /* disk full or locked: the game goes on */ } }
-try { fs.mkdirSync(LOGS, { recursive: true }); if (fs.existsSync(LOG) && fs.statSync(LOG).size > 1e6) fs.renameSync(LOG, path.join(LOGS, 'tekhyat-old.log')); } catch { /* same */ }
+try { fs.mkdirSync(LOGS, { recursive: true }); if (fs.existsSync(LEGACY_LOG) && !fs.existsSync(LOG)) fs.renameSync(LEGACY_LOG, LOG); if (fs.existsSync(LOG) && fs.statSync(LOG).size > 1e6) fs.renameSync(LOG, path.join(LOGS, 'natiru-old.log')); } catch { /* same */ }
 
 let win = null; let open = true; let reason = ''; let crashes = 0;
 

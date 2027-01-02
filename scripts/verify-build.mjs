@@ -28,22 +28,15 @@ const checks = [
   ['ABS original expression absent', !bundle.includes('this.abs+=(+(M>1&&b>3)-this.abs)*s(M>1?30:12),')],
   ['all feature modules present', ['boot.mjs','core.mjs','controls.mjs','touch-arrows.mjs','mobile-controls.css','vehicle-systems.mjs','road-systems.mjs','road-events.json','text-loader.mjs','text-runtime.mjs'].every((name) => fs.existsSync(path.join(root, 'game/features', name)))],
   ['unit tests present', fs.existsSync(path.join(root, 'test/features')) && fs.readdirSync(path.join(root, 'test/features')).filter((name) => name.endsWith('.test.mjs')).length >= 4],
-  ['brand is exactly نطيرو throughout the visible game identity', html.includes('<title>نطيرو</title>') && html.includes('content="نطيرو"') && bundle.includes('globalThis.__natiruWorldVersion=1') && !bundle.includes('TEKHYAT N11') && !bundle.includes('تخياط N11')],
-  ['Algerian player cars are registered in the vehicle catalogue', ['taxi-sedan','van-compact','hatch-ace','hatch-milano'].every(id => bundle.includes('id:"' + id + '"'))],
+  ['brand is exactly نطيرو and no prior visible N11 remains', (() => { const old = String.fromCharCode(78,49,49); return html.includes('<title>نطيرو</title>') && html.includes('content="نطيرو"') && bundle.includes('globalThis.__natiruWorldVersion=1') && !bundle.includes(old) && !html.includes(old); })()],
+  ['Algerian player catalogue includes a Hilux and minibus', ['taxi-sedan','van-compact','hatch-ace','hatch-milano','pickup-hilux','minibus-shvan'].every(id => bundle.includes('id:"' + id + '"'))],
   ['Algerian inter-city route graph is packaged and injected', (() => { try { const routes = JSON.parse(read('game/features/algerian-routes.json')).routes; return routes.length >= 7 && routes.every(route => route.places.length >= 6 && bundle.includes(route.id)); } catch { return false; } })()],
   ['steering selection is mutually exclusive and saved', read('game/features/language.mjs').includes('tekh-steering-mode-setting') && read('game/features/language.mjs').includes('STEERING_MODE_KEY') && read('game/features/language.mjs').includes("document.getElementById('tekh-arrows-setting')?.remove()") && read('game/features/language.mjs').includes("document.getElementById('tekh-wheel-setting')?.remove()")],
   ['large arrows occupy the wheel zone and wheel mode hides them', read('game/features/mobile-controls.css').includes('width:clamp(64px,20vw,86px)') && read('game/features/mobile-controls.css').includes('data-steering-mode="wheel"') && read('game/features/mobile-controls.css').includes('data-steering-mode="arrows"')],
   ['steering buttons have enough shared width for two large arrows', read('game/features/mobile-controls.css').includes('width:min(66vw,230px)') && read('game/features/mobile-controls.css').includes('width:clamp(64px,20vw,86px)')],
-  ['connected city map overlays use a supported map asset and current route name', (() => {
-    try {
-      const routes = JSON.parse(read('game/features/algerian-routes.json')).routes;
-      return routes.every(route => ['algiers', 'oran'].includes(route.mapCity)) &&
-        bundle.includes('mapCity:cfg.mapCity') &&
-        bundle.includes('this.city.el.querySelector(`.chead b`).textContent=t.ar') &&
-        bundle.includes('this.cities.get(t.mapCity??t.city)');
-    } catch { return false; }
-  })()],
-  ['new emerald Natiru theme is applied', read('game/features/mobile-controls.css').includes('--gold:#21b879') && read('game/features/mobile-controls.css').includes('--red:#df4d50')],
+  ['each route has its own city title and individual sign profile', (() => { try { const routes = JSON.parse(read('game/features/algerian-routes.json')).routes; return routes.length >= 7 && routes.every(route => route.mapCity === route.city && ['algiers','oran'].includes(route.mapBase) && route.signProfile?.length >= 8) && bundle.includes('mapCity:cfg.mapCity??cfg.city') && bundle.includes('cfg.signProfile') && bundle.includes('mapBase:t.mapBase') && bundle.includes('this.view?.mapBase??this.city'); } catch { return false; } })()],
+  ['Sahara dusk theme and time picker are loaded', fs.existsSync(path.join(root,'game/features/natiru-theme.css')) && read('game/features/natiru-theme.css').includes('--gold:#d7b476') && html.includes('./features/natiru-theme.css') && html.includes('./features/time-picker.mjs') && read('game/features/time-picker.mjs').includes('sky.on?.hour?.(hour)')],
+  ['paint selection updates every model paint material', bundle.includes('paintVariants=[]') && bundle.includes('this.spec.paintMaterials?.includes(t.name)') && bundle.includes('for(let t of this.paintVariants)t.color.set(e.color)')],
 ];
 for (const [label, ok] of checks) console.log(`${ok ? 'PASS' : 'FAIL'} ${label}`);
 if (checks.some(([, ok]) => !ok)) process.exitCode = 1;

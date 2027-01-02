@@ -2,7 +2,7 @@
 (() => {
   'use strict';
 
-  const nativeBridge = window.TekhyatAndroid || null;
+  const nativeBridge = window.NatiruAndroid || null;
   window.tekhyatMobile = true;
 
   // Balanced clarity with the game's adaptive quality scaling. Keep explicit ultra/normal choices.
@@ -56,7 +56,7 @@
   window.__tekhyatMobileCapabilities = capabilities;
 
   const diagnosticReport = () => [
-    'TEKHYAT N11 mobile compatibility report',
+    'نطيرو mobile compatibility report',
     'WebGL 2: ' + (capabilities.webgl2 ? 'available' : 'not available'),
     'WebGL version: ' + capabilities.webglVersion,
     'GPU renderer: ' + capabilities.gpuRenderer,

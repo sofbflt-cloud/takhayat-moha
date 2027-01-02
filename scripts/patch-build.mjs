@@ -14,6 +14,8 @@ if (!bundleMatch) throw new Error('Expected one Vite index bundle reference in g
 const bundlePath = path.join(root, 'game', 'assets', bundleMatch[1]);
 let bundle = fs.readFileSync(bundlePath, 'utf8');
 
+const legacyMark = String.fromCharCode(78, 49, 49);
+
 function replaceOnce(source, before, after, label) {
   const count = source.split(before).length - 1;
   if (count !== 1) throw new Error(label + ' patch anchor count was ' + count + '; expected exactly one.');
@@ -28,9 +30,9 @@ if (beforeCount === 1 && afterCount === 0) bundle = bundle.replace(absBefore, ab
 else if (!(beforeCount === 0 && afterCount === 1)) throw new Error('ABS patch guard failed: original=' + beforeCount + ', patched=' + afterCount);
 
 if (!bundle.includes('globalThis.__natiruWorldVersion=1')) {
-  bundle = bundle.replaceAll('TEKHYAT N11', 'نطيرو')
+  bundle = bundle.replaceAll('TEKHYAT '+legacyMark, 'نطيرو')
     .replaceAll('TEKHYAT', 'نطيرو')
-    .replaceAll('تخياط N11', 'نطيرو')
+    .replaceAll('تخياط '+legacyMark, 'نطيرو')
     .replaceAll('تخياط · الصابلات', 'نطيرو')
     .replaceAll('TEKHYAT · Les Sablettes', 'نطيرو');
 
@@ -79,12 +81,31 @@ if (bundle.includes('globalThis.__natiruWorldVersion=1')) {
   bundle = bundle.slice(0, routeStart) + 'const ntRoutes=' + JSON.stringify(routeCatalog.routes) + bundle.slice(routeEnd);
 }
 
-if (bundle.includes('TEKHYAT N11') || bundle.includes('تخياط N11')) throw new Error('Old game branding remains in the generated bundle.');
+const extraPlayerCars = "{id:\"pickup-hilux\",name:\"Toyota Hilux 4x4\",blurb:\"بيك أب قوي مناسب للطرق والمدن الجزائرية.\",mass:2050,powerKW:120,powerRpm:3600,torqueNm:343,torqueRpm:2000,redline:4600,idle:820,gears:5,topSpeedKmh:175,wheelbase:3.211,length:5.33,width:1.862,height:1.668,frontWeight:.56,cgHeight:.76,grip:.91,agility:5.7,corneringStiffness:10.2,rollDeg:5.4,pitchDeg:3.4,steerRate:2.9,turbo:!0,diesel:!0,cylinders:4,engine:\"3.0 Diesel\",gearbox:\"manual\",plateClass:3,yearFrom:2014,yearTo:2015,paints:[m.white,m.silver,m.grey,m.green,m.blue],paintMaterials:[\"01_-_Default\",\"07_-_Default02\"],releaseSafe:!0},{id:\"minibus-shvan\",name:\"مينيباص الحومة\",blurb:\"حافلة صغيرة لنقل الركاب داخل المدن وبين الأحياء.\",mass:2200,powerKW:85,powerRpm:3800,torqueNm:220,torqueRpm:1800,redline:4700,idle:800,gears:5,topSpeedKmh:155,wheelbase:3.145,length:5.2,width:1.95,height:2.113,frontWeight:.57,cgHeight:.78,grip:.89,agility:5.3,corneringStiffness:9.2,rollDeg:6.2,pitchDeg:3.7,steerRate:2.7,turbo:!0,diesel:!0,cylinders:4,engine:\"2.0 Diesel\",gearbox:\"manual\",plateClass:3,yearFrom:1992,yearTo:1998,paints:[m.white,m.silver,m.blue,m.grey,m.green],releaseSafe:!0}";
+if (!bundle.includes('id:"pickup-hilux",name:')) bundle = replaceOnce(bundle, ';for(let e of h)u(e.id)&&Object.assign(e,_[e.id]);var v=h', ';h.push(' + extraPlayerCars + ');for(let e of h)u(e.id)&&Object.assign(e,_[e.id]);var v=h', 'additional Algerian vehicles');
+if (!bundle.includes('"pickup-hilux":{name:')) bundle = replaceOnce(bundle, '"hatch-milano":{name:`Milano 95`,engine:`1.3 essence`}},words:', '"hatch-milano":{name:`Milano 95`,engine:`1.3 essence`},"pickup-hilux":{name:`Hilux 4x4`,engine:`3.0 Diesel`},"minibus-shvan":{name:`Minibus`,engine:`2.0 Diesel`}},words:', 'new vehicle labels');
+if (!bundle.includes('paintVariants=[]')) bundle = replaceOnce(bundle, 'paint=vF();heads=[];', 'paint=vF();paintVariants=[];heads=[];', 'paint variant storage');
+if (!bundle.includes('this.spec.paintMaterials?.includes(t.name)')) bundle = replaceOnce(bundle, 'if(e.startsWith(`paint`))n=this.paint,t.map&&!this.paint.map&&(this.paint.map=t.map,this.paint.needsUpdate=!0);else{', 'if(e.startsWith(`paint`)||this.spec.paintMaterials?.includes(t.name)){n=this.paint.clone(),n.name=t.name,n.map=t.map??null,n.metalness=t.metalness??n.metalness,n.roughness=t.roughness??n.roughness,n.transparent=t.transparent,n.opacity=t.opacity??1,n.needsUpdate=!0,this.paintVariants.push(n)}else{', 'all car paint materials');
+if (!bundle.includes('for(let t of this.paintVariants)t.color.set(e.color)')) bundle = replaceOnce(bundle, 'setPaint(e){this.paint.color.set(e.color),this.paint.metalness=e.metalness,this.paint.roughness=e.roughness}', 'setPaint(e){this.paint.color.set(e.color),this.paint.metalness=e.metalness,this.paint.roughness=e.roughness;for(let t of this.paintVariants)t.color.set(e.color),t.metalness=e.metalness,t.roughness=e.roughness,t.needsUpdate=!0}', 'paint color refresh');
+const routeStart = bundle.indexOf('const ntRoutes=');
+const routeEnd = bundle.indexOf('globalThis.__natiruWorldVersion=1;', routeStart);
+if (routeStart < 0 || routeEnd < 0) throw new Error('Could not locate Natiru route builder.');
+const routeBuilder = 'const ntRoutes=' + JSON.stringify(routeCatalog.routes) + ';const ntMakeRoute=(cfg)=>{const ntSource=p9.find((entry)=>entry.id===cfg.source);if(!ntSource)throw new Error("Natiru route source missing: "+cfg.source);const ntTotal=ntSource.route.bend.length*10;const ntSigns=(cfg.signProfile||[]).map((entry)=>({s:Math.round(ntTotal*entry.at),kind:entry.kind,...(entry.value===void 0?{}:{value:entry.value})})).sort((a,b)=>a.s-b.s);return{...ntSource,id:cfg.id,city:cfg.city,mapCity:cfg.mapCity??cfg.city,mapBase:cfg.mapBase??(cfg.city===`oran`||cfg.city===`tlemcen`?`oran`:`algiers`),region:cfg.region,ar:cfg.ar,fr:cfg.fr,blurb:cfg.blurb,route:{...ntSource.route,bend:ntSource.route.bend.map((value,index)=>value*cfg.curve+Math.sin(index*.037+cfg.phase)*.00002)},places:cfg.places.map((place,index)=>({s:Math.round((ntTotal-400)*index/(cfg.places.length-1)),ar:place[0],fr:place[1]})),signs:ntSigns.length?ntSigns:(ntSource.signs||[]).map((entry)=>({...entry})),zones:(ntSource.zones||[]).map((entry)=>({...entry})),footbridges:[...(ntSource.footbridges||[])],bridges:[...(ntSource.bridges||[])],humps:[...(ntSource.humps||[])],works:(ntSource.works||[]).map((entry)=>[...entry]),wide:(ntSource.wide||[]).map((entry)=>[...entry]),tunnels:(ntSource.tunnels||[]).map((entry)=>[...entry]),overpasses:[...(ntSource.overpasses||[])],mosques:(ntSource.mosques||[]).map((entry)=>[...entry]),stadiums:(ntSource.stadiums||[]).map((entry)=>[...entry]),stations:[...(ntSource.stations||[])],marks:(ntSource.marks||[]).map((entry)=>[...entry]),buildings:ntSource.buildings,left:ntSource.left,right:ntSource.right};};p9.push(...ntRoutes.map(ntMakeRoute));for(const cfg of ntRoutes){xI[cfg.id]=cfg.wilaya;SI[cfg.city]={ar:cfg.cityNameAr,fr:cfg.cityNameFr};}';
+bundle = bundle.slice(0, routeStart) + routeBuilder + bundle.slice(routeEnd);
+if (!bundle.includes('mapBase:t.mapBase')) bundle = replaceOnce(bundle, 'this.city.open({id:t.id,name:t.fr,s:n,cycle:o,night:+(this.time===`night`),places:t.places,pins:i})', 'this.city.open({id:t.id,name:t.fr,s:n,cycle:o,night:+(this.time===`night`),mapBase:t.mapBase,places:t.places,pins:i})', 'city map metadata');
+if (!bundle.includes('this.view?.mapBase??this.city')) bundle = replaceOnce(bundle, 'async load(){let e=async e=>{let t=await fetch(`./map/${e}`);', 'async load(){let mapAsset=this.view?.mapBase??this.city,e=async e=>{let t=await fetch(`./map/${e}`);', 'map asset loader');
+bundle = bundle.replaceAll(legacy+'-', 'NT-').replaceAll(legacy, '').replaceAll('TEKHYAT', 'نطيرو').replaceAll('تخياط', 'نطيرو');
+bundle = bundle.replaceAll('<span>N11</span>', '').replaceAll('<b>N11</b>', '');
+if (bundle.includes(legacy)) throw new Error('Legacy branding remains in the bundle.');
 if (!bundle.includes('globalThis.__natiruWorldVersion=1')) throw new Error('Natiru world integration marker missing after patching.');
 fs.writeFileSync(bundlePath, bundle);
 
 let nextHtml = fs.readFileSync(htmlPath, 'utf8');
 const featureScript = '<script type="module" src="./features/boot.mjs"></script>';
+const timeScript = '<script type="module" src="./features/time-picker.mjs"></script>';
+const themeLink = '<link rel="stylesheet" href="./features/natiru-theme.css">';
+if (!nextHtml.includes(timeScript)) nextHtml = replaceOnce(nextHtml, featureScript, timeScript + '\n  ' + featureScript, 'time picker');
+if (!nextHtml.includes(themeLink)) nextHtml = replaceOnce(nextHtml, '<link rel="stylesheet" href="./features/mobile-controls.css">', '<link rel="stylesheet" href="./features/mobile-controls.css">\n  ' + themeLink, 'Natiru theme');
 if (!nextHtml.includes(featureScript)) {
   const bundleTag = '<script type="module" crossorigin src="./assets/' + bundleMatch[1] + '"></script>';
   if (nextHtml.split(bundleTag).length - 1 !== 1) throw new Error('Could not find the unique bundle script to anchor feature loader');

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "note": "City-to-city gameplay routes form a connected Algerian travel network. Existing road meshes are reused as the gameplay base; waypoint names describe Algerian route inspiration rather than surveyed road geometry.",
+  "note": "City-to-city gameplay routes form a connected Algerian travel network. Existing road meshes are reused as the gameplay base; waypoint names describe Algerian route inspiration rather than surveyed road geometry. City names and sign profiles are route-specific. The repository currently includes Algiers and Oran terrain maps only; mapBase selects the closest available terrain base while stops and sign profiles match the selected route.",
   "routes": [
     {
       "id": "alger-tipaza",
@@ -45,7 +45,55 @@
       ],
       "cityNameAr": "تيبازة",
       "cityNameFr": "Tipaza",
-      "mapCity": "algiers"
+      "mapCity": "tipaza",
+      "mapBase": "algiers",
+      "signProfile": [
+        {
+          "at": 0.04,
+          "kind": "limit",
+          "value": 90
+        },
+        {
+          "at": 0.13,
+          "kind": "exit"
+        },
+        {
+          "at": 0.2,
+          "kind": "radarWarning"
+        },
+        {
+          "at": 0.24,
+          "kind": "radar",
+          "value": 90
+        },
+        {
+          "at": 0.37,
+          "kind": "limit",
+          "value": 100
+        },
+        {
+          "at": 0.49,
+          "kind": "stop"
+        },
+        {
+          "at": 0.62,
+          "kind": "radarWarning"
+        },
+        {
+          "at": 0.66,
+          "kind": "radar",
+          "value": 100
+        },
+        {
+          "at": 0.79,
+          "kind": "exit"
+        },
+        {
+          "at": 0.91,
+          "kind": "limit",
+          "value": 80
+        }
+      ]
     },
     {
       "id": "alger-tizi",
@@ -90,7 +138,55 @@
       ],
       "cityNameAr": "تيزي وزو",
       "cityNameFr": "Tizi Ouzou",
-      "mapCity": "algiers"
+      "mapCity": "tizi",
+      "mapBase": "algiers",
+      "signProfile": [
+        {
+          "at": 0.03,
+          "kind": "limit",
+          "value": 80
+        },
+        {
+          "at": 0.16,
+          "kind": "stop"
+        },
+        {
+          "at": 0.22,
+          "kind": "limit",
+          "value": 100
+        },
+        {
+          "at": 0.34,
+          "kind": "radarWarning"
+        },
+        {
+          "at": 0.38,
+          "kind": "radar",
+          "value": 100
+        },
+        {
+          "at": 0.51,
+          "kind": "exit"
+        },
+        {
+          "at": 0.64,
+          "kind": "limit",
+          "value": 80
+        },
+        {
+          "at": 0.76,
+          "kind": "stop"
+        },
+        {
+          "at": 0.88,
+          "kind": "radarWarning"
+        },
+        {
+          "at": 0.92,
+          "kind": "radar",
+          "value": 80
+        }
+      ]
     },
     {
       "id": "tizi-bejaia",
@@ -131,7 +227,55 @@
       ],
       "cityNameAr": "بجاية",
       "cityNameFr": "Béjaïa",
-      "mapCity": "algiers"
+      "mapCity": "bejaia",
+      "mapBase": "algiers",
+      "signProfile": [
+        {
+          "at": 0.05,
+          "kind": "limit",
+          "value": 80
+        },
+        {
+          "at": 0.15,
+          "kind": "radarWarning"
+        },
+        {
+          "at": 0.18,
+          "kind": "radar",
+          "value": 80
+        },
+        {
+          "at": 0.29,
+          "kind": "exit"
+        },
+        {
+          "at": 0.43,
+          "kind": "limit",
+          "value": 90
+        },
+        {
+          "at": 0.52,
+          "kind": "stop"
+        },
+        {
+          "at": 0.67,
+          "kind": "radarWarning"
+        },
+        {
+          "at": 0.71,
+          "kind": "radar",
+          "value": 90
+        },
+        {
+          "at": 0.83,
+          "kind": "exit"
+        },
+        {
+          "at": 0.94,
+          "kind": "limit",
+          "value": 80
+        }
+      ]
     },
     {
       "id": "constantine-setif",
@@ -176,7 +320,55 @@
       ],
       "cityNameAr": "سطيف",
       "cityNameFr": "Sétif",
-      "mapCity": "algiers"
+      "mapCity": "setif",
+      "mapBase": "algiers",
+      "signProfile": [
+        {
+          "at": 0.04,
+          "kind": "limit",
+          "value": 100
+        },
+        {
+          "at": 0.12,
+          "kind": "stop"
+        },
+        {
+          "at": 0.21,
+          "kind": "radarWarning"
+        },
+        {
+          "at": 0.25,
+          "kind": "radar",
+          "value": 100
+        },
+        {
+          "at": 0.39,
+          "kind": "limit",
+          "value": 120
+        },
+        {
+          "at": 0.52,
+          "kind": "exit"
+        },
+        {
+          "at": 0.61,
+          "kind": "stop"
+        },
+        {
+          "at": 0.74,
+          "kind": "radarWarning"
+        },
+        {
+          "at": 0.78,
+          "kind": "radar",
+          "value": 120
+        },
+        {
+          "at": 0.9,
+          "kind": "limit",
+          "value": 90
+        }
+      ]
     },
     {
       "id": "constantine-annaba",
@@ -217,7 +409,54 @@
       ],
       "cityNameAr": "عنابة",
       "cityNameFr": "Annaba",
-      "mapCity": "algiers"
+      "mapCity": "annaba",
+      "mapBase": "algiers",
+      "signProfile": [
+        {
+          "at": 0.03,
+          "kind": "limit",
+          "value": 80
+        },
+        {
+          "at": 0.14,
+          "kind": "exit"
+        },
+        {
+          "at": 0.24,
+          "kind": "radarWarning"
+        },
+        {
+          "at": 0.28,
+          "kind": "radar",
+          "value": 80
+        },
+        {
+          "at": 0.41,
+          "kind": "stop"
+        },
+        {
+          "at": 0.54,
+          "kind": "limit",
+          "value": 100
+        },
+        {
+          "at": 0.68,
+          "kind": "radarWarning"
+        },
+        {
+          "at": 0.72,
+          "kind": "radar",
+          "value": 100
+        },
+        {
+          "at": 0.86,
+          "kind": "exit"
+        },
+        {
+          "at": 0.94,
+          "kind": "stop"
+        }
+      ]
     },
     {
       "id": "oran-tlemcen",
@@ -258,7 +497,55 @@
       ],
       "cityNameAr": "تلمسان",
       "cityNameFr": "Tlemcen",
-      "mapCity": "oran"
+      "mapCity": "tlemcen",
+      "mapBase": "oran",
+      "signProfile": [
+        {
+          "at": 0.04,
+          "kind": "limit",
+          "value": 80
+        },
+        {
+          "at": 0.13,
+          "kind": "radarWarning"
+        },
+        {
+          "at": 0.17,
+          "kind": "radar",
+          "value": 80
+        },
+        {
+          "at": 0.3,
+          "kind": "stop"
+        },
+        {
+          "at": 0.42,
+          "kind": "limit",
+          "value": 100
+        },
+        {
+          "at": 0.56,
+          "kind": "exit"
+        },
+        {
+          "at": 0.67,
+          "kind": "radarWarning"
+        },
+        {
+          "at": 0.71,
+          "kind": "radar",
+          "value": 100
+        },
+        {
+          "at": 0.82,
+          "kind": "stop"
+        },
+        {
+          "at": 0.93,
+          "kind": "limit",
+          "value": 80
+        }
+      ]
     },
     {
       "id": "batna-biskra",
@@ -299,7 +586,55 @@
       ],
       "cityNameAr": "بسكرة",
       "cityNameFr": "Biskra",
-      "mapCity": "algiers"
+      "mapCity": "biskra",
+      "mapBase": "algiers",
+      "signProfile": [
+        {
+          "at": 0.05,
+          "kind": "limit",
+          "value": 80
+        },
+        {
+          "at": 0.17,
+          "kind": "stop"
+        },
+        {
+          "at": 0.25,
+          "kind": "radarWarning"
+        },
+        {
+          "at": 0.29,
+          "kind": "radar",
+          "value": 80
+        },
+        {
+          "at": 0.43,
+          "kind": "exit"
+        },
+        {
+          "at": 0.55,
+          "kind": "limit",
+          "value": 100
+        },
+        {
+          "at": 0.69,
+          "kind": "stop"
+        },
+        {
+          "at": 0.8,
+          "kind": "radarWarning"
+        },
+        {
+          "at": 0.84,
+          "kind": "radar",
+          "value": 100
+        },
+        {
+          "at": 0.95,
+          "kind": "limit",
+          "value": 80
+        }
+      ]
     },
     {
       "id": "alger-oran",
@@ -340,7 +675,55 @@
           "Oran"
         ]
       ],
-      "mapCity": "algiers"
+      "mapCity": "oran",
+      "mapBase": "oran",
+      "signProfile": [
+        {
+          "at": 0.03,
+          "kind": "limit",
+          "value": 100
+        },
+        {
+          "at": 0.11,
+          "kind": "exit"
+        },
+        {
+          "at": 0.2,
+          "kind": "radarWarning"
+        },
+        {
+          "at": 0.24,
+          "kind": "radar",
+          "value": 100
+        },
+        {
+          "at": 0.36,
+          "kind": "stop"
+        },
+        {
+          "at": 0.48,
+          "kind": "limit",
+          "value": 120
+        },
+        {
+          "at": 0.62,
+          "kind": "exit"
+        },
+        {
+          "at": 0.72,
+          "kind": "radarWarning"
+        },
+        {
+          "at": 0.76,
+          "kind": "radar",
+          "value": 120
+        },
+        {
+          "at": 0.9,
+          "kind": "limit",
+          "value": 80
+        }
+      ]
     },
     {
       "id": "alger-setif",
@@ -381,7 +764,55 @@
           "Sétif"
         ]
       ],
-      "mapCity": "algiers"
+      "mapCity": "setif",
+      "mapBase": "algiers",
+      "signProfile": [
+        {
+          "at": 0.04,
+          "kind": "limit",
+          "value": 90
+        },
+        {
+          "at": 0.16,
+          "kind": "radarWarning"
+        },
+        {
+          "at": 0.2,
+          "kind": "radar",
+          "value": 90
+        },
+        {
+          "at": 0.32,
+          "kind": "stop"
+        },
+        {
+          "at": 0.44,
+          "kind": "exit"
+        },
+        {
+          "at": 0.56,
+          "kind": "limit",
+          "value": 110
+        },
+        {
+          "at": 0.68,
+          "kind": "radarWarning"
+        },
+        {
+          "at": 0.72,
+          "kind": "radar",
+          "value": 110
+        },
+        {
+          "at": 0.85,
+          "kind": "stop"
+        },
+        {
+          "at": 0.94,
+          "kind": "limit",
+          "value": 80
+        }
+      ]
     },
     {
       "id": "setif-batna",
@@ -422,7 +853,55 @@
           "Batna"
         ]
       ],
-      "mapCity": "algiers"
+      "mapCity": "batna",
+      "mapBase": "algiers",
+      "signProfile": [
+        {
+          "at": 0.04,
+          "kind": "limit",
+          "value": 90
+        },
+        {
+          "at": 0.15,
+          "kind": "stop"
+        },
+        {
+          "at": 0.23,
+          "kind": "limit",
+          "value": 100
+        },
+        {
+          "at": 0.35,
+          "kind": "radarWarning"
+        },
+        {
+          "at": 0.39,
+          "kind": "radar",
+          "value": 100
+        },
+        {
+          "at": 0.52,
+          "kind": "exit"
+        },
+        {
+          "at": 0.65,
+          "kind": "stop"
+        },
+        {
+          "at": 0.78,
+          "kind": "radarWarning"
+        },
+        {
+          "at": 0.82,
+          "kind": "radar",
+          "value": 100
+        },
+        {
+          "at": 0.94,
+          "kind": "limit",
+          "value": 80
+        }
+      ]
     }
   ]
 }
