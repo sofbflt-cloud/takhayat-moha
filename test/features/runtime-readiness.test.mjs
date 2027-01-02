@@ -2,6 +2,24 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { waitForRuntime } from '../../game/features/runtime-readiness.mjs';
 
+test('reports a main-engine constructor failure instead of timing out', async () => {
+  const failure = { source: 'game engine', message: 'Error creating WebGL context', stack: 'renderer stack' };
+  let elapsed = 0;
+
+  await assert.rejects(
+    waitForRuntime({
+      getApi: () => null,
+      getStartupError: () => failure,
+      timeoutMs: 5000,
+      now: () => elapsed,
+      delay: async (ms) => { elapsed += ms; }
+    }),
+    /فشل إنشاء محرك نطيرو \\[game engine\\]: Error creating WebGL context/
+  );
+
+  assert.equal(elapsed, 0);
+});
+
 test('starts extensions while the engine continues loading scene and vehicle assets', async () => {
   let finishInitialization;
   const ready = new Promise((resolve) => { finishInitialization = resolve; });
@@ -76,6 +94,6 @@ test('times out predictably when no usable engine API is published', async () =>
       now: () => elapsed,
       delay: async (ms) => { elapsed += ms; }
     }),
-    /انتهت مهلة انتظار واجهة محرك نطيرو الأساسية/
+    /\/لم تُنشأ واجهة محرك نطيرو/
   );
 });
