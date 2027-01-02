@@ -10,10 +10,12 @@ This is a native Android application shell around the existing TEKHYAT N11 WebGL
 - WebAssembly, Draco, GLB, audio, fonts, maps, ES modules and styles have explicit MIME types.
 - The game opens directly; there is no activation-code screen.
 - Touch input remains the game's own implementation; Android back/exit and copy/Telegram bridges are native.
-- The shared text catalog at `game/texts/ar.json` is included in the APK and loaded at runtime. Edit values in `texts` and keep each original phrase key unchanged.
-- Arabic and French are selectable from an on-screen language switch; the choice is saved locally and the text runtime updates live without stacking both languages.
-- The introduction has a dedicated skip button and faster text reveal. The result screen, steering arrows, wheel, pedals and action buttons use a refreshed responsive design.
-- The original game settings UI is retained; no extra extension settings panel or HUD editor is injected. Mobile driving includes the original touch wheel plus separate left/right steering buttons. Arrow keys and physical Gamepad/steering-wheel axes are supported.
+- Arabic and French language selection is available inside the original Settings panel; the floating language pill is removed.
+- Touch steering arrows and the steering-wheel graphic are optional Settings preferences. Both are hidden by default and saved locally; pedals and the original touch steering area remain usable.
+- Translation catalogs load asynchronously after the main game bundle, so downloading dictionaries no longer blocks first paint or the main game bootstrap.
+- French has complete coverage for Arabic source labels in the catalog. Any late, unknown Arabic phrase is transliterated as a final fallback so Arabic script does not remain in French mode.
+- The introduction keeps its skip action and fast text reveal. Settings, controls and action buttons use responsive styling.
+- The original game settings UI is retained; no separate extension settings panel or HUD editor is injected.
 - The mobile graphics profile defaults to balanced normal quality with the game's adaptive scaling enabled; anti-aliasing stays disabled in the Android WebView to reduce GPU overhead.
 - WebView debugging is enabled only in debug builds.
 
@@ -21,21 +23,34 @@ This is a native Android application shell around the existing TEKHYAT N11 WebGL
 
 Requirements: JDK 17, Android SDK Platform 35, Android Build Tools installed, Gradle 8.11.1.
 
-From this directory:
+From the repository root:
 
 ```bash
-gradle --no-daemon assembleDebug
+npm test
+npm run mobile:verify
+gradle --no-daemon -p mobile/android assembleDebug
 ```
 
-APK output:
+Debug APK output:
 
-`app/build/outputs/apk/debug/app-debug.apk`
+`mobile/android/app/build/outputs/apk/debug/app-debug.apk`
 
-The debug APK is installable for testing. For a public Play Store release, configure an Android signing key in CI secrets, replace the debug target with a signed release build, and complete device/GPU testing.
+## Persistent release signing
+
+The release variant is configured to use a fixed keystore supplied through protected GitHub Actions repository secrets. Do not commit a keystore or signing passwords to the repository.
+
+Add these four repository secrets once in **Settings → Secrets and variables → Actions**:
+
+- `ANDROID_KEYSTORE_BASE64`: Base64-encoded contents of the same `.jks` keystore.
+- `ANDROID_KEYSTORE_PASSWORD`: keystore password.
+- `ANDROID_KEY_ALIAS`: key alias.
+- `ANDROID_KEY_PASSWORD`: private-key password.
+
+The Android workflow always produces a debug artifact. When all four signing secrets are present, it also builds, verifies and uploads `tekhyat-n11-android-signed-release-1.4.3`. Future app updates must use the exact same keystore to install over the current signed app. Keep a secure backup of the keystore and its passwords.
 
 ## Editing game text
 
-Edit `game/texts/ar.json`. Each `texts` key is the original phrase and its value is the visible phrase. The `references` object lists the source path(s) for each key. The catalog loader observes the main document and open Shadow DOM panels, so changes also apply to UI created while playing.
+Edit both `game/texts/ar.json` and `game/texts/fr.json`. Each `texts` key is the original phrase and its value is the visible phrase. Keep the original phrase key unchanged. The French runtime has a final Arabic-to-Latin fallback for new dynamic strings.
 
 ## Project source
 
