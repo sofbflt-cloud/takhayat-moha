@@ -49,8 +49,8 @@ const checks = [
   ['Dark Android theme configured for system error dialogs', read('mobile/android/app/src/main/res/values/styles.xml').includes('Theme.Material.NoActionBar')],
   ['game WebGL files available', hasGameAssets || configOnly],
   ['language selector is inside the original Settings panel', read('game/features/language.mjs').includes('tekh-language-setting') && !read('game/features/language.mjs').includes('n11-language-toggle')],
-  ['touch arrow controls are preference-driven and hidden by default', read('game/features/touch-arrows.mjs').includes('setEnabled(enabled)') && read('game/features/touch-arrows.mjs').includes("getItem(PREFERENCE_KEY) === '1'")],
-  ['steering-wheel visibility is controlled by a saved setting', read('game/features/language.mjs').includes('tekh-wheel-setting') && read('game/features/mobile-controls.css').includes('data-steering-wheel="0"')],
+  ['one saved Settings choice switches between arrows and steering wheel', read('game/features/language.mjs').includes('tekh-steering-mode-setting') && read('game/features/language.mjs').includes('STEERING_MODE_KEY') && read('game/features/language.mjs').includes("selected === 'wheel'")],
+  ['large arrows occupy the wheel zone and are hidden in wheel mode', read('game/features/touch-arrows.mjs').includes('setEnabled(enabled)') && read('game/features/mobile-controls.css').includes('width:clamp(64px,20vw,86px)') && read('game/features/mobile-controls.css').includes('data-steering-mode="wheel"') && read('game/features/mobile-controls.css').includes('data-steering-mode="arrows"')],
   ['translation loader is asynchronous and runs after the main bundle', html.indexOf('./assets/index-BKADp_PW.js') < html.indexOf('./features/text-loader.mjs') && read('game/features/text-loader.mjs').includes('const textCatalogReady = (async () =>')],
   ['French catalog translates all Arabic source keys without Arabic script in values', (() => {
     try {
@@ -61,6 +61,9 @@ const checks = [
     } catch { return false; }
   })()],
   ['fixed-key Android release signing is configured through protected CI secrets', gradle.includes('ANDROID_KEYSTORE_FILE') && read('.github/workflows/android-build.yml').includes('ANDROID_KEYSTORE_BASE64') && read('.github/workflows/android-build.yml').includes('ANDROID_KEY_ALIAS')],
+  ['Android application display name is exactly نطيرو', manifest.includes('android:label="نطيرو"')],
+  ['Android release version is 1.5.0', gradle.includes('versionCode = 150') && gradle.includes('versionName = "1.5.0"')],
+  ['Algerian city route data is included in Android assets', exists('game/features/algerian-routes.json')],
   ['Arabic map labels match the native place names in both map datasets', (() => {
     try {
       const catalog = JSON.parse(read('game/texts/ar.json'));
