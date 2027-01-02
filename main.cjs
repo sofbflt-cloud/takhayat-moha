@@ -1,5 +1,5 @@
 /*! © 2026 TEKHYAT N11. All rights reserved. Third-party parts belong to their authors: see Crédits. */
-// TEKHYAT N11 for Windows: opens the game directly inside the app.
+// نطيرو for Windows: opens the game directly inside the app.
 const { app, BrowserWindow, clipboard, ipcMain, Menu, powerSaveBlocker, protocol, session, shell } = require('electron');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -9,7 +9,7 @@ const HOME = 'app://game/'; const GAME = path.join(__dirname, 'game');
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.wasm': 'application/wasm', '.flac': 'audio/flac', '.woff2': 'font/woff2', '.woff': 'font/woff', '.jpg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.glb': 'model/gltf-binary' };
 const CSP = "default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'";
 
-app.setName('TEKHYAT N11'); if (!app.commandLine.hasSwitch('user-data-dir')) app.setPath('userData', path.join(app.getPath('appData'), 'TEKHYAT N11'));   // tests bring their own folder: the save of whoever plays here stays untouched
+app.setName('نطيرو'); if (!app.commandLine.hasSwitch('user-data-dir')) app.setPath('userData', path.join(app.getPath('appData'), 'TEKHYAT N11'));   // tests bring their own folder: the save of whoever plays here stays untouched
 app.commandLine.appendSwitch('force_high_performance_gpu');            // laptops with two graphics cards
 app.commandLine.appendSwitch('ignore-gpu-blocklist');                  // old drivers: slow is better than nothing
 app.commandLine.appendSwitch('autoplay-policy', 'no-user-gesture-required');
@@ -33,7 +33,7 @@ const show = (page) => { if (win && !win.isDestroyed()) void win.loadURL(page).c
 const fail = (why) => { log('ERROR SCREEN', why); reason = why; show('app://shell/error.html'); };
 
 function create() {
-  win = new BrowserWindow({ width: 1280, height: 720, minWidth: 800, minHeight: 480, fullscreen: true, autoHideMenuBar: true, backgroundColor: '#10181f', title: 'TEKHYAT N11', icon: path.join(__dirname, 'icon.ico'), webPreferences: { preload: path.join(__dirname, 'preload.cjs'), contextIsolation: true, sandbox: true, nodeIntegration: false, devTools: !app.isPackaged, backgroundThrottling: true, spellcheck: false } });
+  win = new BrowserWindow({ width: 1280, height: 720, minWidth: 800, minHeight: 480, fullscreen: true, autoHideMenuBar: true, backgroundColor: '#10181f', title: 'نطيرو', icon: path.join(__dirname, 'icon.ico'), webPreferences: { preload: path.join(__dirname, 'preload.cjs'), contextIsolation: true, sandbox: true, nodeIntegration: false, devTools: !app.isPackaged, backgroundThrottling: true, spellcheck: false } });
   const w = win.webContents;
   w.setWindowOpenHandler(({ url }) => { if (/^https:\/\//.test(url)) void shell.openExternal(url); return { action: 'deny' }; });
   w.on('will-navigate', (e, url) => { if (!url.startsWith('app://')) e.preventDefault(); });
