@@ -5,7 +5,6 @@ import android.app.AlertDialog;
 import android.content.ActivityNotFoundException;
 import android.content.ClipData;
 import android.content.ClipboardManager;
-import android.content.Context;
 import android.content.Intent;
 import android.graphics.Color;
 import android.net.Uri;
@@ -24,9 +23,6 @@ import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
-import android.widget.EditText;
-import android.widget.LinearLayout;
-import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
@@ -40,12 +36,9 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayDeque;
-import java.util.Locale;
 
 public final class MainActivity extends android.app.Activity {
     private static final String TAG = "TekhyatMobile";
-    private static final String ACCESS_CODE = "ESSS0122"; // Matches the existing offline desktop activation gate.
-    private static final String PREF_ACTIVE = "activated";
     private static final String ASSET_HOST = "appassets.androidplatform.net";
     private static final String GAME_URL = "https://" + ASSET_HOST + "/assets/game/index.html?phone&aa=0";
     private static final String TELEGRAM_URL = "https://t.me/tekhyatN11";
@@ -201,11 +194,7 @@ public final class MainActivity extends android.app.Activity {
         setContentView(webView);
         // Must run after the window has a DecorView, otherwise Android 11+ throws a NullPointerException.
         applyImmersiveMode();
-        if (getPreferences(Context.MODE_PRIVATE).getBoolean(PREF_ACTIVE, false)) {
-            loadGame();
-        } else {
-            showActivationDialog();
-        }
+        loadGame();
     }
 
     private void showWebViewUnavailableDialog() {
@@ -224,50 +213,6 @@ public final class MainActivity extends android.app.Activity {
     private void loadGame() {
         pageLoaded = false;
         webView.loadUrl(GAME_URL);
-    }
-
-    private void showActivationDialog() {
-        final EditText input = new EditText(this);
-        input.setSingleLine(true);
-        input.setHint("رمز التفعيل");
-        input.setTextColor(Color.WHITE);
-        input.setHintTextColor(0xFF9AA6AF);
-        input.setAllCaps(true);
-        input.setPadding(36, 24, 36, 24);
-
-        LinearLayout container = new LinearLayout(this);
-        container.setOrientation(LinearLayout.VERTICAL);
-        container.setPadding(44, 12, 44, 4);
-        TextView message = new TextView(this);
-        message.setText("أدخل رمز التفعيل الذي تستخدمه في نسخة TEKHYAT N11.");
-        message.setTextColor(Color.WHITE);
-        message.setPadding(0, 4, 0, 14);
-        container.addView(message);
-        container.addView(input);
-
-        AlertDialog dialog = new AlertDialog.Builder(this)
-                .setTitle("TEKHYAT N11")
-                .setView(container)
-                .setCancelable(false)
-                .setPositiveButton("تفعيل", null)
-                .setNegativeButton("خروج", (d, which) -> finish())
-                .create();
-        dialog.setOnShowListener(ignored -> dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
-            String entered = normalize(input.getText().toString());
-            if (ACCESS_CODE.equals(entered)) {
-                getPreferences(Context.MODE_PRIVATE).edit().putBoolean(PREF_ACTIVE, true).apply();
-                dialog.dismiss();
-                loadGame();
-            } else {
-                input.setError("رمز التفعيل غير صحيح");
-            }
-        }));
-        dialog.show();
-        dialog.getWindow().setBackgroundDrawableResource(android.R.color.background_dark);
-    }
-
-    private static String normalize(String value) {
-        return value == null ? "" : value.toUpperCase(Locale.ROOT).replaceAll("[\\s-]", "");
     }
 
     private void applyImmersiveMode() {
