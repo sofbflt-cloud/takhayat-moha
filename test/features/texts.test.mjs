@@ -200,7 +200,7 @@ test('new Algerian car models are selectable in the showroom', () => {
 test('Algerian city routes are connected and have multiple named waypoints', () => {
   const catalogRoutes = JSON.parse(fs.readFileSync(path.join(root, 'game/features/algerian-routes.json'), 'utf8')).routes;
   const bundle = fs.readFileSync(path.join(root, 'game/assets/index-BKADp_PW.js'), 'utf8');
-  assert.equal(catalogRoutes.length, 7);
+  assert.equal(catalogRoutes.length, 10);
   for (const route of catalogRoutes) {
     assert.ok(route.places.length >= 6, 'route needs connected city waypoints: ' + route.id);
     assert.ok(bundle.includes(route.id), 'route missing from game: ' + route.id);
