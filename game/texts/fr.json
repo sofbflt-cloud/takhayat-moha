@@ -70,7 +70,6 @@
     "وين راني": "Où suis-je ?",
     "يلا نسوقو": "Conduire",
     "الجاية قريب · Être prévenu de la suite": "Bientôt disponible · Être averti de la suite",
-    "التحكم جاهز: الأسهم أو المقود على الشاشة.": "Commandes prêtes : flèches ou volant à l’écran",
     "الراديو": "Radio",
     "Encore une fois (R)": "Rejouer",
     "Encore une fois": "Rejouer",
@@ -411,8 +410,7 @@
     "إعدادات التحكم متاحة من قائمة الإعدادات.": "Les réglages des commandes sont disponibles dans le menu Paramètres.",
     "التحكم بالأسهم": "Commandes directionnelles",
     "انعطاف يسار": "Tourner à gauche",
-    "انعطاف يمين": "Tourner à droite",
-    "رایس حميدو": "Raïs Hamidou"
+    "انعطاف يمين": "Tourner à droite"
   },
   "references": {
     "0 كم/س": [
@@ -617,9 +615,6 @@
     ],
     "الجاية قريب · Être prévenu de la suite": [
       "game/assets/index-BKADp_PW.js"
-    ],
-    "التحكم جاهز: الأسهم أو المقود على الشاشة.": [
-      "game/features/boot.mjs"
     ],
     "الراديو": [
       "game/assets/index-BKADp_PW.js"
