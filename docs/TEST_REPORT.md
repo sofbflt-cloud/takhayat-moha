@@ -8,7 +8,7 @@
 npm test
 ```
 
-يغطي حالياً 17 حالة:
+يغطي حالياً 22 حالة:
 - إعدادات التخزين والدمج والحدود الرقمية (3).
 - إدخال لوحة المفاتيح واللمس، محاور الدواسات، أزرار Gamepad edge-triggered، إعادة تعيين المفاتيح، وربط اختصارات اللعبة الأصلية عبر onAction (4).
 - Ignition، Clutch/manual shift، Cruise، توقيع المطر، غياب مجسمات الأبواب والسقف (5).
@@ -21,7 +21,7 @@ node scripts/patch-build.mjs
 node scripts/verify-build.mjs
 ```
 
-يتحقق من وجود loader مرة واحدة، MIME الخاص بـ`.mjs`، patch ABS مرة واحدة، وجود جميع الوحدات والاختبارات. `patch-build.mjs` قابل لإعادة التشغيل دون تكرار.
+يتحقق من ترتيب تحميل قاموس النصوص قبل واجهة الإعدادات، وجود روابط المصدر لكل عبارة، MIME الخاص بـ`.mjs`، patch ABS مرة واحدة، ووجود جميع الوحدات والاختبارات. `patch-build.mjs` قابل لإعادة التشغيل دون تكرار.
 
 ## حدود الاختبار
 
@@ -41,6 +41,6 @@ No Windows installer was generated in this environment.
 
 ## Android mobile validation
 - `npm run mobile:verify`: 17/17 static integration checks passed.
-- Checks cover the native Activity, manifest, landscape immersive mode, secure WebViewAssetLoader origin, disabled file access, WebAssembly/GLB MIME types, APK game-asset staging, path mapping regression guard, bridge injection, activation gate parity, Gradle plugin and BuildConfig setup, dark theme, and Android workflow configuration.
+- Checks cover the native Activity, manifest, landscape immersive mode, secure WebViewAssetLoader origin, disabled file access, WebAssembly/GLB MIME types, APK game-asset staging, path mapping regression guard, bridge injection, direct launch without activation and the editable text catalog, Gradle plugin and BuildConfig setup, dark theme, and Android workflow configuration.
 - GitHub Actions Android configuration check passed on `main`; APK build steps were skipped because the binary game bundle, maps and 3D assets are not yet stored in GitHub.
 - No APK has been compiled or tested on a physical device in this environment because Android SDK/Gradle tools are unavailable here.
