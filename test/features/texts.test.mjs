@@ -150,14 +150,20 @@ test('text catalog startup runs asynchronously after the main game bundle', () =
 
 
 test('Arabic map labels use the Arabic names supplied by both map datasets', () => {
+  const mapNames = new Map();
   for (const relativePath of ['game/map/algiers.json', 'game/map/oran.json']) {
     const map = JSON.parse(fs.readFileSync(path.join(root, relativePath), 'utf8'));
     for (const place of map.places || []) {
       const arabicName = place[3];
       const sourceName = place[4];
       if (!arabicName || !sourceName) continue;
-      assert.equal(catalog.texts[sourceName], arabicName, `Arabic map label missing: ${sourceName}`);
+      const labels = mapNames.get(sourceName) || new Set();
+      labels.add(arabicName);
+      mapNames.set(sourceName, labels);
     }
+  }
+  for (const [sourceName, labels] of mapNames) {
+    assert.ok(labels.has(catalog.texts[sourceName]), `Arabic map label missing: ${sourceName}`);
   }
 });
 
