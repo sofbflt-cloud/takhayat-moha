@@ -115,11 +115,20 @@ for (const item of cities) {
 }
 const annabaDestination = path.join(root, 'assets/algerian-pack/cities/annaba-reference.glb');
 const annaba = copyValid(read('annaba-terraprinter.com.glb'), annabaDestination);
+
+const dynaSource = read('toyota-dyna-box__extracted/source/toyota dyna box algerian.blend');
+const dynaBuffer = fs.readFileSync(dynaSource);
+if (dynaBuffer.toString('ascii', 0, 7) !== 'BLENDER') throw new Error('Toyota Dyna Box Blender source header is invalid.');
+const dynaDestination = path.join(root, 'assets/algerian-pack/source-models/toyota-dyna-box.blend');
+mkdir(dynaDestination);
+fs.copyFileSync(dynaSource, dynaDestination);
+const sourceModels = [{ name: 'Toyota Dyna Box Algeria', target: 'assets/algerian-pack/source-models/toyota-dyna-box.blend', bytes: dynaBuffer.length, format: 'Blender source', runtime: 'source-only; export and wheel-rig conversion required' }];
 const rejected = [
   { source: 'algerian-ambulance__extracted/source/ALGERIAN AMBULANCE 4.glb', reason: 'Truncated GLB; declared file length exceeds extracted data and bufferViews reference missing bytes.' },
   { source: 'toyota-bus-algerian (1)__extracted/source/TOYOTA BUS ALGERIAN .glb', reason: 'Truncated GLB; declared file length exceeds extracted data.' },
   { source: 'van-hool-a500-algerian-bus__extracted/source/van hool a500 algerian .glb', reason: 'Truncated GLB; declared file length exceeds extracted data.' },
-  { source: 'annaba-terraprinter.com.glb', reason: 'Reference-only asset: measured geometry bounds are approximately 0.2m × 0.01m × 0.2m, not a city map.' }
+  { source: 'annaba-terraprinter.com.glb', reason: 'Reference-only asset: measured geometry bounds are approximately 0.2m × 0.01m × 0.2m, not a city map.' },
+  { source: 'peugeot-j5-algerian__extracted/source/j11 peugeot algerie .blend', reason: 'Nested ZIP member failed CRC verification and was excluded from the integrity-safe extraction.' }
 ];
 
 const carsManifestPath = path.join(root, 'game/models/cars/manifest.json');
@@ -149,6 +158,7 @@ const packManifest = {
   unriggedVehicleLibrary: libraryRecords,
   cityModels: cityRecords,
   annabaReference: { target: 'assets/algerian-pack/cities/annaba-reference.glb', bytes: annaba.bytes, runtime: 'reference-only; not a full city model' },
+  sourceModels,
   rejected,
   audioAssetsFound: 0,
   licensing: 'The source archive contained no LICENSE, attribution, author, or commercial-use records. Verify rights and add credits before public commercial distribution.'
@@ -171,6 +181,9 @@ const doc = [
   '',
   '## Additional vehicle assets',
   ...libraryRecords.map((item) => '- **' + item.name + '** — retained under ' + item.target + '; ' + item.reason),
+  '',
+  '## Additional source models',
+  ...sourceModels.map((item) => '- **' + item.name + '** — retained under ' + item.target + '; conversion and wheel-rig work remain before runtime use.'),
   '',
   '## Integrity exclusions',
   ...rejected.map((item) => '- ' + item.source + ' — ' + item.reason),
