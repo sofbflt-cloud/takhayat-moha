@@ -1,4 +1,4 @@
-/*! © 2026 TEKHYAT N11. All rights reserved. Third-party parts belong to their authors: see Crédits. */
+/*! © 2027 نطيرو. All rights reserved. Third-party parts belong to their authors: see Crédits. */
 // نطيرو for Windows: opens the game directly inside the app.
 const { app, BrowserWindow, clipboard, ipcMain, Menu, powerSaveBlocker, protocol, session, shell } = require('electron');
 const fs = require('node:fs');
@@ -33,7 +33,7 @@ const show = (page) => { if (win && !win.isDestroyed()) void win.loadURL(page).c
 const fail = (why) => { log('ERROR SCREEN', why); reason = why; show('app://shell/error.html'); };
 
 function create() {
-  win = new BrowserWindow({ width: 1280, height: 720, minWidth: 800, minHeight: 480, fullscreen: true, autoHideMenuBar: true, backgroundColor: '#10181f', title: 'نطيرو', icon: path.join(__dirname, 'icon.ico'), webPreferences: { preload: path.join(__dirname, 'preload.cjs'), contextIsolation: true, sandbox: true, nodeIntegration: false, devTools: !app.isPackaged, backgroundThrottling: true, spellcheck: false } });
+  win = new BrowserWindow({ width: 1280, height: 720, minWidth: 800, minHeight: 480, fullscreen: true, autoHideMenuBar: true, backgroundColor: '#07140d', title: 'نطيرو', icon: path.join(__dirname, 'icon.ico'), webPreferences: { preload: path.join(__dirname, 'preload.cjs'), contextIsolation: true, sandbox: true, nodeIntegration: false, devTools: !app.isPackaged, backgroundThrottling: true, spellcheck: false } });
   const w = win.webContents;
   w.setWindowOpenHandler(({ url }) => { if (/^https:\/\//.test(url)) void shell.openExternal(url); return { action: 'deny' }; });
   w.on('will-navigate', (e, url) => { if (!url.startsWith('app://')) e.preventDefault(); });
