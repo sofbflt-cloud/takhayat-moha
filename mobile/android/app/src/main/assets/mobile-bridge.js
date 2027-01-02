@@ -17,40 +17,16 @@
     }
   } catch (_) {}
 
-  // Three.js r188 requires WebGL 2. Detect it before the game initializes so
-  // unsupported devices receive a useful explanation instead of a blank screen.
-  let gl = null;
-  let webglVersion = 'unavailable';
-  let gpuRenderer = 'unavailable';
-  try {
-    const probeCanvas = document.createElement('canvas');
-    gl = probeCanvas.getContext('webgl2', {
-      alpha: true,
-      antialias: false,
-      depth: true,
-      stencil: false,
-      powerPreference: 'high-performance',
-      failIfMajorPerformanceCaveat: false
-    });
-    if (gl) {
-      webglVersion = gl.getParameter(gl.VERSION) || 'WebGL 2';
-      const debugInfo = gl.getExtension('WEBGL_debug_renderer_info');
-      if (debugInfo) {
-        gpuRenderer = gl.getParameter(debugInfo.UNMASKED_RENDERER_WEBGL) || 'available';
-      } else {
-        gpuRenderer = gl.getParameter(gl.RENDERER) || 'available';
-      }
-      const loseContext = gl.getExtension('WEBGL_lose_context');
-      if (loseContext) loseContext.loseContext();
-    }
-  } catch (error) {
-    webglVersion = String(error?.message || error);
-  }
-
+  // The game renderer must own the first context; this bridge must not reserve one.
+  // A throwaway context can exhaust low-budget Android WebView/GPU context limits.
+  // context budget, and losing a probe context does not release it immediately.
+  // Detect API availability without allocating a context; Three.js performs
+  // the real capability check when it creates the game's renderer.
+  const webgl2ApiAvailable = typeof WebGL2RenderingContext !== 'undefined';
   const capabilities = Object.freeze({
-    webgl2: Boolean(gl),
-    webglVersion,
-    gpuRenderer,
+    webgl2: webgl2ApiAvailable,
+    webglVersion: webgl2ApiAvailable ? 'WebGL 2 API available; game renderer will validate context' : 'WebGL 2 API unavailable',
+    gpuRenderer: 'reported by the game renderer',
     userAgent: navigator.userAgent
   });
   window.__tekhyatMobileCapabilities = capabilities;
@@ -60,6 +36,7 @@
     'WebGL 2: ' + (capabilities.webgl2 ? 'available' : 'not available'),
     'WebGL version: ' + capabilities.webglVersion,
     'GPU renderer: ' + capabilities.gpuRenderer,
+    'Engine startup error: ' + (window.__tekhyatEngineStartupError?.message || 'none'),
     'User agent: ' + capabilities.userAgent
   ].join('\n');
 
@@ -72,11 +49,33 @@
     } catch (_) {}
   };
 
+  const rememberEngineStartupError = (source, error) => {
+    const message = String(error?.message || error || 'Unknown startup error').slice(0, 1200);
+    const stack = String(error?.stack || '').slice(0, 2400);
+    // The main bundle is evaluated before the feature modules. When its
+    // constructor fails, __tekhyat is never published; preserve the real cause
+    // so the extension loader does not replace it with a generic timeout.
+    if (!window.__tekhyat && !window.__tekhyatEngineStartupError) {
+      window.__tekhyatEngineStartupError = { source, message, stack };
+    }
+    logNativeError(source, stack || message);
+  };
+
   window.addEventListener('error', (event) => {
-    logNativeError('window.error', event.error?.stack || event.message || 'Unknown JavaScript error');
+    const source = event.filename || event.target?.src || 'window.error';
+    const detail = event.error || event.message || 'Unknown JavaScript error';
+    if (!window.__tekhyat && /index-[^/]*\.js(?:$|[?#])/.test(String(source))) {
+      rememberEngineStartupError('game bundle error', event.error || event.message);
+    } else {
+      logNativeError('window.error', detail?.stack || detail);
+    }
   });
   window.addEventListener('unhandledrejection', (event) => {
-    logNativeError('unhandledrejection', event.reason?.stack || event.reason || 'Unknown promise rejection');
+    if (!window.__tekhyat) {
+      rememberEngineStartupError('engine startup rejection', event.reason);
+    } else {
+      logNativeError('unhandledrejection', event.reason?.stack || event.reason || 'Unknown promise rejection');
+    }
   });
 
   window.tekhyatDesktop = Object.freeze({

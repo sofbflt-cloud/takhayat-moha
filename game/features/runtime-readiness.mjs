@@ -10,14 +10,19 @@ function hasUsableGameApi(api) {
   );
 }
 
+function formatStartupError(failure) {
+  if (!failure) return '';
+  const source = failure.source ? ` [${failure.source}]` : '';
+  const message = String(failure.message || failure).slice(0, 900);
+  const stack = String(failure.stack || '').slice(0, 1400);
+  return `فشل إنشاء محرك نطيرو${source}: ${message}${stack ? `\n${stack}` : ''}`;
+}
+
 function observeEngineInitialization(api, onReadyError) {
   const ready = api?.ready;
   if (!ready || typeof ready.then !== 'function') return;
 
-  // api.ready represents the complete 3D startup pipeline: fonts, world
-  // generation, environment shaders and vehicle GLB loading. It can take a
-  // long time on mobile. Extensions only need the core input/step API, so
-  // monitor this promise without blocking the extension bootstrap.
+  // Full scene, shaders and vehicle GLBs keep loading in the background.
   Promise.resolve(ready).catch((error) => {
     try {
       onReadyError(error, api);
@@ -28,11 +33,12 @@ function observeEngineInitialization(api, onReadyError) {
 }
 
 /**
- * Wait only for the stable engine API used by the extensions.
- * Full scene and vehicle asset loading continues independently through api.ready.
+ * Wait for the real input/step API, but surface constructor and script errors
+ * immediately instead of hiding them behind a generic timeout.
  */
 export async function waitForRuntime({
   getApi = () => globalThis.window?.__tekhyat,
+  getStartupError = () => globalThis.window?.__tekhyatEngineStartupError,
   timeoutMs = 15000,
   pollMs = 40,
   now = () => globalThis.performance?.now?.() ?? Date.now(),
@@ -52,9 +58,19 @@ export async function waitForRuntime({
       return api;
     }
 
+    const startupError = getStartupError();
+    if (startupError) {
+      throw new Error(formatStartupError(startupError));
+    }
+
     const remaining = timeoutMs - (now() - started);
     if (remaining > 0) await delay(Math.min(pollMs, remaining));
   }
 
-  throw new Error('انتهت مهلة انتظار واجهة محرك نطيرو الأساسية');
+  const startupError = getStartupError();
+  if (startupError) throw new Error(formatStartupError(startupError));
+
+  throw new Error(
+    'لم تُنشأ واجهة محرك نطيرو. تحقق من تحميل حزمة اللعبة ودعم WebGL 2؛ لم يظهر خطأ JavaScript محدد.'
+  );
 }
