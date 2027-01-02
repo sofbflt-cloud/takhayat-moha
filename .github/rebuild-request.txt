@@ -1,0 +1,1 @@
+Rebuild request: regenerate and verify the Natiru Android signed release APK (version 1.5.0) using the configured repository signing secrets.
