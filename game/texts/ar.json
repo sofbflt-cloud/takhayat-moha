@@ -3813,7 +3813,7 @@
       "game/assets/index-BKADp_PW.js"
     ],
     "انتهت مهلة انتظار محرك نطيرو": [
-      "game/features/runtime-readiness.mjs"
+      "game/features/text-runtime.mjs"
     ],
     "نطيرو": [
       "game/index.html",
