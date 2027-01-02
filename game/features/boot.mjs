@@ -16,7 +16,7 @@ async function waitForRuntime(timeoutMs = 20000) {
     }
     await sleep(80);
   }
-  throw new Error('انتهت مهلة انتظار محرك TEKHYAT N11');
+  throw new Error('انتهت مهلة انتظار محرك نطيرو');
 }
 
 async function loadRoadDefaults(route) {
@@ -112,12 +112,12 @@ async function boot() {
   window.addEventListener('pagehide', onPageHide, { once: true });
   api.extensions = extensionApi;
   window.__tekhyatFeatures = extensionApi;
-  console.info('[TEKHYAT N11] extended systems ready', { route, state: game.state, car: game.spec?.id });
+  console.info('[نطيرو] extended systems ready', { route, state: game.state, car: game.spec?.id });
   notify('إعدادات التحكم متاحة من قائمة الإعدادات.', 3200);
 }
 
 boot().catch((error) => {
-  console.error('[TEKHYAT N11] feature bootstrap failed', error);
+  console.error('[نطيرو] feature bootstrap failed', error);
   const message = document.createElement('div');
   message.textContent = `تعذر تحميل الإضافات: ${error.message}`;
   message.style.cssText = 'position:fixed;z-index:2147483647;bottom:12px;left:12px;max-width:80vw;padding:10px 14px;border-radius:10px;background:#6a2424;color:white;font:13px Arial,sans-serif';
