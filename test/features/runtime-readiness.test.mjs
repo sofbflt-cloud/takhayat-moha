@@ -2,24 +2,47 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { waitForRuntime } from '../../game/features/runtime-readiness.mjs';
 
-test('awaits engine readiness before requiring the input API', async () => {
-  const game = { step() {} };
-  const api = {
-    game,
-    ready: Promise.resolve().then(() => {
-      game.input = { read() {} };
-    })
-  };
+test('starts extensions while the engine continues loading scene and vehicle assets', async () => {
+  let finishInitialization;
+  const ready = new Promise((resolve) => { finishInitialization = resolve; });
+  const api = { game: { input: { read() {} }, step() {} }, ready };
 
   const result = await waitForRuntime({ getApi: () => api, timeoutMs: 1000 });
   assert.equal(result, api);
+
+  let initialized = false;
+  ready.then(() => { initialized = true; });
+  assert.equal(initialized, false);
+
+  finishInitialization();
+  await ready;
+  assert.equal(initialized, true);
 });
 
-test('supports older runtimes without a readiness promise', async () => {
+test('reports a later engine initialization failure without blocking extensions', async () => {
+  let rejectInitialization;
+  const failure = new Error('Cairo font did not load');
+  const ready = new Promise((_, reject) => { rejectInitialization = reject; });
+  const api = { game: { input: { read() {} }, step() {} }, ready };
+  const reported = [];
+
+  const result = await waitForRuntime({
+    getApi: () => api,
+    onReadyError: (error) => reported.push(error)
+  });
+
+  rejectInitialization(failure);
+  await new Promise((resolve) => setImmediate(resolve));
+
+  assert.equal(result, api);
+  assert.deepEqual(reported, [failure]);
+});
+
+test('waits for the minimal API when the engine is published before input setup', async () => {
   let elapsed = 0;
   let reads = 0;
   const game = { step() {} };
-  const api = { game };
+  const api = { game, ready: new Promise(() => {}) };
 
   const result = await waitForRuntime({
     getApi: () => {
@@ -37,28 +60,12 @@ test('supports older runtimes without a readiness promise', async () => {
   assert.equal(reads, 3);
 });
 
-test('does not hide a rejected engine initialization promise', async () => {
-  const api = {
-    game: { input: { read() {} }, step() {} },
-    ready: Promise.reject(new Error('WebGL initialization failed'))
-  };
-
-  await assert.rejects(
-    waitForRuntime({ getApi: () => api, timeoutMs: 1000 }),
-    /WebGL initialization failed/
-  );
+test('supports older runtimes without a readiness promise', async () => {
+  const api = { game: { input: { read() {} }, step() {} } };
+  assert.equal(await waitForRuntime({ getApi: () => api }), api);
 });
 
-test('reports an incomplete API after the engine says it is ready', async () => {
-  const api = { game: { step() {} }, ready: Promise.resolve() };
-
-  await assert.rejects(
-    waitForRuntime({ getApi: () => api, timeoutMs: 1000 }),
-    /واجهة التحكم غير متاحة/
-  );
-});
-
-test('times out predictably when no engine API is published', async () => {
+test('times out predictably when no usable engine API is published', async () => {
   let elapsed = 0;
 
   await assert.rejects(
@@ -69,6 +76,6 @@ test('times out predictably when no engine API is published', async () => {
       now: () => elapsed,
       delay: async (ms) => { elapsed += ms; }
     }),
-    /انتهت مهلة انتظار محرك نطيرو/
+    /انتهت مهلة انتظار واجهة محرك نطيرو الأساسية/
   );
 });
