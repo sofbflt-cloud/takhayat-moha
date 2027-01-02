@@ -79,9 +79,18 @@ jobs:
                           "asset_version": meta.get("asset", {}).get("version"),
                           "generator": meta.get("asset", {}).get("generator"),
                           "scene_names": [x.get("name") for x in meta.get("scenes", [])[:20]],
-                          "nodes": [x.get("name") for x in meta.get("nodes", [])[:60]],
-                          "meshes": [x.get("name") for x in meta.get("meshes", [])[:40]],
-                          "materials": [x.get("name") for x in meta.get("materials", [])[:40]],
+                          "nodes": [x.get("name") for x in meta.get("nodes", [])[:120]],
+                          "meshes": [x.get("name") for x in meta.get("meshes", [])[:60]],
+                          "materials": [x.get("name") for x in meta.get("materials", [])[:60]],
+                          "extensions_used": meta.get("extensionsUsed", []),
+                          "position_bounds": [
+                              {"accessor": primitive.get("attributes", {}).get("POSITION"),
+                               "min": meta.get("accessors", [])[primitive.get("attributes", {}).get("POSITION", -1)].get("min"),
+                               "max": meta.get("accessors", [])[primitive.get("attributes", {}).get("POSITION", -1)].get("max")}
+                              for mesh in meta.get("meshes", []) for primitive in mesh.get("primitives", [])
+                              if isinstance(primitive.get("attributes", {}).get("POSITION"), int)
+                              and primitive.get("attributes", {}).get("POSITION") < len(meta.get("accessors", []))
+                          ][:80],
                       }
               except Exception as e:
                   return {"valid_glb_header": False, "error": str(e)[:240]}
@@ -225,10 +234,76 @@ jobs:
               print(json.dumps(asset, ensure_ascii=False))
           print("\n=== INVENTORY JSON: " + str(root / "asset-inventory.json") + " ===")
           PY
+
+      - name: Validate imported GLB assets with Khronos validator
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/natiru-release"
+          npm install --no-save gltf-validator
+          node <<'NODE'
+          const fs = require('node:fs');
+          const path = require('node:path');
+          const validator = require('gltf-validator');
+          const root = path.join(process.env.RUNNER_TEMP, 'natiru-release', 'extracted');
+          const result = { validator: 'Khronos glTF-Validator', files: [], totals: { valid: 0, invalid: 0, errors: 0, warnings: 0 } };
+          function scan(dir) {
+            for (const entry of fs.readdirSync(dir, {withFileTypes:true})) {
+              const full = path.join(dir, entry.name);
+              if (entry.isDirectory()) scan(full);
+              else if (/\.glb$/i.test(entry.name)) result.files.push(full);
+            }
+          }
+          scan(root);
+          (async () => {
+            for (const file of result.files) {
+              const bytes = fs.readFileSync(file);
+              const actualLength = bytes.length;
+              const declaredLength = bytes.length >= 12 ? bytes.readUInt32LE(8) : 0;
+              const candidates = [{ label:'original', bytes:new Uint8Array(bytes) }];
+              if (declaredLength > actualLength && declaredLength <= actualLength + 2*1024*1024) {
+                const padded = Buffer.alloc(declaredLength);
+                bytes.copy(padded);
+                candidates.push({label:'zero-padded-tail-candidate',bytes:new Uint8Array(padded)});
+              }
+              let chosen = null;
+              for (const candidate of candidates) {
+                try {
+                  const report = await validator.validateBytes(candidate.bytes, {uri:path.relative(root,file), format:'glb', maxIssues:1000, writeTimestamp:false});
+                  const errors = report.issues?.numErrors ?? 0;
+                  const warnings = report.issues?.numWarnings ?? 0;
+                  const record = {path:path.relative(root,file), bytes:actualLength, declared_bytes:declaredLength, candidate:candidate.label,
+                    errors, warnings, infos:report.issues?.numInfos ?? 0,
+                    error_codes:(report.issues?.messages ?? []).filter(x=>x.severity===0).slice(0,10).map(x=>x.code),
+                    warning_codes:(report.issues?.messages ?? []).filter(x=>x.severity===1).slice(0,10).map(x=>x.code)};
+                  if (!chosen || errors < chosen.errors) chosen = record;
+                  if (errors === 0) break;
+                } catch (error) {
+                  const record = {path:path.relative(root,file), bytes:actualLength, declared_bytes:declaredLength, candidate:candidate.label,
+                    errors:1,warnings:0,error:String(error).slice(0,500)};
+                  if (!chosen || record.errors < chosen.errors) chosen = record;
+                }
+              }
+              chosen.valid = chosen.errors === 0 && chosen.candidate === 'original' && declaredLength === actualLength;
+              chosen.salvage_candidate_valid = chosen.errors === 0 && chosen.candidate === 'zero-padded-tail-candidate';
+              result.totals[chosen.valid || chosen.salvage_candidate_valid ? 'valid' : 'invalid']++;
+              result.totals.errors += chosen.errors;
+              result.totals.warnings += chosen.warnings;
+              result.files.push(chosen);
+              console.log(JSON.stringify(chosen));
+            }
+            const output = path.join(process.env.RUNNER_TEMP, 'natiru-release', 'gltf-validation.json');
+            fs.writeFileSync(output, JSON.stringify(result, null, 2));
+            console.log('GLTF_VALIDATION_SUMMARY=' + JSON.stringify(result.totals));
+          })().catch(error=>{console.error(error);process.exit(1)});
+          NODE
+
       - name: Upload inspected inventory
         uses: actions/upload-artifact@v4
         with:
           name: cars-cities-asset-inventory
-          path: ${{ runner.temp }}/natiru-release/asset-inventory.json
+          path: |
+            ${{ runner.temp }}/natiru-release/asset-inventory.json
+            ${{ runner.temp }}/natiru-release/gltf-validation.json
           if-no-files-found: error
           retention-days: 14
