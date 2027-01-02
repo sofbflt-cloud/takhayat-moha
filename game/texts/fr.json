@@ -23,7 +23,6 @@
     "الموقف نشط — يتم احتساب مدة الوقوف": "Stationnement actif — le temps est comptabilisé",
     "النوادي": "Clubs",
     "أنظمة الطريق في وضع الاستعداد": "Systèmes routiers prêts",
-    "أي زر باش تفوت": "Appuie sur une touche pour passer",
     "بالعقل": "Doucement",
     "بخاخ الزجاج": "Lave-glace",
     "بدأ توقيت الموقف": "Le chronomètre du stationnement a démarré",
@@ -47,7 +46,6 @@
     "شد الشمس وجرّها": "Attrape le soleil et fais-le glisser",
     "طريق اليوم": "Route du jour",
     "عطيها": "Accélérer",
-    "عطيها!": "Accélérer !",
     "عندك كود؟": "Tu as un code ?",
     "فراني": "Freiner",
     "فهمت، يلا": "Compris, c’est parti",
@@ -73,12 +71,7 @@
     "يلا نسوقو": "Conduire",
     "الجاية قريب · Être prévenu de la suite": "Bientôt disponible · Être averti de la suite",
     "التحكم جاهز: الأسهم أو المقود على الشاشة.": "Commandes prêtes : flèches ou volant à l’écran",
-    "الموطور راه يخدم": "Moteur en marche",
-    "طفيت الموطور": "Moteur arrêté",
-    "راهم يشعلو في الموطور…": "Démarrage du moteur…",
     "الراديو": "Radio",
-    "الفلاشر": "Feux de détresse",
-    "ولايات دزاير الـ58": "Les 58 wilayas d’Algérie",
     "Encore une fois (R)": "Rejouer",
     "Encore une fois": "Rejouer",
     "Revoir (V)": "Revoir",
@@ -95,15 +88,15 @@
     "En poche": "Solde restant",
     "Gagné": "Gagné",
     "Wilaya": "Wilaya",
-    "Alger : 1re place": "Alger : 1re place",
     "Nouveau record": "Nouveau record",
-    "Paramètres": "Paramètres",
     "Conduire": "Conduire",
     "Frein": "Frein",
     "Frein à main": "Frein à main",
     "Klaxon": "Klaxon",
     "Appel de phares": "Appel de phares",
-    "Passer": "Passer"
+    "Passer": "Passer",
+    "تخطي المقدمة": "Passer l’introduction",
+    "الوارنينغ": "Feux de détresse"
   },
   "references": {
     "0 كم/س": [
@@ -166,9 +159,6 @@
     ],
     "أنظمة الطريق في وضع الاستعداد": [
       "game/features/road-systems.mjs"
-    ],
-    "أي زر باش تفوت": [
-      "game/assets/index-BKADp_PW.js"
     ],
     "بالعقل": [
       "game/assets/index-BKADp_PW.js"
@@ -237,9 +227,6 @@
       "game/assets/index-BKADp_PW.js"
     ],
     "عطيها": [
-      "game/assets/index-BKADp_PW.js"
-    ],
-    "عطيها!": [
       "game/assets/index-BKADp_PW.js"
     ],
     "عندك كود؟": [
@@ -318,22 +305,7 @@
     "التحكم جاهز: الأسهم أو المقود على الشاشة.": [
       "game/features/boot.mjs"
     ],
-    "الموطور راه يخدم": [
-      "game/assets/index-BKADp_PW.js"
-    ],
-    "طفيت الموطور": [
-      "game/assets/index-BKADp_PW.js"
-    ],
-    "راهم يشعلو في الموطور…": [
-      "game/assets/index-BKADp_PW.js"
-    ],
     "الراديو": [
-      "game/assets/index-BKADp_PW.js"
-    ],
-    "الفلاشر": [
-      "game/assets/index-BKADp_PW.js"
-    ],
-    "ولايات دزاير الـ58": [
       "game/assets/index-BKADp_PW.js"
     ],
     "Encore une fois (R)": [
@@ -384,13 +356,7 @@
     "Wilaya": [
       "game/assets/index-BKADp_PW.js"
     ],
-    "Alger : 1re place": [
-      "game/assets/index-BKADp_PW.js"
-    ],
     "Nouveau record": [
-      "game/assets/index-BKADp_PW.js"
-    ],
-    "Paramètres": [
       "game/assets/index-BKADp_PW.js"
     ],
     "Conduire": [
@@ -409,6 +375,12 @@
       "game/assets/index-BKADp_PW.js"
     ],
     "Passer": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "تخطي المقدمة": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "الوارنينغ": [
       "game/assets/index-BKADp_PW.js"
     ]
   }

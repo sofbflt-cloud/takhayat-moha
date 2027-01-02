@@ -73,7 +73,6 @@
     "النوادي": "النوادي",
     "انتهت مهلة انتظار محرك TEKHYAT N11": "فات الوقت المسموح لمحرك TEKHYAT N11 باش يردّ",
     "أنظمة الطريق في وضع الاستعداد": "أنظمة الطريق راهي واجدة",
-    "أي زر باش تفوت": "اضغط على أي زر باش تكمل",
     "بالعقل": "بالشوية",
     "بخاخ الزجاج": "رشّاش الزجاج",
     "بدأ توقيت الموقف": "بدا حساب الوقت تاع الباركينغ",
@@ -889,20 +888,16 @@
     "En poche": "الرصيد المتبقي",
     "Gagné": "الأرباح",
     "Wilaya": "الولاية",
-    "Alger : 1re place": "الجزائر: المركز الأول",
     "Nouveau record": "رقم قياسي جديد",
     "Encore une fois": "أعد المحاولة",
     "Revoir": "إعادة المشاهدة",
     "Garage": "المرآب",
-    "Une touche pour passer": "اضغط لتخطي المقدمة",
     "Conduire": "ابدأ القيادة",
     "Frein": "الفرامل",
     "Frein à main": "فرامل اليد",
     "Klaxon": "البوق",
     "Appel de phares": "إشارة ضوئية",
     "Passer": "تخطي",
-    "Boutique": "المتجر",
-    "Paramètres": "الإعدادات",
     "Pause": "إيقاف مؤقت",
     "Retour": "رجوع",
     "Reprendre": "متابعة",
@@ -911,7 +906,7 @@
     "Radio": "الراديو",
     "Warnings": "أضواء التحذير",
     "Plaque": "لوحة الترقيم",
-    "Contrôles prêts : flèches ou volant à l’écran.": "التحكم جاهز: الأسهم أو المقود على الشاشة."
+    "تخطي المقدمة": "تخطي المقدمة"
   },
   "stats": {
     "entries": 917,
@@ -1091,9 +1086,6 @@
     ],
     "أنظمة الطريق في وضع الاستعداد": [
       "game/features/road-systems.mjs"
-    ],
-    "أي زر باش تفوت": [
-      "game/assets/index-BKADp_PW.js"
     ],
     "بالعقل": [
       "game/assets/index-BKADp_PW.js"
@@ -3651,9 +3643,6 @@
     "Wilaya": [
       "game/assets/index-BKADp_PW.js"
     ],
-    "Alger : 1re place": [
-      "game/assets/index-BKADp_PW.js"
-    ],
     "Nouveau record": [
       "game/assets/index-BKADp_PW.js"
     ],
@@ -3664,9 +3653,6 @@
       "game/assets/index-BKADp_PW.js"
     ],
     "Garage": [
-      "game/assets/index-BKADp_PW.js"
-    ],
-    "Une touche pour passer": [
       "game/assets/index-BKADp_PW.js"
     ],
     "Conduire": [
@@ -3685,12 +3671,6 @@
       "game/assets/index-BKADp_PW.js"
     ],
     "Passer": [
-      "game/assets/index-BKADp_PW.js"
-    ],
-    "Boutique": [
-      "game/assets/index-BKADp_PW.js"
-    ],
-    "Paramètres": [
       "game/assets/index-BKADp_PW.js"
     ],
     "Pause": [
@@ -3717,7 +3697,7 @@
     "Plaque": [
       "game/assets/index-BKADp_PW.js"
     ],
-    "Contrôles prêts : flèches ou volant à l’écran.": [
+    "تخطي المقدمة": [
       "game/assets/index-BKADp_PW.js"
     ]
   }

@@ -71,7 +71,7 @@ test('French catalog translates the main Arabic driving controls and result acti
   const fr = JSON.parse(fs.readFileSync(path.join(root, 'game/texts/fr.json'), 'utf8'));
   assert.equal(fr.locale, 'fr');
   assert.equal(translateText('فراني', fr.texts), 'Freiner');
-  assert.equal(translateText('عطيها!', fr.texts), 'Accélérer !');
+  assert.equal(translateText('عطيها', fr.texts), 'Accélérer !');
   assert.equal(translateText('يلا نسوقو', fr.texts), 'Conduire');
   assert.equal(translateText('الكراج', fr.texts), 'Garage');
   assert.equal(translateText('تحدّى صاحبك', fr.texts), 'Défie un ami');
@@ -95,4 +95,17 @@ test('intro copy contains an accessible skip button and faster typing interval',
   assert.ok(bundle.includes('Passer l’introduction'));
   assert.ok(bundle.includes('/.014'));
   assert.ok(bundle.includes('Bienvenue dans TEKHYAT N11.'));
+});
+
+
+test('French catalog references each original source phrase', () => {
+  const fr = JSON.parse(fs.readFileSync(path.join(root, 'game/texts/fr.json'), 'utf8'));
+  for (const [phrase, references] of Object.entries(fr.references)) {
+    assert.ok(references.some(reference => fs.readFileSync(path.join(root, reference), 'utf8').includes(phrase)), phrase);
+  }
+});
+
+test('new intro skip label replaces the obsolete skip prompt', () => {
+  assert.ok(catalog.texts['تخطي المقدمة']);
+  assert.ok(!Object.prototype.hasOwnProperty.call(catalog.texts, 'أي زر باش تفوت'));
 });
