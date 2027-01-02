@@ -5,8 +5,8 @@ export function translateText(value, dictionary = {}) {
   const input = String(value ?? '');
   const key = input.trim();
   if (!key || !Object.prototype.hasOwnProperty.call(dictionary, key)) return input;
-  const leading = input.match(/^\\s*/)?.[0] ?? '';
-  const trailing = input.match(/\\s*$/)?.[0] ?? '';
+  const leading = input.slice(0, input.length - input.trimStart().length);
+  const trailing = input.slice(input.trimEnd().length);
   return leading + String(dictionary[key] ?? key) + trailing;
 }
 
