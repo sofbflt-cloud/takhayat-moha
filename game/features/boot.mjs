@@ -113,7 +113,7 @@ async function boot() {
   api.extensions = extensionApi;
   window.__tekhyatFeatures = extensionApi;
   console.info('[TEKHYAT N11] extended systems ready', { route, state: game.state, car: game.spec?.id });
-  notify('التحكم جاهز: الأسهم أو المقود على الشاشة.', 3200);
+  notify('إعدادات التحكم متاحة من قائمة الإعدادات.', 3200);
 }
 
 boot().catch((error) => {
