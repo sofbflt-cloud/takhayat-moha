@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "note": "City-to-city gameplay routes form a connected Algerian travel network. Existing road meshes are reused as the gameplay base; waypoint names describe Algerian route inspiration rather than surveyed road geometry. City names and sign profiles are route-specific. The repository currently includes Algiers and Oran terrain maps only; mapBase selects the closest available terrain base while stops and sign profiles match the selected route.",
+  "note": "Algerian inter-city routes have their own destination names, waypoints and ten route-specific sign events. Available terrain-map sources in this repository are Algiers and Oran; mapCity selects one of those source maps while the route title and stops remain specific to the selected route.",
   "routes": [
     {
       "id": "alger-tipaza",
@@ -45,7 +45,7 @@
       ],
       "cityNameAr": "تيبازة",
       "cityNameFr": "Tipaza",
-      "mapCity": "tipaza",
+      "mapCity": "algiers",
       "mapBase": "algiers",
       "signProfile": [
         {
@@ -138,7 +138,7 @@
       ],
       "cityNameAr": "تيزي وزو",
       "cityNameFr": "Tizi Ouzou",
-      "mapCity": "tizi",
+      "mapCity": "algiers",
       "mapBase": "algiers",
       "signProfile": [
         {
@@ -227,7 +227,7 @@
       ],
       "cityNameAr": "بجاية",
       "cityNameFr": "Béjaïa",
-      "mapCity": "bejaia",
+      "mapCity": "algiers",
       "mapBase": "algiers",
       "signProfile": [
         {
@@ -320,7 +320,7 @@
       ],
       "cityNameAr": "سطيف",
       "cityNameFr": "Sétif",
-      "mapCity": "setif",
+      "mapCity": "algiers",
       "mapBase": "algiers",
       "signProfile": [
         {
@@ -409,7 +409,7 @@
       ],
       "cityNameAr": "عنابة",
       "cityNameFr": "Annaba",
-      "mapCity": "annaba",
+      "mapCity": "algiers",
       "mapBase": "algiers",
       "signProfile": [
         {
@@ -497,7 +497,7 @@
       ],
       "cityNameAr": "تلمسان",
       "cityNameFr": "Tlemcen",
-      "mapCity": "tlemcen",
+      "mapCity": "oran",
       "mapBase": "oran",
       "signProfile": [
         {
@@ -586,7 +586,7 @@
       ],
       "cityNameAr": "بسكرة",
       "cityNameFr": "Biskra",
-      "mapCity": "biskra",
+      "mapCity": "algiers",
       "mapBase": "algiers",
       "signProfile": [
         {
@@ -764,7 +764,7 @@
           "Sétif"
         ]
       ],
-      "mapCity": "setif",
+      "mapCity": "algiers",
       "mapBase": "algiers",
       "signProfile": [
         {
@@ -853,7 +853,7 @@
           "Batna"
         ]
       ],
-      "mapCity": "batna",
+      "mapCity": "algiers",
       "mapBase": "algiers",
       "signProfile": [
         {
