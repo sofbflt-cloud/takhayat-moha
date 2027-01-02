@@ -180,7 +180,6 @@
     "Kia Picanto": "Kia Picanto",
     "Koubra 300": "Koubra 300",
     "La familiale. Souple, elle penche.": "سيارة عائلية مريحة ومرنة.",
-    "La N11, la vraie : trafic, barrages, cortèges et un cousin mort de peur à côté de toi. Quelle wilaya roule le mieux ?": "La N11, la vraie : trafic, barrages, cortèges et un cousin mort de peur à côté de toi. Quelle wilaya roule le mieux ?",
     "Le 143 ch de chez nous, stable à haute vitesse.": "محركنا بقوة 143 حصاناً، ثابت عند السرعات العالية.",
     "Le deux litres diesel que tout le monde cherche.": "محرك ديزل سعة لترين، الذي يبحث عنه الجميع.",
     "Le fourgon qui livre tout le pays.": "الشاحنة الصغيرة التي توصل البضائع إلى كل أنحاء البلاد.",
@@ -1033,7 +1032,8 @@
     "Lakhdaria": "الأخضرية",
     "نقاوس": "نقاوس",
     "N’Gaous": "نقاوس",
-    "أخطر خياط في نطيرو": "أخطر خياط في نطيرو"
+    "أخطر خياط في نطيرو": "أخطر خياط في نطيرو",
+    "نطيرو: تجربة قيادة ثلاثية الأبعاد عبر طرق ومدن الجزائر، بسيارات متنوعة وتخصيص للألوان والوقت.": "نطيرو: تجربة قيادة ثلاثية الأبعاد عبر طرق ومدن الجزائر، بسيارات متنوعة وتخصيص للألوان والوقت."
   },
   "stats": {
     "entries": 917,
@@ -1537,9 +1537,6 @@
     ],
     "La familiale. Souple, elle penche.": [
       "game/assets/index-BKADp_PW.js"
-    ],
-    "La N11, la vraie : trafic, barrages, cortèges et un cousin mort de peur à côté de toi. Quelle wilaya roule le mieux ?": [
-      "game/index.html"
     ],
     "Le 143 ch de chez nous, stable à haute vitesse.": [
       "game/assets/index-BKADp_PW.js"
@@ -4199,6 +4196,9 @@
     ],
     "أخطر خياط في نطيرو": [
       "game/assets/index-BKADp_PW.js"
+    ],
+    "نطيرو: تجربة قيادة ثلاثية الأبعاد عبر طرق ومدن الجزائر، بسيارات متنوعة وتخصيص للألوان والوقت.": [
+      "game/index.html"
     ]
   }
 }
