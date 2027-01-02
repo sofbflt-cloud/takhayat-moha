@@ -3,7 +3,7 @@ name: TEKHYAT N11 Android APK
 on:
   workflow_dispatch:
   push:
-    branches: [main, 'feature/**']
+    branches: [main, 'feature/**', 'fix/**']
   pull_request:
 
 permissions:
