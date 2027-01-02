@@ -1,13 +1,73 @@
 const TEXT_ATTRIBUTES = ['aria-label', 'placeholder', 'title', 'alt'];
 const SKIP_TAGS = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT', 'TEXTAREA', 'CODE', 'PRE']);
 
-export function translateText(value, dictionary = {}) {
+const ARABIC_SCRIPT = /[\\u0600-\\u06FF\\u0750-\\u077F\\u08A0-\\u08FF]/;
+
+const FRENCH_FALLBACKS = Object.freeze({
+  'الصغيرة': 'Petite citadine',
+  'انتهت مهلة انتظار محرك TEKHYAT N11': 'Le moteur TEKHYAT N11 a dépassé le délai de démarrage',
+  'تخياط · الصابلات': 'TEKHYAT · Les Sablettes',
+  'تخياط N11': 'TEKHYAT N11',
+  'الصابلات! نحبسو على كريمة؟': 'Les Sablettes ! On s’arrête prendre une glace ?',
+  'المطار قريب، بصح ما راناش نطيرو': 'L’aéroport est proche, mais on ne décolle pas.',
+  'الملعب! نهار الدربي ما تفوتش من هنا': 'Le stade ! C’est le jour du derby, ne passe pas par ici.',
+  'باب الواد! شميت ريحة السردين': 'Bab El Oued ! Ça sent la sardine.',
+  'بالعقل، هنا كلها دورات': 'Doucement, cette route est pleine de virages.',
+  'الرويبة؟ وقيلا فتنا الدار': 'Rouïba ? On a peut-être dépassé la maison.',
+  'الجاية قريب ·': 'Bientôt disponible ·',
+  'الحميز': 'El Hamiz',
+  'برج الكيفان': 'Bordj El Kiffan',
+  'بئر مراد رايس': 'Bir Mourad Raïs',
+  'الأبيار': 'El Biar',
+  'باب الزوار': 'Bab Ezzouar',
+  'بني مسوس': 'Beni Messous',
+  'الشراقة': 'Chéraga',
+  'باب الوادي': 'Bab El Oued',
+  'الجزائر': 'Alger',
+  'القصبة': 'Casbah',
+  'وهران': 'Oran',
+  'سيدي الهواري': 'Sidi El Houari',
+  'المرسى الكبير': 'Mers El Kébir',
+  'بئر الجير': 'Bir El Djir'
+});
+
+const LATIN = Object.freeze({
+  'ا':'a','أ':'a','إ':'i','آ':'a','ٱ':'a','ء':'','ؤ':'w','ئ':'y',
+  'ب':'b','ت':'t','ث':'th','ج':'dj','ح':'h','خ':'kh','د':'d','ذ':'dh',
+  'ر':'r','ز':'z','س':'s','ش':'ch','ص':'s','ض':'d','ط':'t','ظ':'dh',
+  'ع':'a','غ':'gh','ف':'f','ق':'q','ك':'k','ل':'l','م':'m','ن':'n',
+  'ه':'h','و':'ou','ي':'i','ى':'a','ة':'a','پ':'p','ڤ':'v','گ':'g',
+  'چ':'tch','ژ':'j','ڭ':'g','ۆ':'o','ۈ':'u','ە':'e',
+  '٠':'0','١':'1','٢':'2','٣':'3','٤':'4','٥':'5','٦':'6','٧':'7','٨':'8','٩':'9',
+  '،':',','؛':';','؟':'?','ـ':''
+});
+
+export function transliterateArabic(value) {
+  return String(value ?? '')
+    .normalize('NFC')
+    .replace(/[\\u064B-\\u065F\\u0670]/g, '')
+    .replace(/[\\u0600-\\u06FF\\u0750-\\u077F\\u08A0-\\u08FF]/g, (character) => LATIN[character] ?? '')
+    .replace(/\\s+([,.;!?])/g, '$1')
+    .replace(/\\s{2,}/g, ' ')
+    .trim();
+}
+
+export function translateText(value, dictionary = {}, locale = 'ar') {
   const input = String(value ?? '');
   const key = input.trim();
-  if (!key || !Object.prototype.hasOwnProperty.call(dictionary, key)) return input;
+  if (!key) return input;
   const leading = input.slice(0, input.length - input.trimStart().length);
   const trailing = input.slice(input.trimEnd().length);
-  return leading + String(dictionary[key] ?? key) + trailing;
+
+  if (Object.prototype.hasOwnProperty.call(dictionary, key)) {
+    return leading + String(dictionary[key] ?? key) + trailing;
+  }
+
+  if (locale === 'fr' && ARABIC_SCRIPT.test(key)) {
+    const fallback = FRENCH_FALLBACKS[key] || transliterateArabic(key);
+    return leading + fallback + trailing;
+  }
+  return input;
 }
 
 export async function installTextCatalog({
@@ -73,7 +133,7 @@ export async function installTextCatalog({
       source = current;
       originals.set(attribute, source);
     }
-    const next = translateText(source, dictionary);
+    const next = translateText(source, dictionary, currentLocale);
     applied.set(attribute, next);
     if (next !== current) element.setAttribute(attribute, next);
   }
@@ -137,7 +197,7 @@ export async function installTextCatalog({
       const original = prototype[method];
       if (typeof original !== 'function') continue;
       const wrapped = function(text, ...args) {
-        return original.call(this, translateText(text, dictionary), ...args);
+        return original.call(this, translateText(text, dictionary, currentLocale), ...args);
       };
       try {
         prototype[method] = wrapped;
