@@ -132,6 +132,7 @@ public final class MainActivity extends android.app.Activity {
                 recordDiagnostic("PAGE", "Finished: " + url);
             }
 
+            @androidx.annotation.RequiresApi(api = Build.VERSION_CODES.M)
             @Override
             public void onReceivedHttpError(@NonNull WebView view, @NonNull WebResourceRequest request,
                                            @NonNull WebResourceResponse response) {
