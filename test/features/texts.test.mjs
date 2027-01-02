@@ -214,3 +214,22 @@ test('mobile steering controls fit side-by-side at the former wheel location', (
   assert.ok(mobileCss.includes('bottom:12px'));
   assert.ok(mobileCss.includes('width:clamp(64px,20vw,86px)'));
 });
+
+
+test('new inter-city route maps use an available source map and retain their own titles', () => {
+  const routes = JSON.parse(fs.readFileSync(path.join(root, 'game/features/algerian-routes.json'), 'utf8')).routes;
+  const bundle = fs.readFileSync(path.join(root, 'game/assets/index-BKADp_PW.js'), 'utf8');
+  for (const route of routes) {
+    assert.ok(['algiers', 'oran'].includes(route.mapCity), 'unsupported map source: ' + route.id);
+    assert.ok(bundle.includes('mapCity:cfg.mapCity'));
+  }
+  assert.ok(bundle.includes('this.city.el.querySelector(`.chead b`).textContent=t.ar'));
+  assert.ok(bundle.includes('this.cities.get(t.mapCity??t.city)'));
+});
+
+test('route rebuild refreshes embedded cities from the JSON catalog', () => {
+  const patch = fs.readFileSync(path.join(root, 'scripts/patch-build.mjs'), 'utf8');
+  assert.ok(patch.includes("routeStart = bundle.indexOf('const ntRoutes=')"));
+  assert.ok(patch.includes("JSON.stringify(routeCatalog.routes)"));
+  assert.ok(patch.includes('mapCity:cfg.mapCity'));
+});
