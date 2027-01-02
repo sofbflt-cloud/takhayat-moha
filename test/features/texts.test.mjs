@@ -147,3 +147,24 @@ test('text catalog startup runs asynchronously after the main game bundle', () =
   assert.ok(html.indexOf('./assets/index-BKADp_PW.js') < html.indexOf('./features/text-loader.mjs'));
   assert.ok(!loader.includes('await loadCatalog') || loader.includes('const textCatalogReady = (async () =>'));
 });
+
+
+test('Arabic map labels use the Arabic names supplied by both map datasets', () => {
+  for (const relativePath of ['game/map/algiers.json', 'game/map/oran.json']) {
+    const map = JSON.parse(fs.readFileSync(path.join(root, relativePath), 'utf8'));
+    for (const place of map.places || []) {
+      const arabicName = place[3];
+      const sourceName = place[4];
+      if (!arabicName || !sourceName) continue;
+      assert.equal(catalog.texts[sourceName], arabicName, `Arabic map label missing: ${sourceName}`);
+    }
+  }
+});
+
+test('Arabic driving UI includes localized labels and prompts', () => {
+  assert.equal(catalog.texts['Droit sur la route (Entrée)'], 'القيادة للأمام (Enter)');
+  assert.equal(catalog.texts['Échap pour revenir'], 'اضغط Esc للعودة');
+  assert.equal(catalog.texts['Copier le défi'], 'نسخ التحدي');
+  assert.equal(catalog.texts['Même route, mêmes voitures, contre ton fantôme'], 'نفس الطريق ونفس السيارات في مواجهة مسارك السابق');
+  assert.equal(catalog.texts['Vertical, prêt pour une story. Rien n’est envoyé.'], 'عمودي وجاهز للنشر في القصة. لن يتم إرسال أي شيء.');
+});
