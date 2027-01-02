@@ -15,6 +15,7 @@ const required = [
   'game/features/text-loader.mjs',
   'game/features/text-runtime.mjs',
   'game/features/language.mjs',
+  'game/features/algerian-routes.json',
   'game/texts/ar.json',
   'game/texts/fr.json',
   'scripts/patch-build.mjs',
