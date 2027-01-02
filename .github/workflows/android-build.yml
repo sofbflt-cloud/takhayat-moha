@@ -1,4 +1,4 @@
-name: TEKHYAT N11 Android APK
+name: نطيرو Android APK
 
 on:
   workflow_dispatch:
@@ -69,14 +69,14 @@ jobs:
           AAPT="$ANDROID_HOME/build-tools/35.0.0/aapt"
           test -s "$APK"
           "$AAPT" dump badging "$APK" | tee /tmp/tekhyat-apk-badging.txt
-          grep -F "package: name='dz.tekhyat.n11.debug' versionCode='143' versionName='1.4.3-debug'" /tmp/tekhyat-apk-badging.txt
+          grep -F "package: name='dz.tekhyat.n11.debug' versionCode='150' versionName='1.5.0-debug'" /tmp/tekhyat-apk-badging.txt
           grep -F "sdkVersion:'21'" /tmp/tekhyat-apk-badging.txt
           grep -F "targetSdkVersion:'35'" /tmp/tekhyat-apk-badging.txt
       - name: Upload universal Android APK
         if: ${{ steps.source.outputs.complete == 'true' }}
         uses: actions/upload-artifact@v4
         with:
-          name: tekhyat-n11-android-debug-1.4.3
+          name: natiru-android-debug-1.5.0
           path: mobile/android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 30
@@ -87,7 +87,7 @@ jobs:
           ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
         run: |
           set -euo pipefail
-          SIGNING_DIR="$RUNNER_TEMP/tekhyat-signing"
+          SIGNING_DIR="$RUNNER_TEMP/natiru-signing"
           mkdir -p "$SIGNING_DIR"
           printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$SIGNING_DIR/release.jks"
           test -s "$SIGNING_DIR/release.jks"
@@ -111,12 +111,12 @@ jobs:
           test -s "$APK"
           "$APKSIGNER" verify --verbose "$APK"
           "$AAPT" dump badging "$APK" | tee /tmp/tekhyat-release-badging.txt
-          grep -F "package: name='dz.tekhyat.n11' versionCode='143' versionName='1.4.3'" /tmp/tekhyat-release-badging.txt
+          grep -F "package: name='dz.tekhyat.n11' versionCode='150' versionName='1.5.0'" /tmp/tekhyat-release-badging.txt
       - name: Upload fixed-key signed release APK
         if: ${{ steps.source.outputs.complete == 'true' && env.RELEASE_SIGNING_ENABLED == 'true' }}
         uses: actions/upload-artifact@v4
         with:
-          name: tekhyat-n11-android-signed-release-1.4.3
+          name: natiru-android-signed-release-1.5.0
           path: mobile/android/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
           retention-days: 30
