@@ -1,0 +1,169 @@
+name: Inspect CARS AND CITIS ALGIRAN release
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/inspect-cars-cities.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  inspect-assets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and verify all release archives
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/natiru-release"
+          cd "$RUNNER_TEMP/natiru-release"
+          declare -A EXPECTED=(
+            ["CARS.ALGIRAN1.zip"]="cb408833668cbfef8aed97232efe1585bdeece8a91830975e7aa5ff1c0c2d143"
+            ["CARS.ALGIRAN2.zip"]="24736f9775ea0dc60b89692daa47053075e9592a45f16bf2733667180ae355ea"
+            ["CARS.ALGIRAN3.zip"]="74a1092d00abba2f7b0ab09401f5ce5bdfa88599d4363a394eab7af851d9bfb6"
+            ["CARS.ALGIRAN4.zip"]="eec1a02c1096913bfc34b7e87a496fd1b42a0931b6fe3d093e481d5ec8db5f0f"
+          )
+          for name in "CARS.ALGIRAN1.zip" "CARS.ALGIRAN2.zip" "CARS.ALGIRAN3.zip" "CARS.ALGIRAN4.zip"; do
+            echo "::group::Download $name"
+            curl --fail --location --retry 4 --retry-all-errors --connect-timeout 30 \
+              "https://github.com/sofbflt-cloud/takhayat-moha/releases/download/CARS-AND-CITIS/$name" \
+              --output "$name"
+            actual="$(sha256sum "$name" | cut -d' ' -f1)"
+            expected="\${EXPECTED[$name]}"
+            test "$actual" = "$expected" || { echo "SHA256 mismatch for $name"; exit 1; }
+            unzip -tqq "$name"
+            ls -lh "$name"
+            echo "SHA256 verified: $actual"
+            echo "::endgroup::"
+          done
+      - name: Inspect archive contents and 3D model metadata
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json, os, re, struct, zipfile
+          from pathlib import Path, PurePosixPath
+
+          root = Path(os.environ["RUNNER_TEMP"]) / "natiru-release"
+          extract = root / "extracted"
+          extract.mkdir()
+          report = {"release": "CARS AND CITIS ALGIRAN", "archives": [], "assets": [], "warnings": []}
+          model_ext = {".glb", ".gltf", ".fbx", ".obj", ".blend", ".dae", ".3ds", ".stl", ".ply", ".usd", ".usdz"}
+          map_ext = {".json", ".bin", ".map", ".osm", ".pbf", ".gpx", ".geojson"}
+          audio_ext = {".mp3", ".wav", ".ogg", ".flac", ".m4a"}
+          name_pattern = re.compile(r"police|cop|ambul|siren|truck|lorry|bus|car|vehicle|city|ville|map|alger|oran|constant|algeria|dz|polizei|ambulance", re.I)
+
+          def inspect_glb(path):
+              try:
+                  with path.open("rb") as f:
+                      header = f.read(20)
+                      if len(header) < 20 or header[:4] != b"glTF":
+                          return {"valid_glb_header": False}
+                      version, total, chunk_len, chunk_type = struct.unpack("<IIII", header[4:20])
+                      if version != 2 or chunk_type != 0x4E4F534A or chunk_len > min(total, 64*1024*1024):
+                          return {"valid_glb_header": False, "version": version, "declared_bytes": total}
+                      meta = json.loads(f.read(chunk_len).decode("utf-8").rstrip(" \t\r\n\0"))
+                      return {
+                          "valid_glb_header": True, "version": version, "declared_bytes": total,
+                          "asset_version": meta.get("asset", {}).get("version"),
+                          "generator": meta.get("asset", {}).get("generator"),
+                          "scene_names": [x.get("name") for x in meta.get("scenes", [])[:20]],
+                          "nodes": [x.get("name") for x in meta.get("nodes", [])[:60]],
+                          "meshes": [x.get("name") for x in meta.get("meshes", [])[:40]],
+                          "materials": [x.get("name") for x in meta.get("materials", [])[:40]],
+                      }
+              except Exception as e:
+                  return {"valid_glb_header": False, "error": str(e)[:240]}
+
+          for archive in sorted(root.glob("CARS.ALGIRAN*.zip")):
+              files = []
+              with zipfile.ZipFile(archive) as z:
+                  bad = z.testzip()
+                  if bad:
+                      raise SystemExit(f"CRC failure in {archive.name}: {bad}")
+                  members = z.infolist()
+                  total_uncompressed = 0
+                  for info in members:
+                      if info.is_dir():
+                          continue
+                      rel = PurePosixPath(info.filename)
+                      if rel.is_absolute() or ".." in rel.parts or (info.flag_bits & 1):
+                          raise SystemExit(f"Unsafe/encrypted zip member in {archive.name}: {info.filename}")
+                      total_uncompressed += info.file_size
+                      suffix = Path(info.filename).suffix.lower()
+                      record = {"path": info.filename, "bytes": info.file_size, "ext": suffix}
+                      files.append(record)
+                      out = extract.joinpath(*rel.parts)
+                      out.parent.mkdir(parents=True, exist_ok=True)
+                      with z.open(info) as src, out.open("wb") as dst:
+                          import shutil
+                          shutil.copyfileobj(src, dst)
+                  report["archives"].append({
+                      "name": archive.name, "archive_bytes": archive.stat().st_size,
+                      "files": len(files), "uncompressed_bytes": total_uncompressed,
+                      "extensions": dict(sorted(__import__("collections").Counter(f["ext"] or "[no extension]" for f in files).items())),
+                      "file_list": files
+                  })
+
+          for path in sorted(extract.rglob("*")):
+              if not path.is_file():
+                  continue
+              rel = path.relative_to(extract).as_posix()
+              ext = path.suffix.lower()
+              if ext in model_ext:
+                  detail = inspect_glb(path) if ext == ".glb" else {}
+                  report["assets"].append({"kind": "3d_model", "path": rel, "bytes": path.stat().st_size, **detail})
+              elif ext in audio_ext:
+                  report["assets"].append({"kind": "audio", "path": rel, "bytes": path.stat().st_size})
+              elif ext in map_ext and (name_pattern.search(rel) or ext in {".osm", ".pbf", ".geojson"}):
+                  entry = {"kind": "map_or_data", "path": rel, "bytes": path.stat().st_size}
+                  if ext == ".json" and path.stat().st_size < 4_000_000:
+                      try:
+                          obj = json.loads(path.read_text(encoding="utf-8-sig"))
+                          entry["json_type"] = type(obj).__name__
+                          if isinstance(obj, dict):
+                              entry["top_level_keys"] = list(obj.keys())[:60]
+                              for key in ("name", "city", "title", "description", "version", "models", "vehicles", "cars", "buildings", "features", "objects"):
+                                  if key in obj:
+                                      value = obj[key]
+                                      entry[key] = value if isinstance(value, (str, int, float, bool)) else f"{type(value).__name__} ({len(value) if hasattr(value,'__len__') else 'n/a'})"
+                          elif isinstance(obj, list):
+                              entry["items"] = len(obj)
+                              entry["first_item"] = obj[0] if obj else None
+                      except Exception as e:
+                          entry["json_error"] = str(e)[:200]
+                  report["assets"].append(entry)
+              elif name_pattern.search(rel):
+                  report["assets"].append({"kind": "named_file", "path": rel, "bytes": path.stat().st_size, "ext": ext})
+
+          report["totals"] = {
+              "archives": len(report["archives"]),
+              "archive_files": sum(x["files"] for x in report["archives"]),
+              "archive_uncompressed_bytes": sum(x["uncompressed_bytes"] for x in report["archives"]),
+              "3d_models": sum(x["kind"] == "3d_model" for x in report["assets"]),
+              "audio_files": sum(x["kind"] == "audio" for x in report["assets"]),
+              "map_or_data_files": sum(x["kind"] == "map_or_data" for x in report["assets"]),
+          }
+          (root / "asset-inventory.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+          print("=== RELEASE INVENTORY SUMMARY ===")
+          print(json.dumps(report["totals"], ensure_ascii=False, indent=2))
+          for archive in report["archives"]:
+              print(f"\n--- {archive['name']} | {archive['files']} files | {archive['uncompressed_bytes']} bytes ---")
+              for file in archive["file_list"]:
+                  print(f"{file['bytes']:>12}  {file['path']}")
+          print("\n=== RECOGNIZED ASSETS ===")
+          for asset in report["assets"]:
+              print(json.dumps(asset, ensure_ascii=False))
+          print("\n=== INVENTORY JSON: " + str(root / "asset-inventory.json") + " ===")
+          PY
+      - name: Upload inspected inventory
+        uses: actions/upload-artifact@v4
+        with:
+          name: cars-cities-asset-inventory
+          path: \${{ runner.temp }}/natiru-release/asset-inventory.json
+          if-no-files-found: error
+          retention-days: 14
