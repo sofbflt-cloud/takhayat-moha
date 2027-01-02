@@ -64,7 +64,7 @@ jobs:
           AAPT="$ANDROID_HOME/build-tools/35.0.0/aapt"
           test -s "$APK"
           "$AAPT" dump badging "$APK" | tee /tmp/tekhyat-apk-badging.txt
-          grep -F "package: name='dz.tekhyat.n11' versionCode='140' versionName='1.4.0'" /tmp/tekhyat-apk-badging.txt
+          grep -F "package: name='dz.tekhyat.n11.debug' versionCode='140' versionName='1.4.0-debug'" /tmp/tekhyat-apk-badging.txt
           grep -F "sdkVersion:'21'" /tmp/tekhyat-apk-badging.txt
           grep -F "targetSdkVersion:'35'" /tmp/tekhyat-apk-badging.txt
       - name: Upload universal Android APK
