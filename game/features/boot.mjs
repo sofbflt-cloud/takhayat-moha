@@ -117,7 +117,7 @@ async function boot() {
   api.extensions = extensionApi;
   window.__tekhyatFeatures = extensionApi;
   console.info('[TEKHYAT N11] extended systems ready', { route, state: game.state, car: game.spec?.id });
-  notify('تم تحميل أنظمة TEKHYAT N11 الإضافية · اضغط N11 + لفتح لوحة التحكم', 4200);
+  notify('تم تحميل اللعبة. اضغط زر الإعدادات لفتح مركز التحكم.', 4200);
 }
 
 boot().catch((error) => {
