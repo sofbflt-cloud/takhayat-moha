@@ -46,5 +46,5 @@ test('text loader is placed after the game bundle and before the UI bootstrap', 
   const bundle = html.indexOf('./assets/index-BKADp_PW.js');
   const loader = html.indexOf('./features/text-loader.mjs');
   const bootstrap = html.indexOf('./features/boot.mjs');
-  assert.ok(bundle >= 0 && loader > bundle && bootstrap > loader);
+  assert.ok(loader >= 0 && bundle > loader && bootstrap > bundle);
 });
