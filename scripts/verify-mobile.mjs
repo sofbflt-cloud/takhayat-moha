@@ -85,7 +85,7 @@ const checks = [
     const catalog = JSON.parse(read('game/texts/ar.json'));
     return ['Droit sur la route (Entrée)', 'Échap pour revenir', 'Copier le défi', 'Même route, mêmes voitures, contre ton fantôme'].every(key => typeof catalog.texts[key] === 'string' && catalog.texts[key] !== key);
   })()],
-  ['Android packages the race-free runtime readiness helper', exists('game/features/runtime-readiness.mjs') && read('game/features/boot.mjs').includes("from './runtime-readiness.mjs'") && read('game/features/runtime-readiness.mjs').includes('await withTimeout')],
+  ['Android starts extensions without waiting for the full 3D asset pipeline', exists('game/features/runtime-readiness.mjs') && read('game/features/boot.mjs').includes("from './runtime-readiness.mjs'") && read('game/features/runtime-readiness.mjs').includes('Promise.resolve(ready).catch') && !read('game/features/runtime-readiness.mjs').includes('await withTimeout')],
 ];
 for (const [label, ok] of checks) console.log(`${ok ? (label === 'game WebGL files available' && !hasGameAssets ? 'SKIP' : 'PASS') : 'FAIL'} ${label}`);
 if (checks.some(([, ok]) => !ok)) process.exitCode = 1;
