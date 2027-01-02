@@ -72,7 +72,7 @@ public final class MainActivity extends android.app.Activity {
         applyImmersiveMode();
         recordDiagnostic("APP", "Started on " + Build.MANUFACTURER + " " + Build.MODEL
                 + ", Android " + Build.VERSION.RELEASE + " (API " + Build.VERSION.SDK_INT + ")");
-        inspectPreviousProcessExit();
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) inspectPreviousProcessExit();
 
         webView = new WebView(this);
         webView.setBackgroundColor(Color.rgb(16, 24, 31));
