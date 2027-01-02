@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "note": "City-to-city gameplay routes. Existing road meshes are reused as the gameplay base; waypoint names describe Algerian route inspiration rather than surveyed road geometry.",
+  "note": "City-to-city gameplay routes form a connected Algerian travel network. Existing road meshes are reused as the gameplay base; waypoint names describe Algerian route inspiration rather than surveyed road geometry.",
   "routes": [
     {
       "id": "alger-tipaza",
@@ -42,7 +42,9 @@
           "تيبازة",
           "Tipaza"
         ]
-      ]
+      ],
+      "cityNameAr": "تيبازة",
+      "cityNameFr": "Tipaza"
     },
     {
       "id": "alger-tizi",
@@ -84,7 +86,9 @@
           "تيزي وزو",
           "Tizi Ouzou"
         ]
-      ]
+      ],
+      "cityNameAr": "تيزي وزو",
+      "cityNameFr": "Tizi Ouzou"
     },
     {
       "id": "tizi-bejaia",
@@ -122,7 +126,9 @@
           "بجاية",
           "Béjaïa"
         ]
-      ]
+      ],
+      "cityNameAr": "بجاية",
+      "cityNameFr": "Béjaïa"
     },
     {
       "id": "constantine-setif",
@@ -164,7 +170,9 @@
           "سطيف",
           "Sétif"
         ]
-      ]
+      ],
+      "cityNameAr": "سطيف",
+      "cityNameFr": "Sétif"
     },
     {
       "id": "constantine-annaba",
@@ -202,7 +210,9 @@
           "عنابة",
           "Annaba"
         ]
-      ]
+      ],
+      "cityNameAr": "عنابة",
+      "cityNameFr": "Annaba"
     },
     {
       "id": "oran-tlemcen",
@@ -240,7 +250,9 @@
           "تلمسان",
           "Tlemcen"
         ]
-      ]
+      ],
+      "cityNameAr": "تلمسان",
+      "cityNameFr": "Tlemcen"
     },
     {
       "id": "batna-biskra",
@@ -277,6 +289,120 @@
         [
           "بسكرة",
           "Biskra"
+        ]
+      ],
+      "cityNameAr": "بسكرة",
+      "cityNameFr": "Biskra"
+    },
+    {
+      "id": "alger-oran",
+      "source": "n11",
+      "city": "oran",
+      "region": "oran",
+      "wilaya": "31",
+      "cityNameAr": "وهران",
+      "cityNameFr": "Oran",
+      "curve": 1.01,
+      "phase": 7.1,
+      "ar": "الجزائر · وهران",
+      "fr": "Alger · Oran",
+      "blurb": "Le grand axe Ouest par Chlef, Relizane, Mascara et Sidi Bel Abbès.",
+      "places": [
+        [
+          "الجزائر العاصمة",
+          "Alger"
+        ],
+        [
+          "الشلف",
+          "Chlef"
+        ],
+        [
+          "غليزان",
+          "Relizane"
+        ],
+        [
+          "معسكر",
+          "Mascara"
+        ],
+        [
+          "سيدي بلعباس",
+          "Sidi Bel Abbès"
+        ],
+        [
+          "وهران",
+          "Oran"
+        ]
+      ]
+    },
+    {
+      "id": "alger-setif",
+      "source": "n11",
+      "city": "setif",
+      "region": "alger",
+      "wilaya": "19",
+      "cityNameAr": "سطيف",
+      "cityNameFr": "Sétif",
+      "curve": 0.93,
+      "phase": 8.2,
+      "ar": "الجزائر · سطيف",
+      "fr": "Alger · Sétif",
+      "blurb": "Vers les Hauts Plateaux par Bouira, Bordj Bou Arréridj et El Eulma.",
+      "places": [
+        [
+          "الجزائر العاصمة",
+          "Alger"
+        ],
+        [
+          "البويرة",
+          "Bouira"
+        ],
+        [
+          "برج بوعريريج",
+          "Bordj Bou Arréridj"
+        ],
+        [
+          "العلمة",
+          "El Eulma"
+        ],
+        [
+          "سطيف",
+          "Sétif"
+        ]
+      ]
+    },
+    {
+      "id": "setif-batna",
+      "source": "vallon",
+      "city": "batna",
+      "region": "alger",
+      "wilaya": "05",
+      "cityNameAr": "باتنة",
+      "cityNameFr": "Batna",
+      "curve": 1.02,
+      "phase": 9.4,
+      "ar": "سطيف · باتنة",
+      "fr": "Sétif · Batna",
+      "blurb": "Du plateau de Sétif aux Aurès par Aïn Oulmene, Aïn Azel et Barika.",
+      "places": [
+        [
+          "سطيف",
+          "Sétif"
+        ],
+        [
+          "عين ولمان",
+          "Aïn Oulmene"
+        ],
+        [
+          "عين أزال",
+          "Aïn Azel"
+        ],
+        [
+          "بريكة",
+          "Barika"
+        ],
+        [
+          "باتنة",
+          "Batna"
         ]
       ]
     }
