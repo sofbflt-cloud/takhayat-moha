@@ -1,21 +1,22 @@
 # TEKHYAT N11 — Android application
 
-TEKHYAT N11 includes a native Android application under `mobile/android/`. The app hosts the existing Three.js/WebGL game in an accelerated Android WebView and packages the game and its assets locally in the APK.
+TEKHYAT N11 packages the full game inside a native Android app using an accelerated WebView and a secure local HTTPS origin provided by `WebViewAssetLoader`.
 
-## Android compatibility
+## Android compatibility and startup stability
 
-- Minimum Android version: **Android 5.0 (API 21)**.
-- The APK is a single, universal APK; the Android wrapper has no ABI-specific native libraries.
-- The game engine is Three.js r188 and requires **WebGL 2**. Actual playability therefore also depends on the device GPU, its graphics driver, and an up-to-date Android System WebView. Android version alone cannot guarantee WebGL 2 support.
-- The app checks WebGL 2 at startup. Unsupported devices display a compatibility explanation instead of leaving the player with a blank game screen.
-- The mobile profile starts with the low graphics preset, disables MSAA, and keeps the existing player settings if they were already selected.
-- If the renderer exits or loading fails, the app records the device, Android, WebView, JavaScript-console, HTTP, and renderer details. The diagnostic report can be copied from the in-app error prompt.
+- Minimum Android API: 21. The APK is a single universal package and the wrapper has no ABI-specific native libraries.
+- The game engine is Three.js r188 and requires WebGL 2 / OpenGL ES 3-capable GPU drivers and a current Android System WebView.
+- OpenGL ES 3 is declared as a required hardware feature so compatible stores can filter devices that cannot meet the renderer's minimum graphics capability.
+- The Android bridge initializes WebGL 2 on the actual game canvas. Three.js receives and reuses that same context; the app no longer opens a disposable probe context during startup.
+- The default phone Eco profile is capped at DPR 1, uses 256px shadows, lower world detail, and fewer nearby traffic models to reduce GPU and memory pressure on entry-level phones.
+- Uncaught Java exceptions are saved to an internal crash report. On Android 11+, the app also reads Android's historical process-exit reason (low memory, native crash, ANR, etc.). On the next launch, an abnormal prior exit is reported and can be copied for support.
+- WebView page errors, HTTP asset errors, JavaScript exceptions/rejections, renderer exits, and memory-pressure callbacks are written to a persistent diagnostic log.
 
-The app retains the offline activation gate and the limited Android bridge for exit, copy, and Telegram actions. Game files are served from a local HTTPS origin through `WebViewAssetLoader`; direct file access is disabled.
+A device still needs WebGL 2 support in its WebView and GPU driver. An APK cannot make hardware without a WebGL 2 implementation run a Three.js r188 renderer; unsupported hardware now receives an explicit compatibility screen rather than a silent blank view.
 
 ## Build and verification
 
-Build requirements: JDK 17, Android SDK Platform 35, Android Build Tools 35.0.0, and Gradle 8.11.1.
+Requirements: JDK 17, Android SDK Platform 35, Android Build Tools 35.0.0, and Gradle 8.11.1.
 
 ```bash
 npm test
@@ -24,23 +25,8 @@ npm run mobile:verify
 npm run mobile:build:debug
 ```
 
-The universal debug APK is produced at:
+GitHub Actions runs feature tests, Android static checks, Android Lint, a universal APK build, and package metadata validation.
 
-`mobile/android/app/build/outputs/apk/debug/app-debug.apk`
+## Physical-device verification boundary
 
-GitHub Actions runs the feature tests, Android static verification, Android Lint (including minimum-API checks), builds the APK, verifies the package name/version/minimum SDK, and uploads the APK artifact.
-
-## Project layout
-
-- `game/`: game client, maps, vehicle and traffic models, audio, fonts, Draco files, and extension modules.
-- `game/features/`: vehicle systems, road rules, controller input, HUD editor, UI, and bootstrap.
-- `mobile/android/`: native Android app, WebView asset host, bridge, manifest, icon, and Gradle configuration.
-- `.github/workflows/android-build.yml`: Android lint/build/artifact workflow.
-- `scripts/`: bundle patch, integrity checks, release preflight, and Android verification.
-- `test/features/`: Node.js unit tests for the game feature layer.
-
-## Release and device testing
-
-The debug APK is suitable for installation and testing outside the Play Store. A Play Store release still requires a production signing key, release-signing configuration, store compliance checks, and physical-device testing.
-
-The CI build confirms compilation and packaging, not successful gameplay on every phone. The final compatibility matrix must be tested on real devices across Android versions, GPU families, and WebView providers. Devices without WebGL 2 are not supported by the current Three.js renderer; the app now reports that limitation explicitly.
+A passing build proves compilation and packaging only. Runtime stability must still be verified on physical phones across GPU families and Android/WebView versions. A copied diagnostic report identifies the previous Android process-exit reason when the OS exposes it.
