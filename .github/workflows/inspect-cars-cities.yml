@@ -247,16 +247,17 @@ jobs:
           const validator = require('gltf-validator');
           const root = path.join(process.env.RUNNER_TEMP, 'natiru-release', 'extracted');
           const result = { validator: 'Khronos glTF-Validator', files: [], totals: { valid: 0, invalid: 0, errors: 0, warnings: 0 } };
+          const filePaths = [];
           function scan(dir) {
             for (const entry of fs.readdirSync(dir, {withFileTypes:true})) {
               const full = path.join(dir, entry.name);
               if (entry.isDirectory()) scan(full);
-              else if (/\.glb$/i.test(entry.name)) result.files.push(full);
+              else if (/\.glb$/i.test(entry.name)) filePaths.push(full);
             }
           }
           scan(root);
           (async () => {
-            for (const file of result.files) {
+            for (const file of filePaths) {
               const bytes = fs.readFileSync(file);
               const actualLength = bytes.length;
               const declaredLength = bytes.length >= 12 ? bytes.readUInt32LE(8) : 0;
