@@ -207,3 +207,10 @@ test('Algerian city routes are connected and have multiple named waypoints', () 
     assert.ok(bundle.includes(route.city), 'city map missing from game: ' + route.city);
   }
 });
+
+test('mobile steering controls fit side-by-side at the former wheel location', () => {
+  const mobileCss = fs.readFileSync(path.join(root, 'game/features/mobile-controls.css'), 'utf8');
+  assert.ok(mobileCss.includes('width:min(66vw,230px)'));
+  assert.ok(mobileCss.includes('bottom:12px'));
+  assert.ok(mobileCss.includes('width:clamp(64px,20vw,86px)'));
+});
