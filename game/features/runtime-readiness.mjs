@@ -10,64 +10,51 @@ function hasUsableGameApi(api) {
   );
 }
 
-function withTimeout(promise, timeoutMs) {
-  let timer;
-  const timeout = new Promise((_, reject) => {
-    timer = setTimeout(
-      () => reject(new Error('انتهت مهلة تهيئة محرك نطيرو')),
-      Math.max(1, timeoutMs)
-    );
-  });
+function observeEngineInitialization(api, onReadyError) {
+  const ready = api?.ready;
+  if (!ready || typeof ready.then !== 'function') return;
 
-  return Promise.race([Promise.resolve(promise), timeout])
-    .finally(() => clearTimeout(timer));
+  // api.ready represents the complete 3D startup pipeline: fonts, world
+  // generation, environment shaders and vehicle GLB loading. It can take a
+  // long time on mobile. Extensions only need the core input/step API, so
+  // monitor this promise without blocking the extension bootstrap.
+  Promise.resolve(ready).catch((error) => {
+    try {
+      onReadyError(error, api);
+    } catch (reportError) {
+      console.error('[نطيرو] engine initialization error handler failed', reportError);
+    }
+  });
 }
 
 /**
- * Wait for the engine's own initialization contract first.
- *
- * The game publishes window.__tekhyat before its asynchronous init() finishes.
- * Input handlers can be attached during init(), so checking game.input before
- * awaiting api.ready creates a startup race and can time out on slower devices.
+ * Wait only for the stable engine API used by the extensions.
+ * Full scene and vehicle asset loading continues independently through api.ready.
  */
 export async function waitForRuntime({
   getApi = () => globalThis.window?.__tekhyat,
-  timeoutMs = 90000,
-  pollMs = 80,
+  timeoutMs = 15000,
+  pollMs = 40,
   now = () => globalThis.performance?.now?.() ?? Date.now(),
-  delay = sleep
+  delay = sleep,
+  onReadyError = (error) => console.error(
+    '[نطيرو] engine initialization failed after core controls became available',
+    error
+  )
 } = {}) {
   const started = now();
 
   while (now() - started < timeoutMs) {
     const api = getApi();
 
-    if (api?.game) {
-      const ready = api.ready;
-
-      if (ready === false) {
-        await delay(pollMs);
-        continue;
-      }
-
-      if (ready && typeof ready.then === 'function') {
-        const remaining = Math.max(1, timeoutMs - (now() - started));
-        await withTimeout(ready, remaining);
-
-        if (!hasUsableGameApi(api)) {
-          throw new Error('اكتملت تهيئة محرك نطيرو لكن واجهة التحكم غير متاحة');
-        }
-
-        return api;
-      }
-
-      // Compatibility with older builds that expose the API but no ready promise.
-      if (hasUsableGameApi(api)) return api;
+    if (hasUsableGameApi(api)) {
+      observeEngineInitialization(api, onReadyError);
+      return api;
     }
 
     const remaining = timeoutMs - (now() - started);
     if (remaining > 0) await delay(Math.min(pollMs, remaining));
   }
 
-  throw new Error('انتهت مهلة انتظار محرك نطيرو');
+  throw new Error('انتهت مهلة انتظار واجهة محرك نطيرو الأساسية');
 }
