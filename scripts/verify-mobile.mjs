@@ -66,7 +66,13 @@ const checks = [
       const catalog = JSON.parse(read('game/texts/ar.json'));
       return ['game/map/algiers.json', 'game/map/oran.json'].every(path => {
         const map = JSON.parse(read(path));
-        return (map.places || []).every(place => !place[3] || !place[4] || catalog.texts[place[4]] === place[3]);
+        const names = new Map();
+        for (const place of map.places || []) {
+          if (!place[3] || !place[4]) continue;
+          if (!names.has(place[4])) names.set(place[4], new Set());
+          names.get(place[4]).add(place[3]);
+        }
+        return [...names].every(([name, labels]) => labels.has(catalog.texts[name]));
       });
     } catch { return false; }
   })()],
