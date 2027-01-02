@@ -96,6 +96,11 @@ bundle = bundle.replaceAll(legacyMark+'-', 'NT-').replaceAll(legacyMark, '').rep
 bundle = bundle.replaceAll('<span>N11</span>', '').replaceAll('<b>N11</b>', '');
 if (bundle.includes(legacyMark)) throw new Error('Legacy branding remains in the bundle.');
 if (!bundle.includes('globalThis.__natiruWorldVersion=1')) throw new Error('Natiru world integration marker missing after patching.');
+const trafficPathBefore = 'b=(e,t,n=!0,r=1)=>({id:e,file:`cars/${e}.glb`,weight:t,heavy:!1,plateClass:r,yearFrom:y(e).yearFrom,yearTo:y(e).yearTo,releaseSafe:n}),';
+const trafficPathAfter = 'b=(e,t,n=!0,r=1)=>({id:e,file:e===`renault-symbol`?`cars/hd/${e}.glb`:e===`polo-mk6`||e===`renault-master`?`cars/real/${e}.glb`:`cars/${e}.glb`,weight:t,heavy:!1,plateClass:r,yearFrom:y(e).yearFrom,yearTo:y(e).yearTo,releaseSafe:n}),';
+if (bundle.includes(trafficPathBefore)) bundle = replaceOnce(bundle, trafficPathBefore, trafficPathAfter, 'traffic GLB asset paths');
+else if (!bundle.includes(trafficPathAfter)) throw new Error('Traffic GLB asset path patch anchor mismatch; expected exactly one known version.');
+
 fs.writeFileSync(bundlePath, bundle);
 
 let nextHtml = fs.readFileSync(htmlPath, 'utf8');
