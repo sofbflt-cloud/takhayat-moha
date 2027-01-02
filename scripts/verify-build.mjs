@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import { spawnSync } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -12,6 +13,19 @@ const controls = read('game/features/controls.mjs');
 const bundleName = html.match(/src=["']\.\/assets\/(index-[^"']+\.js)["']/)?.[1];
 if (!bundleName) throw new Error('Game bundle reference is missing');
 const bundle = read(`game/assets/${bundleName}`);
+
+// Static string checks cannot detect a malformed minified engine bundle.
+// Parse it as an ES module with the same Node runtime used by CI.
+const syntaxCheck = spawnSync(process.execPath, ['--check', '--input-type=module', '-'], {
+  input: bundle,
+  encoding: 'utf8',
+  maxBuffer: 16 * 1024 * 1024
+});
+if (syntaxCheck.error || syntaxCheck.status !== 0) {
+  const details = syntaxCheck.error?.message || syntaxCheck.stderr || syntaxCheck.stdout || 'Unknown parser failure';
+  throw new Error(`Game bundle has invalid JavaScript module syntax:\n${details}`);
+}
+console.log(`PASS game bundle parses as an ES module (${bundleName})`);
 
 const hasAlgerianImport = fs.existsSync(path.join(root, 'assets/algerian-pack/manifest.json'));
 const readGlbDocument = (relative) => {
