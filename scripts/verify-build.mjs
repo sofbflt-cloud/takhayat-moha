@@ -11,7 +11,7 @@ if (!bundleName) throw new Error('Game bundle reference is missing');
 const bundle = read(`game/assets/${bundleName}`);
 const checks = [
   ['feature bootstrap referenced once', html.split('./features/boot.mjs').length - 1 === 1],
-  ['external text loader runs before feature UI bootstrap', html.indexOf('./features/text-loader.mjs') >= 0 && html.indexOf('./features/text-loader.mjs') < html.indexOf('./features/boot.mjs')],
+  ['external text loader runs before feature UI bootstrap', html.indexOf('./features/text-loader.mjs') >= 0 && html.indexOf('./features/text-loader.mjs') < html.indexOf('./assets/' + bundleName) && html.indexOf('./assets/' + bundleName) < html.indexOf('./features/boot.mjs')],
   ['external editable text catalog and runtime loader exist', fs.existsSync(path.join(root, 'game/texts/ar.json')) && fs.existsSync(path.join(root, 'game/features/text-runtime.mjs'))],
   ['text catalog keys have original-file references', (() => { const catalog = JSON.parse(read('game/texts/ar.json')); return Object.keys(catalog.texts || {}).length > 0 && Object.keys(catalog.texts).every((key) => Array.isArray(catalog.references?.[key]) && catalog.references[key].length > 0); })()],
   ['ES module MIME type registered', main.includes("'.mjs': 'text/javascript; charset=utf-8'")],
