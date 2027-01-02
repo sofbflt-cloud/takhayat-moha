@@ -113,7 +113,7 @@ test('new intro skip label replaces the obsolete skip prompt', () => {
 
 test('every Arabic source phrase has a French value without Arabic-script leakage', () => {
   const fr = JSON.parse(fs.readFileSync(path.join(root, 'game/texts/fr.json'), 'utf8'));
-  const arabicScript = /[\\u0600-\\u06FF\\u0750-\\u077F\\u08A0-\\u08FF]/;
+  const arabicScript = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]/;
   for (const key of Object.keys(catalog.texts)) {
     if (!arabicScript.test(key)) continue;
     assert.ok(Object.prototype.hasOwnProperty.call(fr.texts, key), `missing French translation: ${key}`);
@@ -124,8 +124,8 @@ test('every Arabic source phrase has a French value without Arabic-script leakag
 test('French fallback localizes common dialogue and transliterates unknown Arabic labels', () => {
   assert.equal(translateText('الصابلات! نحبسو على كريمة؟', {}, 'fr'), 'Les Sablettes ! On s’arrête prendre une glace ?');
   assert.equal(translateText('باب الزوار', {}, 'fr'), 'Bab Ezzouar');
-  assert.doesNotMatch(transliterateArabic('عين طاية'), /[\\u0600-\\u06FF]/);
-  assert.doesNotMatch(translateText('عين طاية', {}, 'fr'), /[\\u0600-\\u06FF]/);
+  assert.doesNotMatch(transliterateArabic('عين طاية'), /[\u0600-\u06FF]/);
+  assert.doesNotMatch(translateText('عين طاية', {}, 'fr'), /[\u0600-\u06FF]/);
   assert.equal(translateText('  عين طاية  ', {}, 'fr'), '  ' + transliterateArabic('عين طاية') + '  ');
 });
 
