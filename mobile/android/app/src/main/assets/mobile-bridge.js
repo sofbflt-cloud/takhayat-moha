@@ -1,51 +1,56 @@
-/* Android-only bridge. Injected before the bundled game script by MainActivity. */
+/* Android WebView bootstrap. Injected after #view exists and before deferred game modules. */
 (() => {
   'use strict';
 
   const nativeBridge = window.TekhyatAndroid || null;
   window.tekhyatMobile = true;
 
-  // Native phones start with the light graphics preset unless the player already chose one.
+  // Default to the lowest mobile preset. Never overwrite a player's saved choice.
   try {
     if (localStorage.getItem('tekhyat.graphics') === null) {
       localStorage.setItem('tekhyat.graphics', 'eco');
     }
   } catch (_) {}
 
-  // Three.js r188 requires WebGL 2. Detect it before the game initializes so
-  // unsupported devices receive a useful explanation instead of a blank screen.
+  // Initialize WebGL 2 ON THE REAL GAME CANVAS.
+  // A throwaway probe canvas can consume a scarce GPU context slot on mobile
+  // and make Three.js fail when it requests the actual game context.
+  const gameCanvas = document.getElementById('view');
   let gl = null;
   let webglVersion = 'unavailable';
   let gpuRenderer = 'unavailable';
+  let contextAttributes = null;
   try {
-    const probeCanvas = document.createElement('canvas');
-    gl = probeCanvas.getContext('webgl2', {
-      alpha: true,
-      antialias: false,
-      depth: true,
-      stencil: false,
-      powerPreference: 'high-performance',
-      failIfMajorPerformanceCaveat: false
-    });
+    if (gameCanvas && typeof gameCanvas.getContext === 'function') {
+      gl = gameCanvas.getContext('webgl2', {
+        alpha: false,
+        antialias: false,
+        depth: true,
+        stencil: false,
+        powerPreference: 'default',
+        failIfMajorPerformanceCaveat: false
+      });
+    }
     if (gl) {
       webglVersion = gl.getParameter(gl.VERSION) || 'WebGL 2';
+      contextAttributes = gl.getContextAttributes();
       const debugInfo = gl.getExtension('WEBGL_debug_renderer_info');
-      if (debugInfo) {
-        gpuRenderer = gl.getParameter(debugInfo.UNMASKED_RENDERER_WEBGL) || 'available';
-      } else {
-        gpuRenderer = gl.getParameter(gl.RENDERER) || 'available';
-      }
-      const loseContext = gl.getExtension('WEBGL_lose_context');
-      if (loseContext) loseContext.loseContext();
+      gpuRenderer = debugInfo
+        ? (gl.getParameter(debugInfo.UNMASKED_RENDERER_WEBGL) || 'available')
+        : (gl.getParameter(gl.RENDERER) || 'available');
     }
   } catch (error) {
-    webglVersion = String(error?.message || error);
+    webglVersion = String(error?.stack || error?.message || error);
   }
 
+  // The native layer injects this script after the canvas exists. Three.js is
+  // explicitly passed this same context; it must not open a second GPU context.
+  window.__tekhyatWebGL2Context = gl;
   const capabilities = Object.freeze({
     webgl2: Boolean(gl),
     webglVersion,
     gpuRenderer,
+    contextAttributes,
     userAgent: navigator.userAgent
   });
   window.__tekhyatMobileCapabilities = capabilities;
@@ -55,11 +60,12 @@
     'WebGL 2: ' + (capabilities.webgl2 ? 'available' : 'not available'),
     'WebGL version: ' + capabilities.webglVersion,
     'GPU renderer: ' + capabilities.gpuRenderer,
+    'Context attributes: ' + JSON.stringify(capabilities.contextAttributes),
     'User agent: ' + capabilities.userAgent
   ].join('\n');
 
   const logNativeError = (source, message) => {
-    const detail = source + ': ' + String(message ?? '').slice(0, 1200);
+    const detail = source + ': ' + String(message ?? '').slice(0, 2400);
     try {
       if (nativeBridge && typeof nativeBridge.logError === 'function') {
         nativeBridge.logError(detail);
@@ -73,6 +79,9 @@
   window.addEventListener('unhandledrejection', (event) => {
     logNativeError('unhandledrejection', event.reason?.stack || event.reason || 'Unknown promise rejection');
   });
+  window.addEventListener('webglcontextcreationerror', (event) => {
+    logNativeError('webglcontextcreationerror', event.statusMessage || 'WebGL context creation failed');
+  }, true);
 
   window.tekhyatDesktop = Object.freeze({
     quit() {
@@ -90,36 +99,26 @@
   });
 
   if (!capabilities.webgl2) {
-    logNativeError('WebGL2', 'This device WebView/GPU did not create a WebGL 2 context.');
-    document.addEventListener('DOMContentLoaded', () => {
+    logNativeError('WebGL2', 'The game canvas could not create a WebGL 2 context.');
+    const renderCompatibilityError = () => {
+      if (document.getElementById('tekhyat-webgl-error')) return;
       const overlay = document.createElement('section');
+      overlay.id = 'tekhyat-webgl-error';
       overlay.setAttribute('role', 'alert');
       overlay.style.cssText = [
-        'position:fixed',
-        'z-index:2147483647',
-        'inset:0',
-        'display:flex',
-        'align-items:center',
-        'justify-content:center',
-        'padding:24px',
-        'background:#10181f',
-        'color:#f3efe6',
-        'font:16px Arial,sans-serif',
-        'direction:rtl',
-        'text-align:center'
+        'position:fixed','z-index:2147483647','inset:0','display:flex',
+        'align-items:center','justify-content:center','padding:24px',
+        'background:#10181f','color:#f3efe6','font:16px Arial,sans-serif',
+        'direction:rtl','text-align:center'
       ].join(';');
-
       const panel = document.createElement('div');
       panel.style.cssText = 'width:min(560px,100%);padding:24px;border:1px solid #59636b;border-radius:16px;background:#18232c';
-
       const title = document.createElement('h1');
-      title.textContent = 'الجهاز لا يدعم WebGL 2';
+      title.textContent = 'هذا الهاتف لا يوفّر WebGL 2';
       title.style.cssText = 'margin:0 0 12px;color:#e9b44c;font-size:24px';
-
       const message = document.createElement('p');
-      message.textContent = 'محرك اللعبة الحالي يحتاج إلى WebGL 2. حدّث Android System WebView وGoogle Chrome من المتجر ثم أعد تشغيل الهاتف. إذا استمر التنبيه، فمعالج الرسوميات أو تعريفه لا يوفر WebGL 2 المطلوب لتشغيل هذا المحرك.';
+      message.textContent = 'اللعبة تحتاج إلى WebGL 2 من Android System WebView. حدّث Android System WebView وGoogle Chrome، ثم أعد تشغيل الهاتف. إذا استمر التنبيه فمعالج الرسوميات أو تعريفه غير متوافق مع محرك اللعبة الحالي.';
       message.style.cssText = 'line-height:1.8;margin:0 0 18px';
-
       const copy = document.createElement('button');
       copy.type = 'button';
       copy.textContent = 'نسخ تقرير التوافق';
@@ -133,10 +132,14 @@
           }
         } catch (_) {}
       });
-
       panel.append(title, message, copy);
       overlay.append(panel);
       document.body.append(overlay);
-    }, { once: true });
+    };
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', renderCompatibilityError, { once: true });
+    } else {
+      renderCompatibilityError();
+    }
   }
 })();
