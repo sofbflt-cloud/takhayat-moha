@@ -11,6 +11,14 @@ const controls = read('game/features/controls.mjs');
 const bundleName = html.match(/src=["']\.\/assets\/(index-[^"']+\.js)["']/)?.[1];
 if (!bundleName) throw new Error('Game bundle reference is missing');
 const bundle = read(`game/assets/${bundleName}`);
+
+const hasAlgerianImport = fs.existsSync(path.join(root, 'assets/algerian-pack/manifest.json'));
+const readGlbDocument = (relative) => {
+  const file = fs.readFileSync(path.join(root, relative));
+  if (file.toString('ascii', 0, 4) !== 'glTF' || file.readUInt32LE(4) !== 2 || file.readUInt32LE(8) !== file.length) return null;
+  const jsonLength = file.readUInt32LE(12);
+  try { return JSON.parse(file.toString('utf8', 20, 20 + jsonLength).trim()); } catch { return null; }
+};
 const checks = [
   ['feature bootstrap referenced once', html.split('./features/boot.mjs').length - 1 === 1],
   ['Windows app launches directly without an activation page', main.includes('show(HOME)') && !main.includes('activation.cjs') && !main.includes('gate.html')],
@@ -39,6 +47,11 @@ const checks = [
   ['traffic model URLs resolve to their real GLB folders', bundle.includes('file:e===`renault-symbol`?`cars/hd/${e}.glb`:e===`polo-mk6`||e===`renault-master`?`cars/real/${e}.glb`')],
   ['all three nested traffic GLB files exist', ['cars/hd/renault-symbol.glb','cars/real/polo-mk6.glb','cars/real/renault-master.glb'].every((file) => fs.existsSync(path.join(root, 'game/models', file)))],
   ['paint selection updates every model paint material', bundle.includes('paintVariants=[]') && bundle.includes('this.spec.paintMaterials?.includes(t.name)') && bundle.includes('for(let t of this.paintVariants)t.color.set(e.color)')],
+  ['Algerian asset import contains five runtime vehicles and four city models', !hasAlgerianImport || (() => { try { const pack = JSON.parse(read('assets/algerian-pack/manifest.json')); const cities = JSON.parse(read('game/models/cities/manifest.json')); return pack.activeVehicles.length === 5 && pack.unriggedVehicleLibrary.length === 6 && pack.cityModels.length === 4 && cities.cities.length === 4; } catch { return false; } })()],
+  ['Algerian police, civil-protection and truck GLBs are valid and rigged', !hasAlgerianImport || ['police-sprinter','bri-armored','civil-protection','mercedes-zetros','police-suv'].every((id) => { const doc = readGlbDocument('game/models/cars/' + id + '.glb'); const names = new Set((doc?.nodes || []).map((node) => node.name)); return !!doc && ['wheel_FL','wheel_FR','wheel_RL','wheel_RR'].every((name) => names.has(name)); })],
+  ['Algerian runtime models are registered as selectable cars and traffic', !hasAlgerianImport || ['police-sprinter','bri-armored','civil-protection','mercedes-zetros','police-suv'].every((id) => bundle.includes('id:"' + id + '"') && bundle.includes('file:"cars/' + id + '.glb"'))],
+  ['Four Algerian city-centre GLBs are present and valid', !hasAlgerianImport || ['algiers-center','bejaia-center','constantine-center','oran-center'].every((id) => !!readGlbDocument('game/models/cities/' + id + '.glb'))],
+  ['Unrigged Algerian source models are preserved separately with licensing status', !hasAlgerianImport || (() => { try { const pack = JSON.parse(read('assets/algerian-pack/manifest.json')); return pack.unriggedVehicleLibrary.every((item) => fs.existsSync(path.join(root, item.target))) && pack.licensing.includes('not provided'); } catch { return false; } })()],
 ];
 for (const [label, ok] of checks) console.log(`${ok ? 'PASS' : 'FAIL'} ${label}`);
 if (checks.some(([, ok]) => !ok)) process.exitCode = 1;
