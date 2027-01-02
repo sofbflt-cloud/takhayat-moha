@@ -1,0 +1,284 @@
+{
+  "version": 1,
+  "note": "City-to-city gameplay routes. Existing road meshes are reused as the gameplay base; waypoint names describe Algerian route inspiration rather than surveyed road geometry.",
+  "routes": [
+    {
+      "id": "alger-tipaza",
+      "source": "vallon",
+      "city": "tipaza",
+      "region": "alger",
+      "wilaya": "42",
+      "curve": 0.94,
+      "phase": 0.8,
+      "ar": "الجزائر · تيبازة",
+      "fr": "Alger · Tipaza",
+      "blurb": "Du centre d’Alger à la côte de Tipaza, via Zéralda et Koléa.",
+      "places": [
+        [
+          "الجزائر العاصمة",
+          "Alger"
+        ],
+        [
+          "زرالدة",
+          "Zéralda"
+        ],
+        [
+          "سيدي فرج",
+          "Sidi Fredj"
+        ],
+        [
+          "فوكة",
+          "Fouka"
+        ],
+        [
+          "بواسماعيل",
+          "Bou Ismaïl"
+        ],
+        [
+          "القليعة",
+          "Koléa"
+        ],
+        [
+          "تيبازة",
+          "Tipaza"
+        ]
+      ]
+    },
+    {
+      "id": "alger-tizi",
+      "source": "n11",
+      "city": "tizi",
+      "region": "alger",
+      "wilaya": "15",
+      "curve": 1.06,
+      "phase": 1.6,
+      "ar": "الجزائر · تيزي وزو",
+      "fr": "Alger · Tizi Ouzou",
+      "blurb": "Cap vers la Kabylie : Boumerdès, Thenia, Naciria et Tizi Ouzou.",
+      "places": [
+        [
+          "الجزائر العاصمة",
+          "Alger"
+        ],
+        [
+          "بومرداس",
+          "Boumerdès"
+        ],
+        [
+          "الثنية",
+          "Thenia"
+        ],
+        [
+          "سي مصطفى",
+          "Si Mustapha"
+        ],
+        [
+          "الناصرية",
+          "Naciria"
+        ],
+        [
+          "ذراع بن خدة",
+          "Draâ Ben Khedda"
+        ],
+        [
+          "تيزي وزو",
+          "Tizi Ouzou"
+        ]
+      ]
+    },
+    {
+      "id": "tizi-bejaia",
+      "source": "n11",
+      "city": "bejaia",
+      "region": "alger",
+      "wilaya": "06",
+      "curve": 0.97,
+      "phase": 2.3,
+      "ar": "تيزي وزو · بجاية",
+      "fr": "Tizi Ouzou · Béjaïa",
+      "blurb": "Un itinéraire de Kabylie par Azazga, Yakouren, Adekar et El Kseur.",
+      "places": [
+        [
+          "تيزي وزو",
+          "Tizi Ouzou"
+        ],
+        [
+          "عزازقة",
+          "Azazga"
+        ],
+        [
+          "ياكوران",
+          "Yakouren"
+        ],
+        [
+          "أدكار",
+          "Adekar"
+        ],
+        [
+          "القصر",
+          "El Kseur"
+        ],
+        [
+          "بجاية",
+          "Béjaïa"
+        ]
+      ]
+    },
+    {
+      "id": "constantine-setif",
+      "source": "n11",
+      "city": "setif",
+      "region": "alger",
+      "wilaya": "19",
+      "curve": 0.91,
+      "phase": 3.1,
+      "ar": "قسنطينة · سطيف",
+      "fr": "Constantine · Sétif",
+      "blurb": "Des ponts de Constantine vers El Khroub, Chelghoum Laïd et Sétif.",
+      "places": [
+        [
+          "قسنطينة",
+          "Constantine"
+        ],
+        [
+          "الخروب",
+          "El Khroub"
+        ],
+        [
+          "عين السمارة",
+          "Aïn Smara"
+        ],
+        [
+          "شلغوم العيد",
+          "Chelghoum Laïd"
+        ],
+        [
+          "تاجنانت",
+          "Tadjenanet"
+        ],
+        [
+          "العلمة",
+          "El Eulma"
+        ],
+        [
+          "سطيف",
+          "Sétif"
+        ]
+      ]
+    },
+    {
+      "id": "constantine-annaba",
+      "source": "vallon",
+      "city": "annaba",
+      "region": "oran",
+      "wilaya": "23",
+      "curve": 1.03,
+      "phase": 4.2,
+      "ar": "قسنطينة · عنابة",
+      "fr": "Constantine · Annaba",
+      "blurb": "Vers la côte Est : Zighoud Youcef, Skikda, Azzaba et Annaba.",
+      "places": [
+        [
+          "قسنطينة",
+          "Constantine"
+        ],
+        [
+          "زيغود يوسف",
+          "Zighoud Youcef"
+        ],
+        [
+          "سكيكدة",
+          "Skikda"
+        ],
+        [
+          "عزابة",
+          "Azzaba"
+        ],
+        [
+          "برحال",
+          "Berrahal"
+        ],
+        [
+          "عنابة",
+          "Annaba"
+        ]
+      ]
+    },
+    {
+      "id": "oran-tlemcen",
+      "source": "oran",
+      "city": "tlemcen",
+      "region": "oran",
+      "wilaya": "13",
+      "curve": 1.04,
+      "phase": 5.3,
+      "ar": "وهران · تلمسان",
+      "fr": "Oran · Tlemcen",
+      "blurb": "De la baie d’Oran à Tlemcen par Misserghin, Aïn Témouchent et Remchi.",
+      "places": [
+        [
+          "وهران",
+          "Oran"
+        ],
+        [
+          "مسرغين",
+          "Misserghin"
+        ],
+        [
+          "بوتليليس",
+          "Boutlelis"
+        ],
+        [
+          "عين تموشنت",
+          "Aïn Témouchent"
+        ],
+        [
+          "الرمشي",
+          "Remchi"
+        ],
+        [
+          "تلمسان",
+          "Tlemcen"
+        ]
+      ]
+    },
+    {
+      "id": "batna-biskra",
+      "source": "n11",
+      "city": "biskra",
+      "region": "alger",
+      "wilaya": "07",
+      "curve": 0.96,
+      "phase": 6.1,
+      "ar": "باتنة · بسكرة",
+      "fr": "Batna · Biskra",
+      "blurb": "Des Aurès à la porte du Sahara par Tazoult, Arris et Sidi Okba.",
+      "places": [
+        [
+          "باتنة",
+          "Batna"
+        ],
+        [
+          "تازولت",
+          "Tazoult"
+        ],
+        [
+          "أريس",
+          "Arris"
+        ],
+        [
+          "مشونش",
+          "M’Chouneche"
+        ],
+        [
+          "سيدي عقبة",
+          "Sidi Okba"
+        ],
+        [
+          "بسكرة",
+          "Biskra"
+        ]
+      ]
+    }
+  ]
+}
