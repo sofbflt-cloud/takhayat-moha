@@ -62,7 +62,7 @@ const checks = [
   })()],
   ['fixed-key Android release signing is configured through protected CI secrets', gradle.includes('ANDROID_KEYSTORE_FILE') && read('.github/workflows/android-build.yml').includes('ANDROID_KEYSTORE_BASE64') && read('.github/workflows/android-build.yml').includes('ANDROID_KEY_ALIAS')],
   ['Android application display name is exactly نطيرو', manifest.includes('android:label="نطيرو"')],
-  ['Android native bridge and diagnostic screen use Natiru branding', bridge.includes('NatiruAndroid') && bridge.includes('نطيرو mobile compatibility report') && java.includes('NatiruMobile')],
+  ['Android native bridge and diagnostic screen use Natiru branding', bridge.includes('NatiruAndroid') && bridge.includes('نطيرو mobile compatibility report') && java.includes('private static final String TAG = "NatiruMobile";')],
   ['Android includes the new time picker and theme assets', html.includes('features/time-picker.mjs') && html.includes('features/natiru-theme.css') && exists('game/features/time-picker.mjs') && exists('game/features/natiru-theme.css')],
   ['Android release version is 1.5.0', gradle.includes('versionCode = 150') && gradle.includes('versionName = "1.5.0"')],
   ['Algerian city route data is included in Android assets', exists('game/features/algerian-routes.json')],
