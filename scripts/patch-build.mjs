@@ -51,7 +51,7 @@ if (!bundle.includes('globalThis.__natiruWorldVersion=1')) {
   ].join(',');
   bundle = replaceOnce(
     bundle,
-    ';for(let e of h)u(e.id)&&Object.assign(e,_[e.id]);var v=h',
+    ';if(globalThis.tekhyatMobile)h=h.filter(e=>!["bri-armored","civil-protection","police-suv"].includes(e.id));for(let e of h)u(e.id)&&Object.assign(e,_[e.id]);var v=h',
     ';h.push(' + newPlayerCars + ');for(let e of h)u(e.id)&&Object.assign(e,_[e.id]);var v=h',
     'selectable Algerian vehicle models'
   );
@@ -118,6 +118,13 @@ const trafficAnchor = 'bike:!0}],S=new Set([';
 if (!bundle.includes('"id":"police-sprinter","file":"cars/police-sprinter.glb"')) {
   const entries = algerianTrafficModels.map((entry) => JSON.stringify(entry)).join(',');
   bundle = replaceOnce(bundle, trafficAnchor, 'bike:!0},' + entries + '],S=new Set([', 'Algerian emergency and truck traffic models');
+}
+const mobileTrafficGate = '].filter(entry=>!globalThis.tekhyatMobile||!["bri-armored","civil-protection","police-suv"].includes(entry.id)),S=new Set([';
+const trafficLastEntry = JSON.stringify(algerianTrafficModels.at(-1));
+const trafficListTail = trafficLastEntry + '],S=new Set([';
+if (!bundle.includes('].filter(entry=>!globalThis.tekhyatMobile||!["bri-armored"')) {
+  if (!bundle.includes(trafficListTail)) throw new Error('Mobile traffic filter anchor missing');
+  bundle = bundle.replace(trafficListTail, trafficLastEntry + mobileTrafficGate);
 }
 
 fs.writeFileSync(bundlePath, bundle);
