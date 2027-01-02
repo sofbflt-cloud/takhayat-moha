@@ -513,7 +513,31 @@
     "Citadine populaire": "Citadine populaire",
     "ميلانو 95": "Milano 95",
     "Milano 95": "Milano 95",
-    "Dix voitures modélisées pour ce jeu : نطيرو.": "Dix voitures modélisées pour ce jeu : نطيرو."
+    "Dix voitures modélisées pour ce jeu : نطيرو.": "Dix voitures modélisées pour ce jeu : نطيرو.",
+    "الجزائر · وهران": "Alger · Oran",
+    "Alger · Oran": "Alger · Oran",
+    "الشلف": "Chlef",
+    "Chlef": "Chlef",
+    "غليزان": "Relizane",
+    "Relizane": "Relizane",
+    "معسكر": "Mascara",
+    "Mascara": "Mascara",
+    "سيدي بلعباس": "Sidi Bel Abbès",
+    "Sidi Bel Abbès": "Sidi Bel Abbès",
+    "الجزائر · سطيف": "Alger · Sétif",
+    "Alger · Sétif": "Alger · Sétif",
+    "البويرة": "Bouira",
+    "Bouira": "Bouira",
+    "برج بوعريريج": "Bordj Bou Arréridj",
+    "Bordj Bou Arréridj": "Bordj Bou Arréridj",
+    "سطيف · باتنة": "Sétif · Batna",
+    "Sétif · Batna": "Sétif · Batna",
+    "عين ولمان": "Aïn Oulmene",
+    "Aïn Oulmene": "Aïn Oulmene",
+    "عين أزال": "Aïn Azel",
+    "Aïn Azel": "Aïn Azel",
+    "بريكة": "Barika",
+    "Barika": "Barika"
   },
   "references": {
     "0 كم/س": [
@@ -2101,6 +2125,78 @@
       "game/assets/index-BKADp_PW.js"
     ],
     "Dix voitures modélisées pour ce jeu : نطيرو.": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "الجزائر · وهران": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Alger · Oran": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "الشلف": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Chlef": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "غليزان": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Relizane": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "معسكر": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Mascara": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "سيدي بلعباس": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Sidi Bel Abbès": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "الجزائر · سطيف": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Alger · Sétif": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "البويرة": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Bouira": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "برج بوعريريج": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Bordj Bou Arréridj": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "سطيف · باتنة": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Sétif · Batna": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "عين ولمان": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Aïn Oulmene": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "عين أزال": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Aïn Azel": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "بريكة": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Barika": [
       "game/assets/index-BKADp_PW.js"
     ]
   },
