@@ -1001,13 +1001,9 @@
     "Sidi Okba": "سيدي عقبة",
     "بسكرة": "بسكرة",
     "Biskra": "بسكرة",
-    "طاكسي قديم": "طاكسي قديم",
     "Taxi populaire": "طاكسي قديم",
-    "فان شعبي": "فان شعبي",
     "Fourgon populaire": "فان شعبي",
-    "سيارة صغيرة": "سيارة صغيرة",
     "Citadine populaire": "سيارة صغيرة",
-    "ميلانو 95": "ميلانو 95",
     "Dix voitures modélisées pour ce jeu : نطيرو.": "عشر سيارات ثلاثية الأبعاد في هذه اللعبة: نطيرو.",
     "الجزائر · وهران": "الجزائر · وهران",
     "Alger · Oran": "الجزائر · وهران",
@@ -4100,25 +4096,13 @@
     "Biskra": [
       "game/assets/index-BKADp_PW.js"
     ],
-    "طاكسي قديم": [
-      "game/assets/index-BKADp_PW.js"
-    ],
     "Taxi populaire": [
-      "game/assets/index-BKADp_PW.js"
-    ],
-    "فان شعبي": [
       "game/assets/index-BKADp_PW.js"
     ],
     "Fourgon populaire": [
       "game/assets/index-BKADp_PW.js"
     ],
-    "سيارة صغيرة": [
-      "game/assets/index-BKADp_PW.js"
-    ],
     "Citadine populaire": [
-      "game/assets/index-BKADp_PW.js"
-    ],
-    "ميلانو 95": [
       "game/assets/index-BKADp_PW.js"
     ],
     "Dix voitures modélisées pour ce jeu : نطيرو.": [
