@@ -1808,7 +1808,7 @@
       "game/features/touch-arrows.mjs"
     ],
     "انتهت مهلة انتظار محرك نطيرو": [
-      "game/features/boot.mjs"
+      "game/features/text-runtime.mjs"
     ],
     "نطيرو": [
       "game/index.html",
@@ -2203,6 +2203,9 @@
     ],
     "أخطر خياط في نطيرو": [
       "game/assets/index-BKADp_PW.js"
+    ],
+    "Le moteur de نطيرو a dépassé le délai de démarrage": [
+      "game/features/text-runtime.mjs"
     ]
   },
   "sources": [
