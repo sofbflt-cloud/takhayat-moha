@@ -192,9 +192,14 @@ test('the complete game identity is exactly نطيرو', () => {
 
 test('new Algerian car models are selectable in the showroom', () => {
   const bundle = fs.readFileSync(path.join(root, 'game/assets/index-BKADp_PW.js'), 'utf8');
-  for (const id of ['taxi-sedan', 'van-compact', 'hatch-ace', 'hatch-milano']) {
-    assert.ok(bundle.includes('id:"' + id + '"'), 'missing selectable vehicle: ' + id);
+  for (const id of ['taxi-sedan', 'van-compact']) {
+    assert.ok(bundle.includes('id:"' + id + '"'), 'missing selectable Algerian vehicle: ' + id);
   }
+  // These two models already existed in the original catalogue; they must not be appended twice.
+  assert.ok(bundle.includes('id:`hatch-ace`'));
+  assert.ok(bundle.includes('id:`hatch-milano`'));
+  assert.equal(bundle.split('id:`hatch-ace`').length - 1, 1);
+  assert.equal(bundle.split('id:`hatch-milano`').length - 1, 1);
 });
 
 test('Algerian city routes are connected and have multiple named waypoints', () => {
