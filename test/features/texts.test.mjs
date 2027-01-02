@@ -35,6 +35,12 @@ test('every source reference contains its original phrase', () => {
   }
 });
 
+test('Canvas text drawing and measurement use the editable catalog', () => {
+  const runtime = fs.readFileSync(path.join(root, 'game/features/text-runtime.mjs'), 'utf8');
+  assert.ok(runtime.includes("'fillText', 'strokeText', 'measureText'"));
+  assert.ok(runtime.includes('CanvasRenderingContext2D'));
+});
+
 test('text loader is placed after the game bundle and before the UI bootstrap', () => {
   const html = fs.readFileSync(path.join(root, 'game/index.html'), 'utf8');
   const bundle = html.indexOf('./assets/index-BKADp_PW.js');
