@@ -10,53 +10,6 @@ export function translateText(value, dictionary = {}) {
   return leading + String(dictionary[key] ?? key) + trailing;
 }
 
-export function installCatalogObserver(root, dictionary, observer, translatedNodes = new WeakMap()) {
-  if (!root) return;
-  const visit = (node) => {
-    if (node.nodeType === Node.TEXT_NODE) {
-      const parent = node.parentElement;
-      if (parent && SKIP_TAGS.has(parent.tagName)) return;
-      const current = node.nodeValue ?? '';
-      if (!current.trim() || translatedNodes.get(node) === current) return;
-      const next = translateText(current, dictionary);
-      if (next !== current) {
-        translatedNodes.set(node, next);
-        node.nodeValue = next;
-      }
-      return;
-    }
-
-    if (node.nodeType === Node.ELEMENT_NODE) {
-      const element = node;
-      if (SKIP_TAGS.has(element.tagName)) return;
-      for (const attribute of TEXT_ATTRIBUTES) {
-        if (!element.hasAttribute(attribute)) continue;
-        const current = element.getAttribute(attribute) ?? '';
-        const next = translateText(current, dictionary);
-        if (next !== current) element.setAttribute(attribute, next);
-      }
-      if ((element.tagName === 'BUTTON' || element.tagName === 'INPUT') &&
-          ['button', 'submit', 'reset'].includes((element.getAttribute('type') || '').toLowerCase()) &&
-          element.hasAttribute('value')) {
-        const current = element.getAttribute('value') ?? '';
-        const next = translateText(current, dictionary);
-        if (next !== current) element.setAttribute('value', next);
-      }
-      if (element.shadowRoot) observeRoot(element.shadowRoot);
-    }
-    for (const child of node.childNodes ?? []) visit(child);
-  };
-
-  const observeRoot = (target) => {
-    if (!target || target.__tekhyatTextObserver) return;
-    try { Object.defineProperty(target, '__tekhyatTextObserver', { value: true }); } catch {}
-    observer.observe(target, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: [...TEXT_ATTRIBUTES, 'value', 'type'] });
-    visit(target);
-  };
-
-  observeRoot(root);
-}
-
 export async function installTextCatalog({ url = new URL('../texts/ar.json', import.meta.url), fetcher = globalThis.fetch } = {}) {
   let payload;
   try {
@@ -72,68 +25,80 @@ export async function installTextCatalog({ url = new URL('../texts/ar.json', imp
   }
 
   const dictionary = payload.texts;
+  const observedRoots = new WeakSet();
   const translatedNodes = new WeakMap();
   const observer = new MutationObserver((records) => {
     for (const record of records) {
       if (record.type === 'attributes') {
-        const element = record.target;
-        const attribute = record.attributeName;
-        if (!attribute || !element.hasAttribute(attribute)) continue;
-        const current = element.getAttribute(attribute) ?? '';
-        const next = translateText(current, dictionary);
-        if (next !== current) element.setAttribute(attribute, next);
+        translateAttribute(record.target, record.attributeName);
       } else if (record.type === 'characterData') {
-        const node = record.target;
-        const current = node.nodeValue ?? '';
-        if (translatedNodes.get(node) !== current) {
-          const next = translateText(current, dictionary);
-          if (next !== current) { translatedNodes.set(node, next); node.nodeValue = next; }
-        }
+        translateNode(record.target);
       } else {
-        for (const node of record.addedNodes) installTextCatalog._visit?.(node);
+        for (const node of record.addedNodes) scan(node);
       }
     }
   });
 
-  const walkAndWatch = (root) => {
-    installCatalogObserver(root, dictionary, observer, translatedNodes);
-  };
+  function translateAttribute(element, attribute) {
+    if (!attribute || (!TEXT_ATTRIBUTES.includes(attribute) && attribute !== 'value')) return;
+    if (attribute === 'value' && !['BUTTON', 'INPUT'].includes(element.tagName)) return;
+    if (attribute === 'value' && element.tagName === 'INPUT' &&
+        !['button', 'submit', 'reset'].includes((element.getAttribute('type') || '').toLowerCase())) return;
+    if (!element.hasAttribute(attribute)) return;
+    const current = element.getAttribute(attribute) ?? '';
+    const next = translateText(current, dictionary);
+    if (next !== current) element.setAttribute(attribute, next);
+  }
 
-  // A single observer handles the document and every open Shadow DOM root.
-  const visitAdded = (node) => {
+  function translateNode(node) {
+    if (node.nodeType !== Node.TEXT_NODE) return;
+    const parent = node.parentElement;
+    if (parent && SKIP_TAGS.has(parent.tagName)) return;
+    const current = node.nodeValue ?? '';
+    if (!current.trim() || translatedNodes.get(node) === current) return;
+    const next = translateText(current, dictionary);
+    if (next !== current) {
+      translatedNodes.set(node, next);
+      node.nodeValue = next;
+    }
+  }
+
+  function watchRoot(root) {
+    if (!root || observedRoots.has(root)) return;
+    observedRoots.add(root);
+    observer.observe(root, {
+      subtree: true,
+      childList: true,
+      characterData: true,
+      attributes: true,
+      attributeFilter: [...TEXT_ATTRIBUTES, 'value', 'type']
+    });
+    for (const child of root.childNodes ?? []) scan(child);
+  }
+
+  function scan(node) {
     if (node.nodeType === Node.TEXT_NODE) {
-      const parent = node.parentElement;
-      if (!parent || !SKIP_TAGS.has(parent.tagName)) {
-        const next = translateText(node.nodeValue ?? '', dictionary);
-        if (next !== (node.nodeValue ?? '')) { translatedNodes.set(node, next); node.nodeValue = next; }
-      }
+      translateNode(node);
       return;
     }
-    if (node.nodeType !== Node.ELEMENT_NODE) return;
-    const element = node;
-    if (SKIP_TAGS.has(element.tagName)) return;
-    for (const attribute of TEXT_ATTRIBUTES) {
-      const value = element.getAttribute(attribute);
-      if (value !== null) {
-        const next = translateText(value, dictionary);
-        if (next !== value) element.setAttribute(attribute, next);
-      }
+    if (node.nodeType !== Node.ELEMENT_NODE && node.nodeType !== Node.DOCUMENT_NODE &&
+        node.nodeType !== Node.DOCUMENT_FRAGMENT_NODE) return;
+    if (node.nodeType === Node.ELEMENT_NODE) {
+      const element = node;
+      if (SKIP_TAGS.has(element.tagName)) return;
+      for (const attribute of TEXT_ATTRIBUTES) translateAttribute(element, attribute);
+      translateAttribute(element, 'value');
+      if (element.shadowRoot) watchRoot(element.shadowRoot);
     }
-    if (element.shadowRoot) attachShadowObserver(element.shadowRoot);
-    for (const child of element.childNodes) visitAdded(child);
-  };
-
-  const attachShadowObserver = (shadowRoot) => {
-    observer.observe(shadowRoot, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: [...TEXT_ATTRIBUTES, 'value', 'type'] });
-    for (const child of shadowRoot.childNodes) visitAdded(child);
-  };
+    for (const child of node.childNodes ?? []) scan(child);
+  }
 
   const originalAttachShadow = Element.prototype.attachShadow;
   let patched = false;
   try {
     Element.prototype.attachShadow = function(init) {
       const shadow = originalAttachShadow.call(this, init);
-      if (init?.mode === 'open') attachShadowObserver(shadow);
+      if (init?.mode === 'open') watchRoot(shadow);
       return shadow;
     };
     patched = true;
@@ -141,7 +106,7 @@ export async function installTextCatalog({ url = new URL('../texts/ar.json', imp
     console.warn('[TEKHYAT texts] Shadow DOM hook unavailable', error);
   }
 
-  walkAndWatch(document.documentElement);
+  watchRoot(document.documentElement);
   return {
     loaded: true,
     count: Object.keys(dictionary).length,
