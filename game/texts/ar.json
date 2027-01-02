@@ -252,7 +252,6 @@
     "Volkswagen Golf 8.5 R": "Volkswagen Golf 8.5 R",
     "Volkswagen Polo": "Volkswagen Polo",
     "will be ignored.": "will be ignored.",
-    "تم تحميل اللعبة. اضغط زر الإعدادات لفتح مركز التحكم.": "اللعبة راهي تحمّلت. اضغط على زر الإعدادات باش تفتح مركز التحكّم.",
     "الحميز": "الحميز",
     "El Hamiz": "El Hamiz",
     "برج الكيفان": "برج الكيفان",
@@ -880,7 +879,8 @@
     "بالعقل، هنا كلها دورات": "بالشوية، هاذ الطريق كامل دورانات!",
     "الرويبة؟ وقيلا فتنا الدار": "الرويبة؟ وقيلا فوتنا الطريق تاع الدار!",
     "الجاية قريب ·": "الجاية قريبة ·",
-    "الوارنينغ": "الفلاشر"
+    "الوارنينغ": "الفلاشر",
+    "التحكم جاهز: الأسهم أو المقود على الشاشة.": "التحكم جاهز: الأسهم أو المقود على الشاشة."
   },
   "stats": {
     "entries": 917,
@@ -1016,8 +1016,7 @@
       "game/features/vehicle-systems.mjs"
     ],
     "الإعدادات": [
-      "game/assets/index-BKADp_PW.js",
-      "game/features/boot.mjs"
+      "game/assets/index-BKADp_PW.js"
     ],
     "التحكم": [
       "game/features/boot.mjs"
@@ -1617,9 +1616,6 @@
     ],
     "will be ignored.": [
       "game/assets/index-BKADp_PW.js"
-    ],
-    "تم تحميل اللعبة. اضغط زر الإعدادات لفتح مركز التحكم.": [
-      "game/features/boot.mjs"
     ],
     "الحميز": [
       "game/map/algiers.json",
@@ -3596,6 +3592,9 @@
     ],
     "الوارنينغ": [
       "game/assets/index-BKADp_PW.js"
+    ],
+    "التحكم جاهز: الأسهم أو المقود على الشاشة.": [
+      "game/features/boot.mjs"
     ]
   }
 }
