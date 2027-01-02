@@ -1,9 +1,8 @@
 /*! © 2026 TEKHYAT N11. All rights reserved. Third-party parts belong to their authors: see Crédits. */
-// TEKHYAT N11 for Windows: checks the offline access code, then shows the game from inside the app.
+// TEKHYAT N11 for Windows: opens the game directly inside the app.
 const { app, BrowserWindow, clipboard, ipcMain, Menu, powerSaveBlocker, protocol, session, shell } = require('electron');
 const fs = require('node:fs');
 const path = require('node:path');
-const { activation } = require('./activation.cjs');
 
 const TELEGRAM = 'https://t.me/tekhyatN11';
 const HOME = 'app://game/'; const GAME = path.join(__dirname, 'game');
@@ -22,11 +21,11 @@ const scrub = (s) => String(s).replace(/[A-Z]:\\Users\\[^\\/\r\n]+/gi, '~').repl
 function log(...a) { try { fs.appendFileSync(LOG, `${new Date().toISOString()} ${scrub(a.join(' '))}\n`); } catch { /* disk full or locked: the game goes on */ } }
 try { fs.mkdirSync(LOGS, { recursive: true }); if (fs.existsSync(LOG) && fs.statSync(LOG).size > 1e6) fs.renameSync(LOG, path.join(LOGS, 'tekhyat-old.log')); } catch { /* same */ }
 
-let act = null; let win = null; let open = false; let reason = ''; let crashes = 0;
+let win = null; let open = true; let reason = ''; let crashes = 0;
 
 const serve = async (req) => {
   const url = new URL(req.url); let name = decodeURIComponent(url.pathname).replace(/^\/+/, '');
-  const own = url.host === 'shell'; if (own ? !['gate.html', 'error.html', 'cairo-arabic.woff2', 'cairo-latin.woff2'].includes(name) : url.host !== 'game' || !open) return new Response('No', { status: 403 });
+  const own = url.host === 'shell'; if (own ? !['error.html', 'cairo-arabic.woff2', 'cairo-latin.woff2'].includes(name) : url.host !== 'game' || !open) return new Response('No', { status: 403 });
   if (!own && !name) name = 'index.html'; const root = own ? path.join(__dirname, 'shell') : GAME; const file = path.normalize(path.join(root, name)); if (!file.startsWith(root + path.sep)) return new Response('No', { status: 403 });
   try { return new Response(await fs.promises.readFile(file), { headers: { 'content-type': TYPES[path.extname(file)] ?? 'application/octet-stream', 'content-security-policy': CSP } }); } catch { log('missing', name); return new Response('Not found', { status: 404 }); }
 };
@@ -46,20 +45,15 @@ function create() {
 }
 
 async function begin() {
-  act = activation({ dir: app.getPath('userData'), log }); const state = act.state(); open = state === 'ok'; log('licence', state);
-  create(); if (open) show(HOME); else gate();
+  open = true;
+  create();
+  show(HOME);
 }
-const gate = () => { open = false; show('app://shell/gate.html'); };
-function enter() { if (open) return; open = true; setTimeout(() => show(HOME), 1400); }
 
-const tries = [];
 ipcMain.handle('pc', () => '');
-ipcMain.handle('activate', async (_e, code) => {
-  const now = Date.now(); while (tries.length && now - tries[0] > 60000) tries.shift(); if (tries.length >= 20) return 'slow'; tries.push(now);
-  if (!act) return 'later'; const r = await act.enter(code).catch((e) => { log('activate', e.message); return 'later'; }); log('activate', r); if (r === 'ok' || r === 'trial') enter(); return r;
-});
-ipcMain.handle('status', () => act?.saved() ?? { code: '', why: '', state: 'none' });
-ipcMain.handle('garage', () => { if (!act || !open || act.state() === 'ok') return true; log('licence missing'); session.defaultSession.flushStorageData(); gate(); return false; });
+ipcMain.handle('activate', async () => 'ok');
+ipcMain.handle('status', () => ({ code: '', why: '', state: 'ok' }));
+ipcMain.handle('garage', () => true);
 ipcMain.handle('copy', (_e, t) => { clipboard.writeText(t.slice(0, 400)); return true; });
 ipcMain.handle('paste', () => clipboard.readText().slice(0, 2000));
 ipcMain.handle('telegram', () => shell.openExternal(TELEGRAM));
