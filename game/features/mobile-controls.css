@@ -4,7 +4,7 @@
   z-index:34;
   left:max(18px,env(safe-area-inset-left));
   bottom:12px;
-  width:min(46vh,184px);
+  width:min(66vw,230px);
   height:min(46vh,184px);
   display:flex;
   align-items:center;
@@ -53,7 +53,7 @@ html[data-steering-mode="wheel"] #ui.phone #touch .touch-arrows {
 }
 @media (max-height:520px) {
   #touch .touch-arrow {width:64px;height:64px;border-radius:19px;font-size:27px}
-  #touch .touch-arrows {width:min(46vh,150px);height:min(46vh,150px);bottom:12px;gap:9px}
+  #touch .touch-arrows {width:min(66vw,230px);height:min(46vh,150px);bottom:12px;gap:9px}
 }
 @media (prefers-reduced-motion:reduce) {
   #touch .touch-arrow {transition:none}
