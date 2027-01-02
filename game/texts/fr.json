@@ -1808,7 +1808,7 @@
       "game/features/touch-arrows.mjs"
     ],
     "انتهت مهلة انتظار محرك نطيرو": [
-      "game/features/boot.mjs"
+      "game/features/runtime-readiness.mjs"
     ],
     "نطيرو": [
       "game/index.html",
