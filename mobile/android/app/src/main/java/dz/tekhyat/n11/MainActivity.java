@@ -152,7 +152,7 @@ public final class MainActivity extends android.app.Activity {
                     new AlertDialog.Builder(MainActivity.this)
                             .setTitle("توقف محرك عرض اللعبة")
                             .setMessage(detail.didCrash()
-                                    ? "توقف محرك الرسوميات أثناء تشغيل اللعبة. خفّضنا إعدادات الهاتف؛ أعد تشغيل التطبيق للمحاولة مرة أخرى."
+                                    ? "انهار محرك عرض اللعبة أثناء التشغيل. أعد تشغيل التطبيق؛ وإذا تكرر الخطأ انسخ تقرير التشخيص وأرسله للدعم."
                                     : "أوقف النظام محرك عرض اللعبة بسبب ضغط الذاكرة. أعد تشغيل التطبيق وحاول مرة أخرى.")
                             .setCancelable(false)
                             .setNeutralButton("نسخ تقرير التشخيص", (dialog, which) -> copyDiagnosticsToClipboard())
