@@ -350,6 +350,7 @@ public final class MainActivity extends android.app.Activity {
         }
     }
 
+    @androidx.annotation.RequiresApi(api = Build.VERSION_CODES.R)
     private static String exitReasonName(int reason) {
         if (reason == ApplicationExitInfo.REASON_LOW_MEMORY) return "LOW_MEMORY";
         if (reason == ApplicationExitInfo.REASON_CRASH) return "JAVA_CRASH";
