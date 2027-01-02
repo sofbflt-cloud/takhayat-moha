@@ -341,8 +341,7 @@ public final class MainActivity extends android.app.Activity {
                     + ", description=" + latest.getDescription();
             recordDiagnostic("PROCESS_EXIT", detail);
             if (reason != ApplicationExitInfo.REASON_EXIT_SELF
-                    && reason != ApplicationExitInfo.REASON_USER_REQUESTED
-                    && reason != ApplicationExitInfo.REASON_PACKAGE_STATE_CHANGE) {
+                    && reason != ApplicationExitInfo.REASON_USER_REQUESTED) {
                 prefs.edit().putBoolean("pending_abnormal_exit", true)
                         .putString("previous_exit_detail", detail).apply();
             }
@@ -362,7 +361,6 @@ public final class MainActivity extends android.app.Activity {
         if (reason == ApplicationExitInfo.REASON_SIGNALED) return "SIGNALED";
         if (reason == ApplicationExitInfo.REASON_EXIT_SELF) return "EXIT_SELF";
         if (reason == ApplicationExitInfo.REASON_USER_REQUESTED) return "USER_REQUESTED";
-        if (reason == ApplicationExitInfo.REASON_PACKAGE_STATE_CHANGE) return "PACKAGE_STATE_CHANGE";
         return "OTHER(" + reason + ")";
     }
 
