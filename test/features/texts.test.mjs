@@ -1,0 +1,44 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { translateText } from '../../game/features/text-runtime.mjs';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+const catalog = JSON.parse(fs.readFileSync(path.join(root, 'game/texts/ar.json'), 'utf8'));
+
+test('catalog translates exact source phrases and preserves surrounding whitespace', () => {
+  assert.equal(translateText('  يلا نسوقو  ', { 'يلا نسوقو': 'ابدأ القيادة' }), '  ابدأ القيادة  ');
+});
+
+test('unknown and empty phrases remain untouched', () => {
+  const dictionary = { 'يلا نسوقو': 'ابدأ القيادة' };
+  assert.equal(translateText('عبارة غير موجودة', dictionary), 'عبارة غير موجودة');
+  assert.equal(translateText('', dictionary), '');
+  assert.equal(translateText('   ', dictionary), '   ');
+});
+
+test('catalog contains valid editable strings with an original source path', () => {
+  assert.equal(catalog.version, 1);
+  assert.ok(Object.keys(catalog.texts).length >= 100);
+  for (const key of Object.keys(catalog.texts)) {
+    const references = catalog.references[key];
+    assert.ok(Array.isArray(references) && references.length > 0, `missing source reference: ${key}`);
+    assert.ok(references.every((reference) => fs.existsSync(path.join(root, reference))), `source file missing: ${key}`);
+  }
+});
+
+test('every source reference contains its original phrase', () => {
+  for (const [phrase, references] of Object.entries(catalog.references)) {
+    assert.ok(references.some((reference) => fs.readFileSync(path.join(root, reference), 'utf8').includes(phrase)), phrase);
+  }
+});
+
+test('text loader is placed after the game bundle and before the UI bootstrap', () => {
+  const html = fs.readFileSync(path.join(root, 'game/index.html'), 'utf8');
+  const bundle = html.indexOf('./assets/index-BKADp_PW.js');
+  const loader = html.indexOf('./features/text-loader.mjs');
+  const bootstrap = html.indexOf('./features/boot.mjs');
+  assert.ok(bundle >= 0 && loader > bundle && bootstrap > loader);
+});
