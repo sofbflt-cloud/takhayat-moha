@@ -537,7 +537,8 @@
     "الأخضرية": "Lakhdaria",
     "Lakhdaria": "Lakhdaria",
     "نقاوس": "N’Gaous",
-    "N’Gaous": "N’Gaous"
+    "N’Gaous": "N’Gaous",
+    "أخطر خياط في نطيرو": "Le pilote le plus dangereux de نطيرو"
   },
   "references": {
     "0 كم/س": [
@@ -2198,6 +2199,9 @@
     ],
     "N’Gaous": [
       "game/features/algerian-routes.json"
+    ],
+    "أخطر خياط في نطيرو": [
+      "game/assets/index-BKADp_PW.js"
     ]
   },
   "sources": [
