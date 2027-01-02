@@ -155,7 +155,7 @@ export async function installTextCatalog({
       source = current;
       sourceNodes.set(node, source);
     }
-    const next = translateText(source, dictionary);
+    const next = translateText(source, dictionary, currentLocale);
     appliedNodes.set(node, next);
     if (next !== current) node.nodeValue = next;
   }
