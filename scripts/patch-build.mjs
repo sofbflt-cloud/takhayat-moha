@@ -111,7 +111,7 @@ const algerianTrafficModels = [
 ];
 const trafficAnchor = 'bike:!0}],S=new Set([';
 if (!bundle.includes('id:"police-sprinter",file:"cars/police-sprinter.glb"')) {
-  const entries = algerianTrafficModels.map((entry) => JSON.stringify(entry).replaceAll('"', '`')).join(',');
+  const entries = algerianTrafficModels.map((entry) => JSON.stringify(entry)).join(',');
   bundle = replaceOnce(bundle, trafficAnchor, 'bike:!0},' + entries + '],S=new Set([', 'Algerian emergency and truck traffic models');
 }
 
