@@ -10,7 +10,6 @@ const gradle = read('mobile/android/app/build.gradle.kts');
 const manifest = read('mobile/android/app/src/main/AndroidManifest.xml');
 const bridge = read('mobile/android/app/src/main/assets/mobile-bridge.js');
 const html = read('game/index.html');
-const activation = read('activation.cjs');
 const configOnly = process.argv.includes('--config-only');
 const hasGameAssets = exists('game/assets/index-BKADp_PW.js') && exists('game/map/algiers.bin') && exists('game/models/cars');
 const checks = [
@@ -36,12 +35,14 @@ const checks = [
   ['mobile bridge defaults to eco graphics without overriding player preference', bridge.includes("localStorage.getItem('tekhyat.graphics') === null") && bridge.includes("localStorage.setItem('tekhyat.graphics', 'eco')")],
   ['WebView renderer is protected from low-memory background kills', java.includes('setRendererPriorityPolicy(WebView.RENDERER_PRIORITY_IMPORTANT, true)')],
   ['WebView renderer crashes are handled without silently killing the Activity', java.includes('onRenderProcessGone') && java.includes('detail.didCrash()')],
-  ['existing offline activation code retained', java.includes('ESSS0122') && (activation.includes('ESSS0122') || configOnly)],
+  ['Android launches the game directly without an activation screen', java.includes('loadGame();') && !java.includes('showActivationDialog') && !java.includes('ACCESS_CODE') && !exists('activation.cjs')],
+  ['editable text loader is loaded before the game feature bootstrap', exists('game/features/text-loader.mjs') && exists('game/features/text-runtime.mjs') && html.indexOf('text-loader.mjs') >= 0 && html.indexOf('text-loader.mjs') < html.indexOf('features/boot.mjs')],
+  ['external text catalog contains editable phrases and source references', exists('game/texts/ar.json') && read('game/texts/ar.json').includes('"references"') && read('game/texts/ar.json').includes('"texts"')],
   ['Android build workflow present', exists('.github/workflows/android-build.yml')] ,
   ['Gradle Android plugin configured', read('mobile/android/build.gradle.kts').includes('com.android.application')] ,
   ['Android Lint runs in CI to catch unsupported platform APIs', read('.github/workflows/android-build.yml').includes('lintDebug')],
   ['BuildConfig generation enabled for debug logging', gradle.includes('buildConfig = true')],
-  ['Dark Android theme configured for activation dialog', read('mobile/android/app/src/main/res/values/styles.xml').includes('Theme.Material.NoActionBar')],
+  ['Dark Android theme configured for system error dialogs', read('mobile/android/app/src/main/res/values/styles.xml').includes('Theme.Material.NoActionBar')],
   ['game WebGL files available', hasGameAssets || configOnly],
 ];
 for (const [label, ok] of checks) console.log(`${ok ? (label === 'game WebGL files available' && !hasGameAssets ? 'SKIP' : 'PASS') : 'FAIL'} ${label}`);
