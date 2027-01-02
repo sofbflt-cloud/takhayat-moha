@@ -42,3 +42,7 @@ The source archive contained no siren or other audio files. The game existing sy
 The archive contained no license, creator, or attribution records. The importer records this explicitly as unverified; confirm usage rights and add creator credits before distributing the imported models commercially.
 
 The import process concatenates the 33 numbered source parts into one ZIP, extracts nested archives with per-file CRC checks, rejects truncated GLBs, and normalizes wheel pivots and scale only for runtime-ready models.
+
+## Android startup memory profile
+
+Three imported GLBs are exceptionally large: BRI armoured vehicle (~76 MB), Civil Protection 4x4 (~50 MB), and Police SUV (~25 MB). Loading all three into the initial WebGL scene on mobile can exhaust WebView/GPU memory before the game finishes initializing. They remain packaged in the repository and available to the desktop catalogue; Android defers these three models from eager player/traffic loading. The Sprinter Police and Mercedes Zetros remain enabled on Android. The deferred GLBs are not deleted and can be re-enabled after texture/geometry optimization.
