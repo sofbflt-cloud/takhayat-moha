@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { spawnSync } from 'node:child_process';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (relative) => fs.readFileSync(path.join(root, relative), 'utf8');
@@ -11,8 +12,10 @@ const controls = read('game/features/controls.mjs');
 const bundleName = html.match(/src=["']\.\/assets\/(index-[^"']+\.js)["']/)?.[1];
 if (!bundleName) throw new Error('Game bundle reference is missing');
 const bundle = read(`game/assets/${bundleName}`);
+const bundleSyntax = spawnSync(process.execPath, ['--check', path.join(root, 'game/assets', bundleName)], { encoding: 'utf8' });
 const checks = [
   ['feature bootstrap referenced once', html.split('./features/boot.mjs').length - 1 === 1],
+  ['main game JavaScript bundle parses without syntax errors', bundleSyntax.status === 0],
   ['Windows app launches directly without an activation page', main.includes('show(HOME)') && !main.includes('activation.cjs') && !main.includes('gate.html')],
   ['legacy activation source and screen removed', !fs.existsSync(path.join(root, 'activation.cjs')) && !fs.existsSync(path.join(root, 'shell/gate.html'))],
   ['custom settings and HUD overlays are removed', !boot.includes('FeatureUI') && !boot.includes('HudEditor') && !fs.existsSync(path.join(root, 'game/features/ui.mjs')) && !fs.existsSync(path.join(root, 'game/features/hud-editor.mjs'))],
@@ -46,5 +49,6 @@ const checks = [
   })()],
   ['new emerald Natiru theme is applied', read('game/features/mobile-controls.css').includes('--gold:#21b879') && read('game/features/mobile-controls.css').includes('--red:#df4d50')],
 ];
+if (bundleSyntax.status !== 0) console.error(bundleSyntax.stderr || bundleSyntax.error);
 for (const [label, ok] of checks) console.log(`${ok ? 'PASS' : 'FAIL'} ${label}`);
 if (checks.some(([, ok]) => !ok)) process.exitCode = 1;
