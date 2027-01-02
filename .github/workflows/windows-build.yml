@@ -1,4 +1,4 @@
-name: TEKHYAT N11 Windows Build
+name: نطيرو Windows Build
 
 on:
   workflow_dispatch:
@@ -55,7 +55,7 @@ jobs:
       - name: Upload installer artifact
         uses: actions/upload-artifact@v4
         with:
-          name: tekhyat-n11-windows-x64
+          name: natiru-windows-x64
           path: release/*.exe
           if-no-files-found: error
           retention-days: 14
