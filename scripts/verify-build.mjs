@@ -7,6 +7,7 @@ const read = (relative) => fs.readFileSync(path.join(root, relative), 'utf8');
 const html = read('game/index.html');
 const main = read('main.cjs');
 const boot = read('game/features/boot.mjs');
+const buildPatcher = read('scripts/patch-build.mjs');
 const controls = read('game/features/controls.mjs');
 const bundleName = html.match(/src=["']\.\/assets\/(index-[^"']+\.js)["']/)?.[1];
 if (!bundleName) throw new Error('Game bundle reference is missing');
@@ -50,6 +51,8 @@ const checks = [
   ['Algerian asset import contains five runtime vehicles and four city models', !hasAlgerianImport || (() => { try { const pack = JSON.parse(read('assets/algerian-pack/manifest.json')); const cities = JSON.parse(read('game/models/cities/manifest.json')); return pack.activeVehicles.length === 5 && pack.unriggedVehicleLibrary.length === 6 && pack.cityModels.length === 4 && cities.cities.length === 4; } catch { return false; } })()],
   ['Algerian police, civil-protection and truck GLBs are valid and rigged', !hasAlgerianImport || ['police-sprinter','bri-armored','civil-protection','mercedes-zetros','police-suv'].every((id) => { const doc = readGlbDocument('game/models/cars/' + id + '.glb'); const names = new Set((doc?.nodes || []).map((node) => node.name)); return !!doc && ['wheel_FL','wheel_FR','wheel_RL','wheel_RR'].every((name) => names.has(name)); })],
   ['Algerian runtime models are registered as selectable cars and traffic', !hasAlgerianImport || ['police-sprinter','bri-armored','civil-protection','mercedes-zetros','police-suv'].every((id) => bundle.includes('id:"' + id + '"') && bundle.includes('"file":"cars/' + id + '.glb"'))],
+  ['Android skips three oversized Algerian models during eager startup while desktop retains them', buildPatcher.includes('if(globalThis.tekhyatMobile)h=h.filter') && bundle.includes('if(globalThis.tekhyatMobile)h=h.filter') && bundle.includes('].filter(entry=>!globalThis.tekhyatMobile||!["bri-armored","civil-protection","police-suv"].includes(entry.id))')],
+  ['feature bootstrap does not require physics before a vehicle is spawned and has a bounded readiness timeout', !boot.includes('api.game?.phys &&') && boot.includes('timeoutMs = 90000') && boot.includes('انتهت مهلة تهيئة محرك نطيرو')],
   ['Four Algerian city-centre GLBs are present and valid', !hasAlgerianImport || ['algiers-center','bejaia-center','constantine-center','oran-center'].every((id) => !!readGlbDocument('game/models/cities/' + id + '.glb'))],
   ['Unrigged Algerian source models are preserved separately with licensing status', !hasAlgerianImport || (() => { try { const pack = JSON.parse(read('assets/algerian-pack/manifest.json')); return pack.unriggedVehicleLibrary.every((item) => fs.existsSync(path.join(root, item.target))) && pack.licensing.includes('no LICENSE'); } catch { return false; } })()],
 ];
