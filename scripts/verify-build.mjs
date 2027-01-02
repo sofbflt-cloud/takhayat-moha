@@ -11,10 +11,13 @@ if (!bundleName) throw new Error('Game bundle reference is missing');
 const bundle = read(`game/assets/${bundleName}`);
 const checks = [
   ['feature bootstrap referenced once', html.split('./features/boot.mjs').length - 1 === 1],
+  ['external text loader runs before feature UI bootstrap', html.indexOf('./features/text-loader.mjs') >= 0 && html.indexOf('./features/text-loader.mjs') < html.indexOf('./features/boot.mjs')],
+  ['external editable text catalog and runtime loader exist', fs.existsSync(path.join(root, 'game/texts/ar.json')) && fs.existsSync(path.join(root, 'game/features/text-runtime.mjs'))],
+  ['text catalog keys have original-file references', (() => { const catalog = JSON.parse(read('game/texts/ar.json')); return Object.keys(catalog.texts || {}).length > 0 && Object.keys(catalog.texts).every((key) => Array.isArray(catalog.references?.[key]) && catalog.references[key].length > 0); })()],
   ['ES module MIME type registered', main.includes("'.mjs': 'text/javascript; charset=utf-8'")],
   ['ABS guard applied once', bundle.split('this.absEnabled!==false&&M>1&&b>3').length - 1 === 1],
   ['ABS original expression absent', !bundle.includes('this.abs+=(+(M>1&&b>3)-this.abs)*s(M>1?30:12),')],
-  ['all feature modules present', ['boot.mjs','core.mjs','controls.mjs','vehicle-systems.mjs','road-systems.mjs','hud-editor.mjs','ui.mjs','road-events.json'].every((name) => fs.existsSync(path.join(root, 'game/features', name)))],
+  ['all feature modules present', ['boot.mjs','core.mjs','controls.mjs','vehicle-systems.mjs','road-systems.mjs','hud-editor.mjs','ui.mjs','road-events.json','text-loader.mjs','text-runtime.mjs'].every((name) => fs.existsSync(path.join(root, 'game/features', name)))],
   ['unit tests present', fs.existsSync(path.join(root, 'test/features')) && fs.readdirSync(path.join(root, 'test/features')).filter((name) => name.endsWith('.test.mjs')).length >= 4],
 ];
 for (const [label, ok] of checks) console.log(`${ok ? 'PASS' : 'FAIL'} ${label}`);
