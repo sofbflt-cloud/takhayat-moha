@@ -48,6 +48,19 @@ const checks = [
   ['BuildConfig generation enabled for debug logging', gradle.includes('buildConfig = true')],
   ['Dark Android theme configured for system error dialogs', read('mobile/android/app/src/main/res/values/styles.xml').includes('Theme.Material.NoActionBar')],
   ['game WebGL files available', hasGameAssets || configOnly],
+  ['language selector is inside the original Settings panel', read('game/features/language.mjs').includes('tekh-language-setting') && !read('game/features/language.mjs').includes('n11-language-toggle')],
+  ['touch arrow controls are preference-driven and hidden by default', read('game/features/touch-arrows.mjs').includes('setEnabled(enabled)') && read('game/features/touch-arrows.mjs').includes("getItem(PREFERENCE_KEY) === '1'")],
+  ['steering-wheel visibility is controlled by a saved setting', read('game/features/language.mjs').includes('tekh-wheel-setting') && read('game/features/mobile-controls.css').includes('data-steering-wheel="0"')],
+  ['translation loader is asynchronous and runs after the main bundle', html.indexOf('./assets/index-BKADp_PW.js') < html.indexOf('./features/text-loader.mjs') && read('game/features/text-loader.mjs').includes('const textCatalogReady = (async () =>')],
+  ['French catalog translates all Arabic source keys without Arabic script in values', (() => {
+    try {
+      const ar = JSON.parse(read('game/texts/ar.json'));
+      const fr = JSON.parse(read('game/texts/fr.json'));
+      const arabic = /[\\u0600-\\u06FF\\u0750-\\u077F\\u08A0-\\u08FF]/;
+      return Object.keys(ar.texts).filter(key => arabic.test(key)).every(key => typeof fr.texts[key] === 'string' && !arabic.test(fr.texts[key]));
+    } catch { return false; }
+  })()],
+  ['fixed-key Android release signing is configured through protected CI secrets', gradle.includes('ANDROID_KEYSTORE_FILE') && read('.github/workflows/android-build.yml').includes('ANDROID_KEYSTORE_BASE64') && read('.github/workflows/android-build.yml').includes('ANDROID_KEY_ALIAS')],
 ];
 for (const [label, ok] of checks) console.log(`${ok ? (label === 'game WebGL files available' && !hasGameAssets ? 'SKIP' : 'PASS') : 'FAIL'} ${label}`);
 if (checks.some(([, ok]) => !ok)) process.exitCode = 1;
