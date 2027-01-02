@@ -34,7 +34,7 @@ jobs:
         run: npm test
       - name: Verify game bundle and extension integration
         if: ${{ hashFiles('scripts/verify-build.mjs') != '' }}
-        run: npm run verify
+        run: npm run patch:build && npm run verify
       - name: Verify Android project configuration
         if: ${{ steps.source.outputs.complete == 'true' }}
         run: npm run mobile:verify
