@@ -33,6 +33,7 @@ const checks = [
   ['Algerian inter-city route graph is packaged and injected', (() => { try { const routes = JSON.parse(read('game/features/algerian-routes.json')).routes; return routes.length >= 7 && routes.every(route => route.places.length >= 6 && bundle.includes(route.id)); } catch { return false; } })()],
   ['steering selection is mutually exclusive and saved', read('game/features/language.mjs').includes('tekh-steering-mode-setting') && read('game/features/language.mjs').includes('STEERING_MODE_KEY') && !read('game/features/language.mjs').includes('tekh-arrows-setting') && !read('game/features/language.mjs').includes('tekh-wheel-setting')],
   ['large arrows occupy the wheel zone and wheel mode hides them', read('game/features/mobile-controls.css').includes('width:clamp(64px,20vw,86px)') && read('game/features/mobile-controls.css').includes('data-steering-mode="wheel"') && read('game/features/mobile-controls.css').includes('data-steering-mode="arrows"')],
+  ['steering buttons have enough shared width for two large arrows', read('game/features/mobile-controls.css').includes('width:min(66vw,230px)') && read('game/features/mobile-controls.css').includes('width:clamp(64px,20vw,86px)')],
   ['new emerald Natiru theme is applied', read('game/assets/index-DsxnDef8.css').includes('--gold:#21b879') && read('game/features/mobile-controls.css').includes('--red:#df4d50')],
 ];
 for (const [label, ok] of checks) console.log(`${ok ? 'PASS' : 'FAIL'} ${label}`);
