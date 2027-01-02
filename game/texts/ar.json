@@ -283,7 +283,7 @@
     "باب الوادي": "باب الوادي",
     "Bab El Oued": "باب الوادي",
     "الجزائر": "الجزائر",
-    "Alger": "الجزائر العاصمة",
+    "Alger": "الجزائر",
     "سبالة": "سبالة",
     "Sebala": "سبالة",
     "تيقصراين": "تيقصراين",
@@ -1028,7 +1028,11 @@
     "عين أزال": "عين أزال",
     "Aïn Azel": "عين أزال",
     "بريكة": "بريكة",
-    "Barika": "بريكة"
+    "Barika": "بريكة",
+    "الأخضرية": "الأخضرية",
+    "Lakhdaria": "الأخضرية",
+    "نقاوس": "نقاوس",
+    "N’Gaous": "نقاوس"
   },
   "stats": {
     "entries": 917,
@@ -1880,7 +1884,7 @@
       "game/assets/index-BKADp_PW.js"
     ],
     "Alger": [
-      "game/assets/index-BKADp_PW.js"
+      "game/map/algiers.json"
     ],
     "سبالة": [
       "game/map/algiers.json"
@@ -4179,6 +4183,18 @@
     ],
     "Barika": [
       "game/assets/index-BKADp_PW.js"
+    ],
+    "الأخضرية": [
+      "game/features/algerian-routes.json"
+    ],
+    "Lakhdaria": [
+      "game/features/algerian-routes.json"
+    ],
+    "نقاوس": [
+      "game/features/algerian-routes.json"
+    ],
+    "N’Gaous": [
+      "game/features/algerian-routes.json"
     ]
   }
 }
