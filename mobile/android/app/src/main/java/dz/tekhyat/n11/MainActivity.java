@@ -36,6 +36,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayDeque;
+import java.util.Locale;
 
 public final class MainActivity extends android.app.Activity {
     private static final String TAG = "TekhyatMobile";
