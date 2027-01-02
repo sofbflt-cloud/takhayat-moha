@@ -1,7 +1,7 @@
 {
   "version": 1,
   "locale": "ar",
-  "instruction": "حرّر القيمة المقابلة لكل عبارة source. اترك source كما هو حتى تبقى العبارة مرتبطة بالنص الأصلي داخل ملفات اللعبة. هذا الملف هو قاموس العرض ولا يحتاج إلى تعديل ملفات JavaScript.",
+  "instruction": "لتعديل عبارة داخل اللعبة غيّر القيمة اليمنى فقط واترك مفتاح النص الأصلي كما هو. مثال: \"ابدأ القيادة\": \"انطلق\". الملف مرتبط بالمصادر عبر الحقل references ويُحمّل تلقائياً عند بدء اللعبة.",
   "sources": [
     "game/assets/index-BKADp_PW.js",
     "game/features/ui.mjs",
@@ -307,10 +307,923 @@
     "Volkswagen Golf 7.5 R": "Volkswagen Golf 7.5 R",
     "Volkswagen Golf 8.5 R": "Volkswagen Golf 8.5 R",
     "Volkswagen Polo": "Volkswagen Polo",
-    "will be ignored.": "will be ignored."
+    "will be ignored.": "will be ignored.",
+    "تم تحميل اللعبة. اضغط زر الإعدادات لفتح مركز التحكم.": "تم تحميل اللعبة. اضغط زر الإعدادات لفتح مركز التحكم."
   },
   "stats": {
-    "entries": 297,
+    "entries": 298,
+    "linkedEntries": 298,
+    "sourceFiles": 7,
     "editableBy": "texts[source] = replacement"
+  },
+  "references": {
+    ", ArnaudGaidon,": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    ", CristianRus,": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    ", DanielZhabotinsky,": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    ", drydoctoregg,": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    ", ediest,": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    ", ODbL. Relief : SRTM.": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    ", sebodeweb,": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    ", solid3ddd,": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    ", Soteynik,": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    ", supakorn.pim,": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    ":[`الأوراس`,`#8d6a3f`],": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    ":[`مدينة الورود`,`#d9588f`],19:[`عين الفوارة`,`#2b9a8c`],15:[`بلاد جرجرة`,`#e0a526`],23:[`بونة`,`#c4452d`],": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    ":[`يمّا ڤورايا`,`#2c9c58`],13:[`لالة ستي`,`#b8862d`],": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    ":`الصابلات! نحبسو على كريمة؟`,": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    ":`المطار قريب، بصح ما راناش نطيرو`,": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    ":`الملعب! نهار الدربي ما تفوتش من هنا`,": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    ":`باب الواد! شميت ريحة السردين`,": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    ":`بالعقل، هنا كلها دورات`,Rouïba:`الرويبة؟ وقيلا فتنا الدار`,": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "+ الغيار · E": [
+      "game/features/ui.mjs"
+    ],
+    "− الغيار · Q": [
+      "game/features/ui.mjs"
+    ],
+    "0 كم/س": [
+      "game/features/ui.mjs",
+      "game/features/vehicle-systems.mjs"
+    ],
+    "1.2 PureTech": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "1.5 Diesel": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "1.5 essence": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "1.6 essence": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "125cc Naked Motorcycle": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "2.0 Diesel": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "2.3 Diesel": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "2016 Volkswagen Polo": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "2017 Kia Picanto GT-Line": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "2020 Toyota Proace Verso City": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "2021 Audi RS3 Sportback": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "300 ch sur les roues avant : tiens bien le volant.": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "310 ch, quatre sorties, elle colle à la route.": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "333 ch, le diffuseur que tout le monde regarde.": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "400 ch, cinq cylindres : on l'entend avant de la voir.": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "58 ولاية": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "ابدأ القيادة ثم ضع عنصر الطريق في الموقع المطلوب": [
+      "game/features/road-systems.mjs"
+    ],
+    "اختبار الاهتزاز": [
+      "game/features/ui.mjs"
+    ],
+    "إخفاء العنصر المحدد": [
+      "game/features/ui.mjs"
+    ],
+    "إدارة بيانات الطريق": [
+      "game/features/ui.mjs"
+    ],
+    "استخدام الزر الافتراضي": [
+      "game/features/ui.mjs"
+    ],
+    "استيراد JSON": [
+      "game/features/ui.mjs"
+    ],
+    "إشارات المرور": [
+      "game/features/ui.mjs"
+    ],
+    "إشارة حمراء — توقف": [
+      "game/features/road-systems.mjs"
+    ],
+    "إشارة صفراء — استعد للتوقف": [
+      "game/features/road-systems.mjs"
+    ],
+    "إشارة مرور": [
+      "game/features/road-systems.mjs"
+    ],
+    "اضغط القابض · Shift": [
+      "game/features/ui.mjs"
+    ],
+    "اضغط القابض بالكامل قبل تبديل السرعة": [
+      "game/features/vehicle-systems.mjs"
+    ],
+    "اضغط القابض قبل تشغيل المحرك": [
+      "game/features/vehicle-systems.mjs"
+    ],
+    "إظهار وإعادة ضبط العناصر": [
+      "game/features/ui.mjs"
+    ],
+    "إعدادات اللعبة": [
+      "game/features/ui.mjs"
+    ],
+    "افتح الإعدادات من زر الترس": [
+      "game/assets/index-BKADp_PW.js (compiled game interface)"
+    ],
+    "الاستقرار": [
+      "game/features/ui.mjs"
+    ],
+    "الإضافات تعمل فوق محرك اللعبة الحالي. بعض حركات الأجزاء تحتاج عقد GLB منفصلة، وForce Feedback الحقيقي يحتاج إضافة Native.": [
+      "game/assets/index-BKADp_PW.js (compiled game interface)"
+    ],
+    "الإعدادات": [
+      "game/assets/index-BKADp_PW.js",
+      "game/features/ui.mjs",
+      "game/features/boot.mjs"
+    ],
+    "الاهتزاز القياسي متاح عند دعم vibrationActuator. مقاومة عجلة القيادة الحقيقية تتطلب Native addon خاصاً بالجهاز وبرنامج تشغيل متوافقاً؛ لا يوفر Web Gamepad API وحده قوة FFB.": [
+      "game/features/ui.mjs"
+    ],
+    "التحكم": [
+      "game/features/ui.mjs",
+      "game/features/boot.mjs"
+    ],
+    "الجاية قريب · Être prévenu de la suite": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "الجهاز": [
+      "game/features/ui.mjs"
+    ],
+    "السرعة والقيادة الطويلة": [
+      "game/features/ui.mjs"
+    ],
+    "السيارة": [
+      "game/features/ui.mjs"
+    ],
+    "الصغيرة": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "الطريق": [
+      "game/assets/index-BKADp_PW.js",
+      "game/features/ui.mjs",
+      "game/features/road-systems.mjs"
+    ],
+    "الطريق مفتوح": [
+      "game/features/road-systems.mjs"
+    ],
+    "الفيديو": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "القيادة اليدوية: حرّر القابض تدريجياً، واضغطه بالكامل قبل تبديل السرعة.": [
+      "game/features/ui.mjs"
+    ],
+    "الكارطة": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "الكراج": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "الكل": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "المحرر يتحكم بعناصر HUD المباشرة داخل #ui ويستثني لوحة الإضافات. ينصح بتجربة الإخفاء في وضع القيادة فقط ثم إعادة الضبط عند الحاجة.": [
+      "game/features/ui.mjs"
+    ],
+    "المحرك يعمل": [
+      "game/features/vehicle-systems.mjs"
+    ],
+    "المحرك: يعمل": [
+      "game/features/ui.mjs"
+    ],
+    "المدارات الدائرية": [
+      "game/features/ui.mjs"
+    ],
+    "المساحات وبخاخ الزجاج": [
+      "game/features/ui.mjs"
+    ],
+    "المعالم الجزائرية": [
+      "game/features/ui.mjs"
+    ],
+    "المنطق جاهز للإشارات والمدارات والمعابر والرسوم والمواقف والمعالم. لا توجد عناصر افتراضية مفترضة لأن مواقعها لا يمكن تحديدها من دون مراجعة المسار داخل اللعبة.": [
+      "game/features/ui.mjs"
+    ],
+    "الموقف نشط — يتم احتساب مدة الوقوف": [
+      "game/features/road-systems.mjs"
+    ],
+    "النوادي": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "النوافذ والأبواب والسقف": [
+      "game/features/ui.mjs"
+    ],
+    "انتهت مهلة انتظار محرك TEKHYAT N11": [
+      "game/features/boot.mjs"
+    ],
+    "أنظمة السلامة والثبات": [
+      "game/features/ui.mjs"
+    ],
+    "أنظمة الطريق في وضع الاستعداد": [
+      "game/features/road-systems.mjs"
+    ],
+    "أنظمة القيادة والتحكم والمرور": [
+      "game/assets/index-BKADp_PW.js (compiled game interface)"
+    ],
+    "أوتوماتيك": [
+      "game/features/ui.mjs"
+    ],
+    "أي زر باش تفوت": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "بالعقل": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "بخاخ الزجاج": [
+      "game/features/ui.mjs",
+      "game/features/vehicle-systems.mjs"
+    ],
+    "بدء الوقوف": [
+      "game/features/ui.mjs"
+    ],
+    "بدأ توقيت الموقف": [
+      "game/features/road-systems.mjs"
+    ],
+    "بوابات الرسوم": [
+      "game/features/ui.mjs"
+    ],
+    "بوابة رسوم": [
+      "game/features/ui.mjs",
+      "game/features/road-systems.mjs"
+    ],
+    "تجاوز الإشارة الحمراء": [
+      "game/features/road-systems.mjs"
+    ],
+    "تجاوز حاجز السكة الحديدية": [
+      "game/features/road-systems.mjs"
+    ],
+    "تحدّي": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "تحدّى صاحبك": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "تخصيص لوحة المفاتيح": [
+      "game/features/ui.mjs"
+    ],
+    "تخياط · الصابلات": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "تخياط N11": [
+      "game/assets/index-BKADp_PW.js",
+      "game/index.html"
+    ],
+    "تشغيل المحرك وناقل الحركة": [
+      "game/features/ui.mjs"
+    ],
+    "تصدير إعدادات الطريق JSON": [
+      "game/features/ui.mjs"
+    ],
+    "تُضاف عناصر الطريق عند موقع السيارة الحالي. قف عند الموقع المطلوب في المسار ثم اضغط الإضافة، وبعد إنهاء توزيع العناصر صدّر ملف JSON واحفظه ضمن ملفات المشروع.": [
+      "game/features/ui.mjs"
+    ],
+    "تعديلات المقعد تعمل في كاميرا المقصورة. زاوية المرآة الداخلية قابلة للضبط.": [
+      "game/features/ui.mjs"
+    ],
+    "تغيير": [
+      "game/features/ui.mjs"
+    ],
+    "تغيير الوضع · J": [
+      "game/features/ui.mjs"
+    ],
+    "تم إطفاء المحرك": [
+      "game/features/vehicle-systems.mjs"
+    ],
+    "تم اكتشاف وحدة تحكم / عجلة قيادة": [
+      "game/features/boot.mjs"
+    ],
+    "تم إلغاء مثبت السرعة": [
+      "game/features/vehicle-systems.mjs"
+    ],
+    "تم إنهاء الوقوف دون رسوم": [
+      "game/features/road-systems.mjs"
+    ],
+    "تم تحميل أنظمة TEKHYAT N11 الإضافية · اضغط N11 + لفتح لوحة التحكم": [
+      "game/assets/index-BKADp_PW.js (compiled game interface)"
+    ],
+    "تم تشغيل بخاخ الزجاج": [
+      "game/features/vehicle-systems.mjs"
+    ],
+    "تم ربط وضع المسح بمؤثر المطر الموجود في اللعبة؛ الإيقاف يخفي حركة ذراع المساحة، والسرعات تغيّر إيقاع المسح.": [
+      "game/features/ui.mjs"
+    ],
+    "تم فصل وحدة التحكم": [
+      "game/features/boot.mjs"
+    ],
+    "توقف المحرك: اضغط القابض ثم أعد التشغيل بالمفتاح I": [
+      "game/features/vehicle-systems.mjs"
+    ],
+    "توقف داخل منطقة الموقف أولاً لبدء احتساب الوقت": [
+      "game/features/road-systems.mjs"
+    ],
+    "جاري تشغيل المحرك…": [
+      "game/features/vehicle-systems.mjs"
+    ],
+    "حجم وشفافية لوحة الإضافات": [
+      "game/features/ui.mjs"
+    ],
+    "حذف": [
+      "game/features/ui.mjs"
+    ],
+    "حذف جميع العناصر": [
+      "game/features/ui.mjs"
+    ],
+    "خروج": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "ديماري طول": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "رادار": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "شد الشمس وجرّها": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "طريق اليوم": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "عجلة القيادة ويد التحكم": [
+      "game/features/ui.mjs"
+    ],
+    "عطيها": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "عند تفعيل التحرير، اسحب الإطارات المنقطة حول عناصر واجهة اللعبة لتغيير مواقعها. يمكن إخفاء العنصر المحدد. تحفظ المواضع محلياً.": [
+      "game/features/ui.mjs"
+    ],
+    "عندك كود؟": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "غير معيّن": [
+      "game/features/ui.mjs"
+    ],
+    "فراني": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "فهمت، يلا": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "فوت قريب من الطوموبيلات بلا ما تقيسهم: كل ما تقرب، كل ما تربح.": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "قهوة": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "كلاكسونك": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "كيفاش تسوق": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "لا توجد أحداث طريق مهيأة لهذا المسار": [
+      "game/features/road-systems.mjs"
+    ],
+    "لا توجد مواقع مسجلة لهذا النوع.": [
+      "game/features/ui.mjs"
+    ],
+    "لا يوجد جهاز متصل": [
+      "game/features/ui.mjs"
+    ],
+    "لافاج": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "للعجلة: اختر محور المقود ومحاور الدواسات إذا كانت تظهر كـ Axis، أو اتركها -1 واستخدم أزرار Trigger القياسية.": [
+      "game/features/ui.mjs"
+    ],
+    "ماتريكيل": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "مثبت السرعة متاح أثناء القيادة فوق 30 كم/س": [
+      "game/features/vehicle-systems.mjs"
+    ],
+    "محرر عناصر HUD": [
+      "game/features/ui.mjs"
+    ],
+    "محطة البنزين": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "محور المقود": [
+      "game/features/ui.mjs"
+    ],
+    "مدار دائري": [
+      "game/features/road-systems.mjs"
+    ],
+    "مدار دائري — أفسح الأولوية للمركبات داخله": [
+      "game/features/road-systems.mjs"
+    ],
+    "مدفوع في هذه الرحلة": [
+      "game/features/ui.mjs"
+    ],
+    "مركز الإعدادات": [
+      "game/assets/index-BKADp_PW.js (compiled game interface)"
+    ],
+    "مركز التحكم والإعدادات": [
+      "game/assets/index-BKADp_PW.js (compiled game interface)"
+    ],
+    "معابر السكك الحديدية": [
+      "game/features/ui.mjs"
+    ],
+    "معبر السكة مغلق — القطار يمر، توقف قبل الحاجز": [
+      "game/features/road-systems.mjs"
+    ],
+    "معبر سكة حديد": [
+      "game/features/road-systems.mjs"
+    ],
+    "معركة 58 ولاية": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "معلم": [
+      "game/assets/index-BKADp_PW.js",
+      "game/features/ui.mjs",
+      "game/features/road-systems.mjs"
+    ],
+    "منطقة موقف": [
+      "game/features/road-systems.mjs"
+    ],
+    "مواقع عناصر الطريق": [
+      "game/features/ui.mjs"
+    ],
+    "مواقف السيارات": [
+      "game/features/ui.mjs"
+    ],
+    "نحلّو في الكارطة...": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "وضع المساحات": [
+      "game/features/ui.mjs"
+    ],
+    "وضعية السائق والمرايا": [
+      "game/features/ui.mjs"
+    ],
+    "ولد العم": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "وين راني": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "يلا نسوقو": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "يمكنك تعيين مفتاح جديد لكل وظيفة. يتم حفظ الإعدادات محلياً على الجهاز.": [
+      "game/features/ui.mjs"
+    ],
+    "Attrape le soleil et fais-le glisser": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Audi A3 2013 Sportback": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Audi A3 Sportback": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Audi RS3": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Beige sable": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Bleu ciel": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Bleu Lapiz": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Bleu pétrole": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "BufferGeometry: .computeTangents() failed. Missing required attributes (index, position, normal or uv)": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "BufferGeometry: Buffer size too small for points data. Use .dispose() and create a new geometry.": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "BufferGeometry.computeBoundingBox(): GLBufferAttribute requires a manual bounding box.": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "BufferGeometry.computeBoundingSphere(): GLBufferAttribute requires a manual bounding sphere.": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "C’est un jeu. Sur la vraie route, on conduit doucement.": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "CC BY-NC-SA 4.0": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Châssis précis, trois cylindres turbo.": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Cinq Pots": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Citadine nerveuse, pneus larges.": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "City Bus - rigged - RoAZ-5236": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Clio IV+ Initiale+GT+1": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Clip vertical": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Colle ici le message ou le lien de ton ami": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Color: Alpha component of": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Color: Invalid hex color": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Color: Unknown color": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Color: Unknown color model": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Copier le défi": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Dacia Logan Low Poly": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Défier un ami": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Des airs de GTI, le 1.6 tranquille de Relizane.": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Diesel 7.5": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Diesel premium, posée et silencieuse.": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Dix voitures modélisées pour ce jeu : TEKHYAT N11.": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Droit sur la route (Entrée)": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Échap pour revenir": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "El Bahia FR": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Encore une fois (R)": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "ExtrudeGeometry: vec does not exist": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Familiale 25": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Fiat Doblo 2025": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Force Feedback": [
+      "game/features/ui.mjs"
+    ],
+    "Free Standard": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Gamepad vibration": [
+      "game/features/ui.mjs"
+    ],
+    "Geely Coolray": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Geely Coolray (2024)": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Grand Fourgon": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Gris acier": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Gris argent": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Gris foncé": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "i(`hazard`)),s(`الكارطة": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "i(`mute`)),s(`الراديو": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "i(`radio`)),s(`الوارنينغ": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "InterleavedBufferAttribute.clone(): Cloning an interleaved buffer attribute will de-interleave buffer data.": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "InterleavedBufferAttribute.toJSON(): Serializing an interleaved buffer attribute will de-interleave buffer data.": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "J’ai un code": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "keyframe track named": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "KeyframeTrack: Invalid value size in track.": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "KeyframeTrack: Out of order keys.": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "KeyframeTrack: Time is not a valid number.": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "KeyframeTrack: Track is empty.": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "KeyframeTrack: Value is not a valid number.": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Kia Picanto": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Koubra 300": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "La familiale. Souple, elle penche.": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "La N11, la vraie : trafic, barrages, cortèges et un cousin mort de peur à côté de toi. Quelle wilaya roule le mieux ?": [
+      "game/index.html"
+    ],
+    "Le 143 ch de chez nous, stable à haute vitesse.": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Le deux litres diesel que tout le monde cherche.": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Le fourgon qui livre tout le pays.": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Le grand fourgon chargé. Du courage.": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Le petit diesel qui tire et qui ne boit pas.": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Le petit SUV turbo qui a pris toutes les rues.": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Léo Sport": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Les commandes": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "les contributeurs d'OpenStreetMap": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Line.computeLineDistances(): Computation only possible with non-indexed BufferGeometry.": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "LineSegments.computeLineDistances(): Computation only possible with non-indexed BufferGeometry.": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Longue, basse, douce : la berline du moment.": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Low-Poly scooter": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "MathUtils: .setQuaternionFromProperEuler() encountered an unknown order:": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Même route, mêmes voitures, contre ton fantôme": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Milano 95": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Minuscule, elle passe partout.": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Modèles 3D, modifiés (nettoyage, simplification, matériaux) :": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Object3D.add: object can't be added as a child of itself.": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Petit volant, réponses rapides.": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Peugeot 208": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Peugeot 208 2017": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Photo (P)": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Quaternion: .setFromEuler() encountered an unknown order:": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Raya Turbo": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Recommencer (R)": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Relever le défi": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Renault Clio 4": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Renault Master": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Renault Master MK3 2014-2024": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Renault Symbol": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Revoir (V)": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Route du jour": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Seat Cupra Mk3 2016": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "seat ibiza 2018": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "SEAT Ibiza FR": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "SEAT León": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "SEAT León Cupra": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Shvan 92 Traveller - Low poly model": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Simple european Compact van": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Skeleton: No bone found with UUID:": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Skeleton: Number of inverse bone matrices does not match amount of bones.": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Sketchfab Free Standard": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "SkinnedMesh: Unrecognized bindMode:": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Sons enregistrés :": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Sport 7.5 R": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Sport 8.5 R": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Sur la vraie route, on conduit doucement. طريق السلامة": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Ta carte": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Ta signature sur le pont": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "TEKHYAT N11": [
+      "game/assets/index-BKADp_PW.js",
+      "game/features/ui.mjs",
+      "game/features/boot.mjs",
+      "game/index.html"
+    ],
+    "TEKHYAT N11 | تخياط N11": [
+      "game/index.html"
+    ],
+    "Tes courses comptent pour la wilaya de ta plaque, un défi reçu pour la sienne": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Texture: Unable to serialize Texture.": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Toute la famille dedans, et les bagages.": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Toyota Hilux Low Poly": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms().": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Vert olive": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Vert vif": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Vertical, prêt pour une story. Rien n’est envoyé.": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Vieille école : légère, sans filet.": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Voitures de cette version personnelle, modifiées :": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Volkswagen Golf 7.5": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Volkswagen Golf 7.5 R": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Volkswagen Golf 8.5 R": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Volkswagen Polo": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "will be ignored.": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "تم تحميل اللعبة. اضغط زر الإعدادات لفتح مركز التحكم.": [
+      "game/features/boot.mjs"
+    ]
   }
 }
