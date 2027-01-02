@@ -34,7 +34,7 @@ jobs:
         run: npm test
       - name: Build integrity verification
         if: ${{ hashFiles('scripts/verify-build.mjs') != '' }}
-        run: npm run verify
+        run: npm run patch:build && npm run verify
       - name: Check release inputs
         if: ${{ steps.source.outputs.complete == 'true' }}
         run: npm run check:release
