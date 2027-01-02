@@ -64,7 +64,7 @@
   window.addEventListener('error', (event) => {
     const source = event.filename || event.target?.src || 'window.error';
     const detail = event.error || event.message || 'Unknown JavaScript error';
-    if (!window.__tekhyat && /index-[^/]*\\.js(?:$|[?#])/.test(String(source))) {
+    if (!window.__tekhyat && /index-[^/]*\.js(?:$|[?#])/.test(String(source))) {
       rememberEngineStartupError('game bundle error', event.error || event.message);
     } else {
       logNativeError('window.error', detail?.stack || detail);
