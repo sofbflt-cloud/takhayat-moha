@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "units": "source GLB coordinates; do not auto-mount without geospatial alignment",
+  "cities": [
+    {
+      "id": "algiers-center",
+      "source": "batiments-3d-centre-alger.glb",
+      "name": "Algiers city-centre buildings",
+      "target": "game/models/cities/algiers-center.glb",
+      "bytes": 3641192,
+      "runtime": "catalogued-city-model; geospatial alignment required before auto-mount",
+      "license": "not-provided-in-source-archive"
+    },
+    {
+      "id": "bejaia-center",
+      "source": "batiments-3d-centre-bejaia.glb",
+      "name": "Bejaia city-centre buildings",
+      "target": "game/models/cities/bejaia-center.glb",
+      "bytes": 3120780,
+      "runtime": "catalogued-city-model; geospatial alignment required before auto-mount",
+      "license": "not-provided-in-source-archive"
+    },
+    {
+      "id": "constantine-center",
+      "source": "batiments-3d-centre-constantine.glb",
+      "name": "Constantine city-centre buildings",
+      "target": "game/models/cities/constantine-center.glb",
+      "bytes": 3321208,
+      "runtime": "catalogued-city-model; geospatial alignment required before auto-mount",
+      "license": "not-provided-in-source-archive"
+    },
+    {
+      "id": "oran-center",
+      "source": "batiments-3d-centre-oran.glb",
+      "name": "Oran city-centre buildings",
+      "target": "game/models/cities/oran-center.glb",
+      "bytes": 5339280,
+      "runtime": "catalogued-city-model; geospatial alignment required before auto-mount",
+      "license": "not-provided-in-source-archive"
+    }
+  ]
+}

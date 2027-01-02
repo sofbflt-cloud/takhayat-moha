@@ -1,0 +1,216 @@
+{
+  "version": 1,
+  "sourceRepository": "https://github.com/sofbflt-cloud/CARS-AND-CITIS",
+  "activeVehicles": [
+    {
+      "id": "police-sprinter",
+      "source": "algerian-police-car__extracted/source/Sprinter_Police_DZ.glb",
+      "target": "game/models/cars/police-sprinter.glb",
+      "scale": 1,
+      "category": "police",
+      "name": "Mercedes-Benz Sprinter Police DZ",
+      "rename": {
+        "Wheel_FL": "wheel_FL",
+        "Wheel_FR": "wheel_FR",
+        "Wheel_RL": "wheel_RL",
+        "Wheel_RR": "wheel_RR"
+      },
+      "bytes": 3869764,
+      "runtime": "drivable-player-and-traffic",
+      "license": "not-provided-in-source-archive"
+    },
+    {
+      "id": "bri-armored",
+      "source": "bri-algerian__extracted/source/BRI algerian .glb",
+      "target": "game/models/cars/bri-armored.glb",
+      "scale": 0.4,
+      "category": "police",
+      "name": "BRI Algerian armoured vehicle",
+      "rename": {
+        "Wheel_dirt.002": "wheel_FL",
+        "Wheel_dirt.003": "wheel_FR",
+        "Wheel_dirt.001": "wheel_RL",
+        "Wheel_dirt.004": "wheel_RR"
+      },
+      "bytes": 75985812,
+      "runtime": "drivable-player-and-traffic",
+      "license": "not-provided-in-source-archive"
+    },
+    {
+      "id": "civil-protection",
+      "source": "mercedes-benz-g-class-algerian__extracted/source/PROTECTION CIVILE fire1.glb",
+      "target": "game/models/cars/civil-protection.glb",
+      "scale": 0.25,
+      "category": "civil-protection",
+      "name": "Protection Civile 4x4",
+      "rename": {
+        "Object_70": "wheel_FL",
+        "Object_75": "wheel_FR",
+        "Object_63": "wheel_RL",
+        "Object_79": "wheel_RR"
+      },
+      "bytes": 49625716,
+      "runtime": "drivable-player-and-traffic",
+      "license": "not-provided-in-source-archive"
+    },
+    {
+      "id": "mercedes-zetros",
+      "source": "mercedes-benz-zetros__extracted/source/untitled2.glb",
+      "target": "game/models/cars/mercedes-zetros.glb",
+      "scale": 0.45,
+      "category": "truck",
+      "name": "Mercedes-Benz Zetros",
+      "rename": {
+        "car_truck_zetros_wheelFL_pivot_details_wheelFL_pivot_detail": "wheel_FL",
+        "car_truck_zetros_wheelFR_details_wheelFR_details_None": "wheel_FR",
+        "car_truck_zetros_wheelBL_details_wheelBL_details_None": "wheel_RL",
+        "car_truck_zetros_wheelBR_pivot_details_wheelBR_pivot_details_No": "wheel_RR"
+      },
+      "bytes": 3154948,
+      "runtime": "drivable-player-and-traffic",
+      "license": "not-provided-in-source-archive"
+    },
+    {
+      "id": "police-suv",
+      "source": "police-algerian-2__extracted/source/untitled1.glb",
+      "target": "game/models/cars/police-suv.glb",
+      "scale": 0.12,
+      "category": "police",
+      "name": "Algerian Police SUV",
+      "rename": {
+        "wfl_tirel_0": "wheel_FL",
+        "wfr_tirel_0": "wheel_FR",
+        "wrl_tirel_0": "wheel_RL",
+        "wrr_tirel_0": "wheel_RR"
+      },
+      "bytes": 24567524,
+      "runtime": "drivable-player-and-traffic",
+      "license": "not-provided-in-source-archive"
+    }
+  ],
+  "unriggedVehicleLibrary": [
+    {
+      "id": "gendarmerie-suv",
+      "source": "algerian-national-gendarmerie__extracted/source/untitled.glb",
+      "name": "Algerian National Gendarmerie vehicle",
+      "reason": "No separate wheel pivot nodes; not registered as drivable traffic.",
+      "target": "assets/algerian-pack/vehicles/gendarmerie-suv.glb",
+      "bytes": 43095920,
+      "runtime": "asset-library-only",
+      "license": "not-provided-in-source-archive"
+    },
+    {
+      "id": "naftal-gas-truck",
+      "source": "gas-truck-algeria__extracted/source/TRUCK GAS 1.glb",
+      "name": "Naftal gas truck",
+      "reason": "No compatible four-wheel pivot rig; retained in the source asset library.",
+      "target": "assets/algerian-pack/vehicles/naftal-gas-truck.glb",
+      "bytes": 13328460,
+      "runtime": "asset-library-only",
+      "license": "not-provided-in-source-archive"
+    },
+    {
+      "id": "nissan-patrol-y61",
+      "source": "nissan-patrol-y61__extracted/source/untitled2.glb",
+      "name": "Nissan Patrol Y61 Algeria",
+      "reason": "No separate wheel pivot nodes; not registered as drivable traffic.",
+      "target": "assets/algerian-pack/vehicles/nissan-patrol-y61.glb",
+      "bytes": 48038324,
+      "runtime": "asset-library-only",
+      "license": "not-provided-in-source-archive"
+    },
+    {
+      "id": "renault-heavy-truck",
+      "source": "renault-truck__extracted/source/Renault1.glb",
+      "name": "Renault heavy truck",
+      "reason": "No compatible wheel pivot rig; retained in the source asset library.",
+      "target": "assets/algerian-pack/vehicles/renault-heavy-truck.glb",
+      "bytes": 21204804,
+      "runtime": "asset-library-only",
+      "license": "not-provided-in-source-archive"
+    },
+    {
+      "id": "skoda-rapid-dz",
+      "source": "skoda-rapid-spaceback-algeria__extracted/source/untitled2.glb",
+      "name": "Skoda Rapid Spaceback Algeria",
+      "reason": "Wheel layout needs manual rig validation before driving integration.",
+      "target": "assets/algerian-pack/vehicles/skoda-rapid-dz.glb",
+      "bytes": 13069176,
+      "runtime": "asset-library-only",
+      "license": "not-provided-in-source-archive"
+    },
+    {
+      "id": "toyota-utility-dz",
+      "source": "toyota-algerian__extracted/source/TOYOTA .glb",
+      "name": "Toyota Algerian utility vehicle",
+      "reason": "Wheel layout and source scale need manual validation before driving integration.",
+      "target": "assets/algerian-pack/vehicles/toyota-utility-dz.glb",
+      "bytes": 20080368,
+      "runtime": "asset-library-only",
+      "license": "not-provided-in-source-archive"
+    }
+  ],
+  "cityModels": [
+    {
+      "id": "algiers-center",
+      "source": "batiments-3d-centre-alger.glb",
+      "name": "Algiers city-centre buildings",
+      "target": "game/models/cities/algiers-center.glb",
+      "bytes": 3641192,
+      "runtime": "catalogued-city-model; geospatial alignment required before auto-mount",
+      "license": "not-provided-in-source-archive"
+    },
+    {
+      "id": "bejaia-center",
+      "source": "batiments-3d-centre-bejaia.glb",
+      "name": "Bejaia city-centre buildings",
+      "target": "game/models/cities/bejaia-center.glb",
+      "bytes": 3120780,
+      "runtime": "catalogued-city-model; geospatial alignment required before auto-mount",
+      "license": "not-provided-in-source-archive"
+    },
+    {
+      "id": "constantine-center",
+      "source": "batiments-3d-centre-constantine.glb",
+      "name": "Constantine city-centre buildings",
+      "target": "game/models/cities/constantine-center.glb",
+      "bytes": 3321208,
+      "runtime": "catalogued-city-model; geospatial alignment required before auto-mount",
+      "license": "not-provided-in-source-archive"
+    },
+    {
+      "id": "oran-center",
+      "source": "batiments-3d-centre-oran.glb",
+      "name": "Oran city-centre buildings",
+      "target": "game/models/cities/oran-center.glb",
+      "bytes": 5339280,
+      "runtime": "catalogued-city-model; geospatial alignment required before auto-mount",
+      "license": "not-provided-in-source-archive"
+    }
+  ],
+  "annabaReference": {
+    "target": "assets/algerian-pack/cities/annaba-reference.glb",
+    "bytes": 10326632,
+    "runtime": "reference-only; not a full city model"
+  },
+  "rejected": [
+    {
+      "source": "algerian-ambulance__extracted/source/ALGERIAN AMBULANCE 4.glb",
+      "reason": "Truncated GLB; declared file length exceeds extracted data and bufferViews reference missing bytes."
+    },
+    {
+      "source": "toyota-bus-algerian (1)__extracted/source/TOYOTA BUS ALGERIAN .glb",
+      "reason": "Truncated GLB; declared file length exceeds extracted data."
+    },
+    {
+      "source": "van-hool-a500-algerian-bus__extracted/source/van hool a500 algerian .glb",
+      "reason": "Truncated GLB; declared file length exceeds extracted data."
+    },
+    {
+      "source": "annaba-terraprinter.com.glb",
+      "reason": "Reference-only asset: measured geometry bounds are approximately 0.2m × 0.01m × 0.2m, not a city map."
+    }
+  ],
+  "audioAssetsFound": 0,
+  "licensing": "The source archive contained no LICENSE, attribution, author, or commercial-use records. Verify rights and add credits before public commercial distribution."
+}
