@@ -68,6 +68,13 @@ if (!bundle.includes('globalThis.__natiruWorldVersion=1')) {
   bundle = replaceOnce(bundle, 'SI[K.id]:void 0', 'SI[K.city]??SI[K.id]:void 0', 'district city identity');
 }
 
+if (bundle.includes('globalThis.__natiruWorldVersion=1')) {
+  const routeStart = bundle.indexOf('const ntRoutes=');
+  const routeEnd = bundle.indexOf(';const ntMakeRoute=', routeStart);
+  if (routeStart < 0 || routeEnd < 0) throw new Error('Existing Natiru route block could not be refreshed.');
+  bundle = bundle.slice(0, routeStart) + 'const ntRoutes=' + JSON.stringify(routeCatalog.routes) + bundle.slice(routeEnd);
+}
+
 if (bundle.includes('TEKHYAT N11') || bundle.includes('تخياط N11')) throw new Error('Old game branding remains in the generated bundle.');
 if (!bundle.includes('globalThis.__natiruWorldVersion=1')) throw new Error('Natiru world integration marker missing after patching.');
 fs.writeFileSync(bundlePath, bundle);
