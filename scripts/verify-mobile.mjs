@@ -22,7 +22,7 @@ const checks = [
   ['device diagnostic report can be copied from the Android app', java.includes('copyDiagnosticsToClipboard') && java.includes('public void copyDiagnostics')],
   ['renderer callback is annotated for Android 8 and newer', java.includes('@androidx.annotation.RequiresApi(api = Build.VERSION_CODES.O)')],
   ['HTTP diagnostics callback is guarded for Android 6 and newer', java.includes('@androidx.annotation.RequiresApi(api = Build.VERSION_CODES.M)')],
-  ['WebGL 2 is created on the actual game canvas and reused by Three.js', bridge.includes("getElementById('view')") && bridge.includes('window.__tekhyatWebGL2Context = gl') && !bridge.includes("document.createElement('canvas')") && read('game/assets/index-BKADp_PW.js').includes('context:window.__tekhyatWebGL2Context??null')],
+  ['WebGL 2 preflight uses the real canvas and leaves context retrieval to Three.js', bridge.includes("getElementById('view')") && bridge.includes('window.__tekhyatWebGL2Context = gl') && !bridge.includes("document.createElement('canvas')") && !read('game/assets/index-BKADp_PW.js').includes('context:window.__tekhyatWebGL2Context??null') && read('game/assets/index-BKADp_PW.js').includes('this.renderer=new r3({canvas:e,antialias:')],
   ['WebGL 2 capability has a visible fallback message', bridge.includes("getElementById('view')") && bridge.includes('هذا الهاتف لا يوفّر WebGL 2')],
   ['mobile graphics Eco preset is bounded to DPR 1 and 256px shadows', read('game/assets/index-BKADp_PW.js').includes('eco:{dpr:1,lines:300') && read('game/assets/index-BKADp_PW.js').includes('shadow:256')],
   ['native app records uncaught exceptions for next launch', exists('mobile/android/app/src/main/java/dz/tekhyat/n11/TekhyatApplication.java') && java.includes('tekhyat-crash.txt')],
