@@ -39,7 +39,7 @@ const checks = [
   ['mobile bridge exposes Android exit handler', bridge.includes('TekhyatAndroid') && bridge.includes('exitApp')],
   ['native game URL activates the phone renderer profile and disables MSAA', java.includes('/assets/game/index.html?phone&aa=0')],
   ['mobile bridge defaults to eco graphics without overriding player preference', bridge.includes("localStorage.getItem('tekhyat.graphics') === null") && bridge.includes("localStorage.setItem('tekhyat.graphics', 'eco')")],
-  ['WebView renderer is protected from low-memory background kills', java.includes('setRendererPriorityPolicy(WebView.RENDERER_PRIORITY_IMPORTANT, true)')],
+  ['WebView renderer is protected from low-memory background kills', java.includes('setRendererPriorityPolicy(WebView.RENDERER_PRIORITY_BOUND, true)')],
   ['WebView renderer crashes are handled without silently killing the Activity', java.includes('onRenderProcessGone') && java.includes('detail.didCrash()')],
   ['existing offline activation code retained', java.includes('ESSS0122') && (activation.includes('ESSS0122') || configOnly)],
   ['Android build workflow present', exists('.github/workflows/android-build.yml')] ,
