@@ -3,45 +3,7 @@ import { Controls } from './controls.mjs';
 import { TouchArrows } from './touch-arrows.mjs';
 import { VehicleSystems } from './vehicle-systems.mjs';
 import { RoadSystems } from './road-systems.mjs';
-
-const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-
-async function waitForRuntime(timeoutMs = 90000) {
-  const started = performance.now();
-  while (performance.now() - started < timeoutMs) {
-    const api = window.__tekhyat;
-    const game = api?.game;
-    // A usable game API is authoritative; some builds do not expose api.ready.
-    if (game?.input && typeof game.input.read === 'function' && typeof game.step === 'function') {
-      const ready = api.ready;
-      if (ready === false) {
-        await sleep(80);
-        continue;
-      }
-      if (ready && typeof ready.then === 'function') {
-        const remaining = Math.max(1, timeoutMs - (performance.now() - started));
-        try {
-          await new Promise((resolve, reject) => {
-            const timer = setTimeout(() => reject(new Error('انتهت مهلة تهيئة محرك نطيرو')), remaining);
-            Promise.resolve(ready).then(
-              (value) => { clearTimeout(timer); resolve(value); },
-              (error) => { clearTimeout(timer); reject(error); }
-            );
-          });
-        } catch (error) {
-          if (window.__tekhyat?.game?.input?.read && typeof window.__tekhyat.game.step === 'function') {
-            console.warn('[نطيرو] runtime readiness promise rejected; usable game API detected', error);
-            return window.__tekhyat;
-          }
-          throw error;
-        }
-      }
-      return api;
-    }
-    await sleep(80);
-  }
-  throw new Error('انتهت مهلة انتظار محرك نطيرو');
-}
+import { waitForRuntime } from './runtime-readiness.mjs';
 
 async function loadRoadDefaults(route) {
   try {
@@ -149,6 +111,14 @@ boot().catch((error) => {
   details.textContent = error?.stack ? String(error.stack).slice(0, 1800) : 'تحقق من تقرير التشخيص في التطبيق لمعرفة الملف أو المورد الذي فشل.';
   details.style.cssText = 'display:block;margin-top:6px;opacity:.85;direction:ltr;text-align:left;font:11px/1.4 monospace';
   message.append(details);
+
+  const retry = document.createElement('button');
+  retry.type = 'button';
+  retry.textContent = 'إعادة المحاولة';
+  retry.style.cssText = 'display:block;margin-top:12px;padding:9px 14px;border:0;border-radius:8px;background:#fff;color:#541b1b;font:700 13px Arial,sans-serif;cursor:pointer';
+  retry.addEventListener('click', () => window.location.reload());
+  message.append(retry);
+
+  // Keep the failure visible until the player chooses to retry.
   document.body.append(message);
-  setTimeout(() => message.remove(), 10000);
 });
