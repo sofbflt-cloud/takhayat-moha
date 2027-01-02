@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { translateText } from '../../game/features/text-runtime.mjs';
+import { translateText, transliterateArabic } from '../../game/features/text-runtime.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const catalog = JSON.parse(fs.readFileSync(path.join(root, 'game/texts/ar.json'), 'utf8'));
@@ -46,7 +46,7 @@ test('text loader is placed after the game bundle and before the UI bootstrap', 
   const bundle = html.indexOf('./assets/index-BKADp_PW.js');
   const loader = html.indexOf('./features/text-loader.mjs');
   const bootstrap = html.indexOf('./features/boot.mjs');
-  assert.ok(loader >= 0 && bundle > loader && bootstrap > bundle);
+  assert.ok(bundle >= 0 && loader > bundle && bootstrap > loader);
 });
 
 
@@ -108,4 +108,42 @@ test('French catalog references each original source phrase', () => {
 test('new intro skip label replaces the obsolete skip prompt', () => {
   assert.ok(catalog.texts['تخطي المقدمة']);
   assert.ok(!Object.prototype.hasOwnProperty.call(catalog.texts, 'أي زر باش تفوت'));
+});
+
+
+test('every Arabic source phrase has a French value without Arabic-script leakage', () => {
+  const fr = JSON.parse(fs.readFileSync(path.join(root, 'game/texts/fr.json'), 'utf8'));
+  const arabicScript = /[\\u0600-\\u06FF\\u0750-\\u077F\\u08A0-\\u08FF]/;
+  for (const key of Object.keys(catalog.texts)) {
+    if (!arabicScript.test(key)) continue;
+    assert.ok(Object.prototype.hasOwnProperty.call(fr.texts, key), `missing French translation: ${key}`);
+    assert.doesNotMatch(fr.texts[key], arabicScript, `Arabic characters remain in French value: ${key}`);
+  }
+});
+
+test('French fallback localizes common dialogue and transliterates unknown Arabic labels', () => {
+  assert.equal(translateText('الصابلات! نحبسو على كريمة؟', {}, 'fr'), 'Les Sablettes ! On s’arrête prendre une glace ?');
+  assert.equal(translateText('باب الزوار', {}, 'fr'), 'Bab Ezzouar');
+  assert.doesNotMatch(transliterateArabic('عين طاية'), /[\\u0600-\\u06FF]/);
+  assert.doesNotMatch(translateText('عين طاية', {}, 'fr'), /[\\u0600-\\u06FF]/);
+  assert.equal(translateText('  عين طاية  ', {}, 'fr'), '  ' + transliterateArabic('عين طاية') + '  ');
+});
+
+test('language and optional touch controls are configured from the original Settings panel', () => {
+  const language = fs.readFileSync(path.join(root, 'game/features/language.mjs'), 'utf8');
+  const arrows = fs.readFileSync(path.join(root, 'game/features/touch-arrows.mjs'), 'utf8');
+  const mobileCss = fs.readFileSync(path.join(root, 'game/features/mobile-controls.css'), 'utf8');
+  assert.ok(language.includes('tekh-language-setting'));
+  assert.ok(language.includes('tekh-arrows-setting'));
+  assert.ok(language.includes('tekh-wheel-setting'));
+  assert.ok(!language.includes('n11-language-toggle'));
+  assert.ok(arrows.includes('setEnabled(enabled)'));
+  assert.ok(mobileCss.includes('data-steering-wheel="0"'));
+});
+
+test('text catalog startup runs asynchronously after the main game bundle', () => {
+  const html = fs.readFileSync(path.join(root, 'game/index.html'), 'utf8');
+  const loader = fs.readFileSync(path.join(root, 'game/features/text-loader.mjs'), 'utf8');
+  assert.ok(html.indexOf('./assets/index-BKADp_PW.js') < html.indexOf('./features/text-loader.mjs'));
+  assert.ok(!loader.includes('await loadCatalog') || loader.includes('const textCatalogReady = (async () =>'));
 });
