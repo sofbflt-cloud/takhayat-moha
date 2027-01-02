@@ -116,6 +116,59 @@ jobs:
                       "file_list": files
                   })
 
+          nested_archives = []
+          processed_archives = set()
+          nested_bytes = 0
+          for depth in range(6):
+              candidates = [p for p in sorted(extract.rglob("*.zip")) if str(p.resolve()) not in processed_archives]
+              if not candidates:
+                  break
+              for nested in candidates:
+                  processed_archives.add(str(nested.resolve()))
+                  try:
+                      with zipfile.ZipFile(nested) as z:
+                          bad = z.testzip()
+                          if bad:
+                              raise RuntimeError(f"CRC failure at {bad}")
+                          members = [x for x in z.infolist() if not x.is_dir()]
+                          expanded = sum(x.file_size for x in members)
+                          nested_bytes += expanded
+                          if nested_bytes > 5 * 1024 * 1024 * 1024:
+                              raise RuntimeError("Nested archives exceed the 5 GiB extraction safety limit")
+                          target = nested.parent / (nested.stem + "__extracted")
+                          count = 0
+                          for info in members:
+                              rel = PurePosixPath(info.filename)
+                              mode = (info.external_attr >> 16) & 0xFFFF
+                              import stat
+                              if rel.is_absolute() or ".." in rel.parts or (info.flag_bits & 1) or stat.S_ISLNK(mode):
+                                  raise RuntimeError(f"Unsafe/encrypted zip member: {info.filename}")
+                              out = target.joinpath(*rel.parts)
+                              out.parent.mkdir(parents=True, exist_ok=True)
+                              with z.open(info) as src, out.open("wb") as dst:
+                                  import shutil
+                                  shutil.copyfileobj(src, dst)
+                              count += 1
+                          nested_archives.append({
+                              "path": nested.relative_to(extract).as_posix(),
+                              "files": count,
+                              "uncompressed_bytes": expanded,
+                              "extract_folder": target.relative_to(extract).as_posix(),
+                              "depth": depth + 1,
+                              "status": "extracted"
+                          })
+                  except Exception as e:
+                      nested_archives.append({
+                          "path": nested.relative_to(extract).as_posix(),
+                          "status": "not_extracted",
+                          "error": str(e)[:300]
+                      })
+
+          report["nested_archives"] = nested_archives
+          print("=== NESTED ZIP PACKAGES ===")
+          for package in nested_archives:
+              print(json.dumps(package, ensure_ascii=False))
+
           for path in sorted(extract.rglob("*")):
               if not path.is_file():
                   continue
@@ -144,7 +197,7 @@ jobs:
                       except Exception as e:
                           entry["json_error"] = str(e)[:200]
                   report["assets"].append(entry)
-              elif name_pattern.search(rel):
+              elif ext != ".zip" and name_pattern.search(rel):
                   report["assets"].append({"kind": "named_file", "path": rel, "bytes": path.stat().st_size, "ext": ext})
 
           report["totals"] = {
@@ -154,6 +207,8 @@ jobs:
               "3d_models": sum(x["kind"] == "3d_model" for x in report["assets"]),
               "audio_files": sum(x["kind"] == "audio" for x in report["assets"]),
               "map_or_data_files": sum(x["kind"] == "map_or_data" for x in report["assets"]),
+              "nested_zip_packages": len(report["nested_archives"]),
+              "nested_uncompressed_bytes": nested_bytes,
           }
           (root / "asset-inventory.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
           print("=== RELEASE INVENTORY SUMMARY ===")
