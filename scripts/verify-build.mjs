@@ -23,12 +23,13 @@ const syntaxCheck = spawnSync(process.execPath, ['--check', '--input-type=module
 });
 if (syntaxCheck.error || syntaxCheck.status !== 0) {
   const parserOutput = syntaxCheck.error?.message || syntaxCheck.stderr || syntaxCheck.stdout || 'Unknown parser failure';
-  const parserMessage = parserOutput.match(/SyntaxError: ([^\\r\\n]+)/)?.[1] || parserOutput.slice(0, 500);
-  const parserLine = parserOutput.match(/\\[stdin\\]:(\\d+)/)?.[1];
-  const caretLine = parserOutput.split(/\\r?\\n/).find((line) => /^\\s*\\^/.test(line));
+  const parserMessage = parserOutput.match(/SyntaxError: ([^\r\n]+)/)?.[1] || parserOutput.slice(0, 500);
+  const parserLine = parserOutput.match(/\[stdin\]:(\d+)/)?.[1];
+  const caretLine = parserOutput.split(/\r?\n/).find((line) => /^\s*\^/.test(line));
   const parserColumn = caretLine ? caretLine.indexOf('^') + 1 : null;
   const location = parserLine ? `line ${parserLine}${parserColumn ? `, column ${parserColumn}` : ''}` : '';
   throw new Error(`Game bundle has invalid JavaScript module syntax${location ? ` at ${location}` : ''}: ${parserMessage}`);
+
 }
 console.log(`PASS game bundle parses as an ES module (${bundleName})`);
 
