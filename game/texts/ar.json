@@ -6,9 +6,14 @@
     "game/assets/index-BKADp_PW.js",
     "game/features/ui.mjs",
     "game/features/boot.mjs",
+    "game/features/controls.mjs",
     "game/features/road-systems.mjs",
     "game/features/vehicle-systems.mjs",
-    "game/index.html"
+    "game/index.html",
+    "game/map/algiers.json",
+    "game/map/oran.json",
+    "game/models/cars/manifest.json",
+    "game/models/traffic/manifest.json"
   ],
   "texts": {
     ", ArnaudGaidon,": ", ArnaudGaidon,",
@@ -307,12 +312,634 @@
     "مركز القيادة والإعدادات": "مركز القيادة والإعدادات",
     "محرر الواجهة": "محرر الواجهة",
     "إغلاق الإعدادات": "إغلاق الإعدادات",
-    "تحفظ التغييرات تلقائياً على هذا الجهاز": "تحفظ التغييرات تلقائياً على هذا الجهاز"
+    "تحفظ التغييرات تلقائياً على هذا الجهاز": "تحفظ التغييرات تلقائياً على هذا الجهاز",
+    "الحميز": "الحميز",
+    "El Hamiz": "El Hamiz",
+    "برج الكيفان": "برج الكيفان",
+    "Bordj El Kiffan": "Bordj El Kiffan",
+    "بئر مراد رايس": "بئر مراد رايس",
+    "Bir Mourad Raïs": "Bir Mourad Raïs",
+    "الأبيار": "الأبيار",
+    "El Biar": "El Biar",
+    "باب الزوار": "باب الزوار",
+    "Bab Ezzouar": "Bab Ezzouar",
+    "بني مسوس": "بني مسوس",
+    "Beni Messous": "Beni Messous",
+    "الشراقة": "الشراقة",
+    "Chéraga": "Chéraga",
+    "دالي إبراهيم": "دالي إبراهيم",
+    "Dely Brahim": "Dely Brahim",
+    "درارية": "درارية",
+    "Draria": "Draria",
+    "السحاولة": "السحاولة",
+    "Saoula": "Saoula",
+    "بئر خادم": "بئر خادم",
+    "Birkhadem": "Birkhadem",
+    "القبة": "القبة",
+    "Kouba": "Kouba",
+    "عين النعجة": "عين النعجة",
+    "Ain Naadja": "Ain Naadja",
+    "الحراش": "الحراش",
+    "El Harrach": "El Harrach",
+    "بوروبة": "بوروبة",
+    "Bourouba": "Bourouba",
+    "باش جراح": "باش جراح",
+    "Bachdjarrah": "Bachdjarrah",
+    "بولوغين": "بولوغين",
+    "Bologhine": "Bologhine",
+    "باب الوادي": "باب الوادي",
+    "Bab El Oued": "Bab El Oued",
+    "الجزائر": "الجزائر",
+    "Alger": "Alger",
+    "سبالة": "سبالة",
+    "Sebala": "Sebala",
+    "تيقصراين": "تيقصراين",
+    "Tixeraïne": "Tixeraïne",
+    "حسين داي": "حسين داي",
+    "Hussein Dey": "Hussein Dey",
+    "رويبة": "رويبة",
+    "Rouïba": "Rouïba",
+    "أولاد هداج": "أولاد هداج",
+    "Ouled Haddadj": "Ouled Haddadj",
+    "أولاد شباشب": "أولاد شباشب",
+    "Ouled Chebacheb": "Ouled Chebacheb",
+    "سباعات": "سباعات",
+    "Sbaat": "Sbaat",
+    "حمادي": "حمادي",
+    "Hammedi": "Hammedi",
+    "هراوة": "هراوة",
+    "H'raoua": "H'raoua",
+    "عين طاية": "عين طاية",
+    "Aïn Taya": "Aïn Taya",
+    "المرسى": "المرسى",
+    "El Marsa": "El Marsa",
+    "برج البحري": "برج البحري",
+    "Bordj El Bahri": "Bordj El Bahri",
+    "درقانة": "درقانة",
+    "Dergana": "Dergana",
+    "تامنفوست": "تامنفوست",
+    "Tamentfoust": "Tamentfoust",
+    "بن مراد": "بن مراد",
+    "Ben Mred": "Ben Mred",
+    "العاشور": "العاشور",
+    "El Achour": "El Achour",
+    "قادوس": "قادوس",
+    "Kadous": "Kadous",
+    "زغارة": "زغارة",
+    "Zghara": "Zghara",
+    "رایس حمیدو": "رایس حمیدو",
+    "Raïs Hamidou": "Raïs Hamidou",
+    "الحمامات": "الحمامات",
+    "Hammamet": "Hammamet",
+    "المريجة": "المريجة",
+    "Meridja": "Meridja",
+    "وادي السمار": "وادي السمار",
+    "Oued Smar": "Oued Smar",
+    "المكان الجميل": "المكان الجميل",
+    "Beaulieu": "Beaulieu",
+    "الباخرة المحطمة": "الباخرة المحطمة",
+    "Bateau Cassé": "Bateau Cassé",
+    "حي إسطنبول": "حي إسطنبول",
+    "Stambul": "Stambul",
+    "الضفة الخضراء": "الضفة الخضراء",
+    "La Verte Rive": "La Verte Rive",
+    "بن عكنون": "بن عكنون",
+    "Ben Aknoun": "Ben Aknoun",
+    "حيدرة": "حيدرة",
+    "Hydra": "Hydra",
+    "حي كوريفة": "حي كوريفة",
+    "Haï Kourifa": "Haï Kourifa",
+    "بومعطي": "بومعطي",
+    "Boumati": "Boumati",
+    "القرية سيلاست": "القرية سيلاست",
+    "Village Céleste": "Village Céleste",
+    "قرية ماريا": "قرية ماريا",
+    "Village Marie": "Village Marie",
+    "سيدي حسن": "سيدي حسن",
+    "Sidi Hassen": "Sidi Hassen",
+    "موحوس": "موحوس",
+    "Mouhous": "Mouhous",
+    "بن زرقة": "بن زرقة",
+    "Benzerga": "Benzerga",
+    "بن زرقة اثنان": "بن زرقة اثنان",
+    "Benzerga Ii": "Benzerga Ii",
+    "راسوطة": "راسوطة",
+    "Rassauta": "Rassauta",
+    "حي بن رضوان": "حي بن رضوان",
+    "Cité Ben Redouan": "Cité Ben Redouan",
+    "سواشات": "سواشات",
+    "Souachette": "Souachette",
+    "مقهى شرڨي": "مقهى شرڨي",
+    "Café Chergui": "Café Chergui",
+    "ديار الغرب": "ديار الغرب",
+    "Diyar El Gherb": "Diyar El Gherb",
+    "ديار الغرب 2": "ديار الغرب 2",
+    "Diar El Gharb 2": "Diar El Gharb 2",
+    "البريدية": "البريدية",
+    "La plana": "La plana",
+    "عدة": "عدة",
+    "Adda": "Adda",
+    "بن شوبان": "بن شوبان",
+    "Ben Choubane": "Ben Choubane",
+    "سواسي": "سواسي",
+    "Souaci": "Souaci",
+    "حوش رويبة": "حوش رويبة",
+    "Haouch Rouiba": "Haouch Rouiba",
+    "حي النصر": "حي النصر",
+    "Cité Ennasr": "Cité Ennasr",
+    "الجزائر الوسطى": "الجزائر الوسطى",
+    "Alger-Centre": "Alger-Centre",
+    "سيدي محمد": "سيدي محمد",
+    "Sidi M'Hamed": "Sidi M'Hamed",
+    "وادي قريش": "وادي قريش",
+    "Oued Koriche": "Oued Koriche",
+    "جسر قسنطينة": "جسر قسنطينة",
+    "Gué de Constantine": "Gué de Constantine",
+    "Cité Djenane El Kares ex Saint Yves": "Cité Djenane El Kares ex Saint Yves",
+    "Cité Djenane El Kares Ex Saint Yves": "Cité Djenane El Kares Ex Saint Yves",
+    "الصنوبر البحري": "الصنوبر البحري",
+    "Pins Maritimes": "Pins Maritimes",
+    "تماريس": "تماريس",
+    "Tamaris": "Tamaris",
+    "ليدو": "ليدو",
+    "Lido": "Lido",
+    "وادي الرمان": "وادي الرمان",
+    "Oued Roumane": "Oued Roumane",
+    "بابا حسن": "بابا حسن",
+    "Baba Hassen": "Baba Hassen",
+    "عين الله": "عين الله",
+    "Aïn Allah": "Aïn Allah",
+    "البساتين": "البساتين",
+    "Les Vergers": "Les Vergers",
+    "سعيد حمدين": "سعيد حمدين",
+    "Said Hamdine": "Said Hamdine",
+    "المنظر الجميل": "المنظر الجميل",
+    "Jolie Vue": "Jolie Vue",
+    "أولاد الشيخ": "أولاد الشيخ",
+    "Ouled Chikh": "Ouled Chikh",
+    "قوادرية": "قوادرية",
+    "Kouadria": "Kouadria",
+    "ولاد بلهادي": "ولاد بلهادي",
+    "Ouled Belhadi": "Ouled Belhadi",
+    "سيدي يحيى": "سيدي يحيى",
+    "Sidi Yahia": "Sidi Yahia",
+    "بارادو": "بارادو",
+    "Paradou": "Paradou",
+    "حوش نجمة": "حوش نجمة",
+    "Haouch Nadjma": "Haouch Nadjma",
+    "الدار البيضاء": "الدار البيضاء",
+    "Dar El Beida": "Dar El Beida",
+    "أيمار أحمد": "أيمار أحمد",
+    "Aimar Ahmed": "Aimar Ahmed",
+    "حي تكارلي عبد الغني": "حي تكارلي عبد الغني",
+    "Lotissement Takarli Abdelghani": "Lotissement Takarli Abdelghani",
+    "برانيس": "برانيس",
+    "Baranès": "Baranès",
+    "شوفالي": "شوفالي",
+    "Chevalley": "Chevalley",
+    "كارنو": "كارنو",
+    "Carnot": "Carnot",
+    "السكالة": "السكالة",
+    "Scala": "Scala",
+    "فنتان": "فنتان",
+    "La Fantan": "La Fantan",
+    "المرادية": "المرادية",
+    "El Mouradia": "El Mouradia",
+    "بلوزداد": "بلوزداد",
+    "Belouizdad": "Belouizdad",
+    "المدنية": "المدنية",
+    "El Madania": "El Madania",
+    "3 ساعات": "3 ساعات",
+    "Les Trois Horloges": "Les Trois Horloges",
+    "قيدي": "قيدي",
+    "Kaidi": "Kaidi",
+    "حسان بادي": "حسان بادي",
+    "Hassan Badi": "Hassan Badi",
+    "الديار الخمس": "الديار الخمس",
+    "Cinq Maisons": "Cinq Maisons",
+    "الأغا": "الأغا",
+    "Agha": "Agha",
+    "عين مالحة": "عين مالحة",
+    "Aïn Malha": "Aïn Malha",
+    "القبة القديمة": "القبة القديمة",
+    "Vieux Kouba": "Vieux Kouba",
+    "عين الكحلة": "عين الكحلة",
+    "Ain Kahla": "Ain Kahla",
+    "بوتارن طاهر": "بوتارن طاهر",
+    "boutaren taher": "boutaren taher",
+    "أولاد فايت": "أولاد فايت",
+    "Ouled Fayet": "Ouled Fayet",
+    "حي البدر": "حي البدر",
+    "Hai El Badr": "Hai El Badr",
+    "بوزريعة": "بوزريعة",
+    "Bouzaréah": "Bouzaréah",
+    "بوفريزي": "بوفريزي",
+    "Beau Fraisier": "Beau Fraisier",
+    "مناخ فرنسا": "مناخ فرنسا",
+    "Air de France": "Air de France",
+    "جنان المالك": "جنان المالك",
+    "Djenane El Malik": "Djenane El Malik",
+    "القصبة": "القصبة",
+    "Casbah": "Casbah",
+    "مسكن حيدرة السغيرة": "مسكن حيدرة السغيرة",
+    "Résidence Petit Hydra": "Résidence Petit Hydra",
+    "إقامة لطيفة": "إقامة لطيفة",
+    "Beau Séjour": "Beau Séjour",
+    "حي 762 مسكن": "حي 762 مسكن",
+    "Cité 762 Logements": "Cité 762 Logements",
+    "حي زرهوني مختار": "حي زرهوني مختار",
+    "Cité Zerhouni Mokhtar": "Cité Zerhouni Mokhtar",
+    "حي سي سماعيل": "حي سي سماعيل",
+    "Cité Si Smail": "Cité Si Smail",
+    "المحمدية": "المحمدية",
+    "Mohammadia": "Mohammadia",
+    "المغارية": "المغارية",
+    "El Magharia": "El Magharia",
+    "حي آل عمران 2": "حي آل عمران 2",
+    "City Ali Amran 2": "City Ali Amran 2",
+    "حي جمارك الجديد": "حي جمارك الجديد",
+    "Cité Douanière": "Cité Douanière",
+    "سيدي يوسف": "سيدي يوسف",
+    "Sidi Youcef": "Sidi Youcef",
+    "حي 384 مسكن": "حي 384 مسكن",
+    "Cité 384 Logements": "Cité 384 Logements",
+    "حي دوزي 4": "حي دوزي 4",
+    "Cité Douzi 04": "Cité Douzi 04",
+    "حي برج البحري فيضي": "حي برج البحري فيضي",
+    "Lpp Bordj el Bahri Faizi": "Lpp Bordj el Bahri Faizi",
+    "وادي حيدرة": "وادي حيدرة",
+    "Val d'Hydra": "Val d'Hydra",
+    "زونكة": "زونكة",
+    "Zonka": "Zonka",
+    "سيدي مبارك": "سيدي مبارك",
+    "Sidi M'barek": "Sidi M'barek",
+    "حي المؤسسة التعزيز الإسكان الأسرة": "حي المؤسسة التعزيز الإسكان الأسرة",
+    "Cité Eplf": "Cité Eplf",
+    "حي الصومام": "حي الصومام",
+    "Cité Soummam": "Cité Soummam",
+    "حي 420 مسكن": "حي 420 مسكن",
+    "Cité 420 logements": "Cité 420 logements",
+    "600/1100 lpp": "600/1100 lpp",
+    "600/1100 Lpp": "600/1100 Lpp",
+    "حي 48/84/192/346": "حي 48/84/192/346",
+    "48/84/192/346 Logts": "48/84/192/346 Logts",
+    "حي 200 مسكن": "حي 200 مسكن",
+    "Cité 200 Logements": "Cité 200 Logements",
+    "882/1100 logts": "882/1100 logts",
+    "882/1100 Logts": "882/1100 Logts",
+    "عين سلطان": "عين سلطان",
+    "Ain Soltane": "Ain Soltane",
+    "حي 252 مسكن - الدفاع": "حي 252 مسكن - الدفاع",
+    "252 logts la défense": "252 logts la défense",
+    "حي مورياس": "حي مورياس",
+    "Cité Mauries": "Cité Mauries",
+    "برايدية": "برايدية",
+    "Braïdia": "Braïdia",
+    "أولاد معمر": "أولاد معمر",
+    "Ouled Maamar": "Ouled Maamar",
+    "حي 150 مسكن": "حي 150 مسكن",
+    "Cité 150 logements": "Cité 150 logements",
+    "الهضبة": "الهضبة",
+    "Plateau": "Plateau",
+    "حي سونلغاز": "حي سونلغاز",
+    "Cité sonelgaz": "Cité sonelgaz",
+    "Cité Bois des Pins": "Cité Bois des Pins",
+    "أرتزانة": "أرتزانة",
+    "Artisana": "Artisana",
+    "Tigzirt appartement": "Tigzirt appartement",
+    "حي 250 مسكن": "حي 250 مسكن",
+    "Cité 250 logements": "Cité 250 logements",
+    "حي الافاق": "حي الافاق",
+    "Cité El Afak": "Cité El Afak",
+    "حي 617 مسكن": "حي 617 مسكن",
+    "Cité 617 Logements": "Cité 617 Logements",
+    "les orangers": "les orangers",
+    "Les Orangers": "Les Orangers",
+    "Safsafa": "Safsafa",
+    "حي 20 أوت 1955": "حي 20 أوت 1955",
+    "Cité 20 Aout 1955": "Cité 20 Aout 1955",
+    "حي 450 مسكن العربي عبد سلام": "حي 450 مسكن العربي عبد سلام",
+    "Cité 450 logements arbi abdeslam": "Cité 450 logements arbi abdeslam",
+    "ديار الجماعة": "ديار الجماعة",
+    "Diar Djemâa": "Diar Djemâa",
+    "حي الشهيد سواعدية خالد": "حي الشهيد سواعدية خالد",
+    "Cité Souaadia Khaled": "Cité Souaadia Khaled",
+    "حي مكودي أحمد": "حي مكودي أحمد",
+    "City Moukoudi Ahmed": "City Moukoudi Ahmed",
+    "حي ديار العافية بوروبة": "حي ديار العافية بوروبة",
+    "Cité Diar El Afia Bourouba": "Cité Diar El Afia Bourouba",
+    "حي المحجر": "حي المحجر",
+    "Hai El Mahdjer": "Hai El Mahdjer",
+    "بوسماحة": "بوسماحة",
+    "Bousmaha": "Bousmaha",
+    "حي الابتسامة": "حي الابتسامة",
+    "Cité Al Ibtissama": "Cité Al Ibtissama",
+    "سوايح": "سوايح",
+    "Swayah": "Swayah",
+    "ديار العافية": "ديار العافية",
+    "Diar El Afia": "Diar El Afia",
+    "ديار العافية الفوقانية": "ديار العافية الفوقانية",
+    "Diar El Afia Pavillonnaire": "Diar El Afia Pavillonnaire",
+    "حي مختاري": "حي مختاري",
+    "Cité Moukhtari": "Cité Moukhtari",
+    "حي إسماعيل يفصح 2068 مسكن": "حي إسماعيل يفصح 2068 مسكن",
+    "Cité Smail Yefsah 2068 lgts": "Cité Smail Yefsah 2068 lgts",
+    "حي 324 مسكن": "حي 324 مسكن",
+    "Cité 324 lgts": "Cité 324 lgts",
+    "الرستمية": "الرستمية",
+    "Rostomia": "Rostomia",
+    "2400 عدل بابا حسن": "2400 عدل بابا حسن",
+    "Aadl Baba Hassen 2400": "Aadl Baba Hassen 2400",
+    "Vieux Ain Naadja": "Vieux Ain Naadja",
+    "مسکن 144": "مسکن 144",
+    "144 Logements": "144 Logements",
+    "الإدريسي": "الإدريسي",
+    "El Idrissi": "El Idrissi",
+    "روبر": "روبر",
+    "Rouber": "Rouber",
+    "La Bruyère": "La Bruyère",
+    "Les Angels": "Les Angels",
+    "حي بن زرڤة": "حي بن زرڤة",
+    "Cité Ben Zarga": "Cité Ben Zarga",
+    "Cité Boualem Mokadem": "Cité Boualem Mokadem",
+    "Cité 252 log": "Cité 252 log",
+    "Cité 252 Log": "Cité 252 Log",
+    "سيدي أل كبير": "سيدي أل كبير",
+    "Sidi El Kebir": "Sidi El Kebir",
+    "القزدري": "القزدري",
+    "Kasdari": "Kasdari",
+    "پلاتو": "پلاتو",
+    "جنان سفاري": "جنان سفاري",
+    "Djenan Sefari": "Djenan Sefari",
+    "تيقصراين القديمة": "تيقصراين القديمة",
+    "Vieille Tixéraine": "Vieille Tixéraine",
+    "حفار": "حفار",
+    "Haffar": "Haffar",
+    "Ouled El Aid": "Ouled El Aid",
+    "Résidence lilique": "Résidence lilique",
+    "سوسطارة": "سوسطارة",
+    "Soustara": "Soustara",
+    "Résidence Palmira": "Résidence Palmira",
+    "ساحة الشهداء": "ساحة الشهداء",
+    "Place des Martyrs": "Place des Martyrs",
+    "باب جديد/ القصبة العليا": "باب جديد/ القصبة العليا",
+    "Bab Jdid/ La Haute Casbah": "Bab Jdid/ La Haute Casbah",
+    "الكتّاني": "الكتّاني",
+    "El Kettani": "El Kettani",
+    "سركوف": "سركوف",
+    "Serkouf": "Serkouf",
+    "ميموني حمّود": "ميموني حمّود",
+    "Mimouni Hammoud": "Mimouni Hammoud",
+    "باب عزون": "باب عزون",
+    "Bab Azzoun": "Bab Azzoun",
+    "الأمير عبد القادر": "الأمير عبد القادر",
+    "Èmir Abdelkader": "Èmir Abdelkader",
+    "علي بومنجل": "علي بومنجل",
+    "Ali Boumendjel": "Ali Boumendjel",
+    "القصبة السفلى": "القصبة السفلى",
+    "La Basse Casbah": "La Basse Casbah",
+    "سيدي عبد الرحمان": "سيدي عبد الرحمان",
+    "Sidi Abderrahmane": "Sidi Abderrahmane",
+    "القلب المقدس": "القلب المقدس",
+    "Sacré Cœur": "Sacré Cœur",
+    "ديدوش مراد": "ديدوش مراد",
+    "Didouche Mourad": "Didouche Mourad",
+    "البريد المركزي": "البريد المركزي",
+    "La Grande Poste": "La Grande Poste",
+    "ساحة أودان": "ساحة أودان",
+    "Place Audin": "Place Audin",
+    "ميسونيي": "ميسونيي",
+    "Meissonier": "Meissonier",
+    "حسيبة بن بوعلي": "حسيبة بن بوعلي",
+    "Hassiba Ben Bouali": "Hassiba Ben Bouali",
+    "علي ملاح": "علي ملاح",
+    "Ali Mellah": "Ali Mellah",
+    "ساحة أول ماي": "ساحة أول ماي",
+    "Place 1er Mai": "Place 1er Mai",
+    "تيلملي": "تيلملي",
+    "Télemly": "Télemly",
+    "بلكور": "بلكور",
+    "Belcourt": "Belcourt",
+    "العناصر": "العناصر",
+    "Ennaseurs": "Ennaseurs",
+    "قاريدي": "قاريدي",
+    "Garidi": "Garidi",
+    "الحامة": "الحامة",
+    "Hamma": "Hamma",
+    "عيسات إدير": "عيسات إدير",
+    "Aissat Idir": "Aissat Idir",
+    "Golf": "Golf",
+    "خروبة": "خروبة",
+    "Caroubier": "Caroubier",
+    "لاكوت": "لاكوت",
+    "La côte": "La côte",
+    "طرابلس": "طرابلس",
+    "Tripoli": "Tripoli",
+    "Oued Tarfa واد الطرفة": "Oued Tarfa واد الطرفة",
+    "Oued Tarfa": "Oued Tarfa",
+    "اقامة بدر": "اقامة بدر",
+    "Résidence Badr": "Résidence Badr",
+    "Cité Chevallier": "Cité Chevallier",
+    "cité mouloudien": "cité mouloudien",
+    "Cité Mouloudien": "Cité Mouloudien",
+    "مسرغين": "مسرغين",
+    "Misserghin": "Misserghin",
+    "حي بن عربة": "حي بن عربة",
+    "Haï Ben Arba": "Haï Ben Arba",
+    "حاسي بوعمامة": "حاسي بوعمامة",
+    "Hassi Bouamama": "Hassi Bouamama",
+    "عين البيضاء": "عين البيضاء",
+    "Aïn Beida": "Aïn Beida",
+    "حي الرائد شريف يحيى": "حي الرائد شريف يحيى",
+    "Cité Commandant Chérif Yahia": "Cité Commandant Chérif Yahia",
+    "حي مرحبا": "حي مرحبا",
+    "Cité Marhaba": "Cité Marhaba",
+    "حي سي رضوان": "حي سي رضوان",
+    "Cité Si Redouane": "Cité Si Redouane",
+    "السانية": "السانية",
+    "Es-Senia": "Es-Senia",
+    "حي اللوز": "حي اللوز",
+    "Cité Les Amandiers": "Cité Les Amandiers",
+    "Cité El Badr": "Cité El Badr",
+    "يغمراسن": "يغمراسن",
+    "Yaghmoracen": "Yaghmoracen",
+    "حي السعادة": "حي السعادة",
+    "Cité Essaada": "Cité Essaada",
+    "حي رأس العين": "حي رأس العين",
+    "Cité Ras El Ain": "Cité Ras El Ain",
+    "مارافال": "مارافال",
+    "Maraval": "Maraval",
+    "حي النخيل": "حي النخيل",
+    "Cité Les Palmiers": "Cité Les Palmiers",
+    "حي السلام": "حي السلام",
+    "Cité Essalem": "Cité Essalem",
+    "حي الغوالم": "حي الغوالم",
+    "Cité El Ghoualem": "Cité El Ghoualem",
+    "حي أوسامة": "حي أوسامة",
+    "Cité Oussama": "Cité Oussama",
+    "حي مقراني": "حي مقراني",
+    "Cité El Mokrani": "Cité El Mokrani",
+    "حي الحمري": "حي الحمري",
+    "Cité El Hamri": "Cité El Hamri",
+    "حي الصنوبر": "حي الصنوبر",
+    "Cité Essnouber": "Cité Essnouber",
+    "المدينة الجديدة": "المدينة الجديدة",
+    "El Medina El Djadida": "El Medina El Djadida",
+    "حي سيدي البشير": "حي سيدي البشير",
+    "Cité Sidi El Bachir": "Cité Sidi El Bachir",
+    "حي المنور": "حي المنور",
+    "Cité M'Naouer": "Cité M'Naouer",
+    "حي الخلدية": "حي الخلدية",
+    "Cité El Khaldia": "Cité El Khaldia",
+    "حي المقري": "حي المقري",
+    "Cité Makari": "Cité Makari",
+    "Placette Saint Hugene": "Placette Saint Hugene",
+    "الكرمة": "الكرمة",
+    "El Kerma": "El Kerma",
+    "Brarik": "Brarik",
+    "حاسي لبيوض": "حاسي لبيوض",
+    "Hassi Labiod": "Hassi Labiod",
+    "نجمة": "نجمة",
+    "Nedjma": "Nedjma",
+    "بوعمامة": "بوعمامة",
+    "Bouamama": "Bouamama",
+    "Villa Abed Tlamsani": "Villa Abed Tlamsani",
+    "البرية": "البرية",
+    "El Braya": "El Braya",
+    "سيدي الشحمي": "سيدي الشحمي",
+    "Sidi Chami": "Sidi Chami",
+    "حي الضاية": "حي الضاية",
+    "Cité Dhaya": "Cité Dhaya",
+    "حي الشهداء": "حي الشهداء",
+    "Cité Chouhada": "Cité Chouhada",
+    "حي زيتون": "حي زيتون",
+    "Cité Zitoune": "Cité Zitoune",
+    "حي فلاوسن": "حي فلاوسن",
+    "Cité Fellaoucene": "Cité Fellaoucene",
+    "حي جمال الدين": "حي جمال الدين",
+    "Cité Djamel Eddine": "Cité Djamel Eddine",
+    "حي إل بي بي أش إر 1": "حي إل بي بي أش إر 1",
+    "Cité 2100 Logements LPP - HR1": "Cité 2100 Logements LPP - HR1",
+    "Emir Abdelkader": "Emir Abdelkader",
+    "حي 104 مسكن": "حي 104 مسكن",
+    "Cité des 104 logements": "Cité des 104 logements",
+    "حي 64 مسكن": "حي 64 مسكن",
+    "Cité des 64 logements": "Cité des 64 logements",
+    "حي 500 مسكن": "حي 500 مسكن",
+    "Cité 500 logements": "Cité 500 logements",
+    "دوار سيدي معروف": "دوار سيدي معروف",
+    "Douar Sidi Maârouf": "Douar Sidi Maârouf",
+    "حي 344 مسكن": "حي 344 مسكن",
+    "Cité 344 logements": "Cité 344 logements",
+    "سيدي معروف": "سيدي معروف",
+    "Sidi Maârouf": "Sidi Maârouf",
+    "حي الصباح": "حي الصباح",
+    "Cité Essabah": "Cité Essabah",
+    "حي 364 مسكن": "حي 364 مسكن",
+    "Cité des 364 Logements": "Cité des 364 Logements",
+    "حي 105 مسكن": "حي 105 مسكن",
+    "Cité 105 logements": "Cité 105 logements",
+    "حي 152 مسكن إقامة قاسمي": "حي 152 مسكن إقامة قاسمي",
+    "Résidence Kasmi": "Résidence Kasmi",
+    "حي 117 مسكن": "حي 117 مسكن",
+    "Cité 117 Logements": "Cité 117 Logements",
+    "Cité des Martyrs": "Cité des Martyrs",
+    "حي 172 مسكن": "حي 172 مسكن",
+    "Cité 172 logements": "Cité 172 logements",
+    "حي بابيح": "حي بابيح",
+    "Cité Babih": "Cité Babih",
+    "حي الياسمين": "حي الياسمين",
+    "Hai El Yasmine": "Hai El Yasmine",
+    "اقامة الافراح 84 مسكن": "اقامة الافراح 84 مسكن",
+    "Résidence Afrah": "Résidence Afrah",
+    "Place Zeddour": "Place Zeddour",
+    "وهران": "وهران",
+    "Oran": "Oran",
+    "سيدي الهواري": "سيدي الهواري",
+    "Sidi El Houari": "Sidi El Houari",
+    "ساحة بوتيه حسني يقول رباح": "ساحة بوتيه حسني يقول رباح",
+    "Place Boutiah Hasni dit Rabah": "Place Boutiah Hasni dit Rabah",
+    "ساحة الجمهورية": "ساحة الجمهورية",
+    "Place de la république": "Place de la république",
+    "ساحة المقراني": "ساحة المقراني",
+    "Place Mokrani": "Place Mokrani",
+    "حي الأمير": "حي الأمير",
+    "Cité Émir": "Cité Émir",
+    "حي يغمراسن": "حي يغمراسن",
+    "Cité Yaghmoracen": "Cité Yaghmoracen",
+    "حي المجاهدين": "حي المجاهدين",
+    "Cité Moudjahidine": "Cité Moudjahidine",
+    "المرسى الكبير": "المرسى الكبير",
+    "Mers El Kebir": "Mers El Kebir",
+    "حي العمارية": "حي العمارية",
+    "Cité Omaria": "Cité Omaria",
+    "حي تافنة": "حي تافنة",
+    "Cité Tafna": "Cité Tafna",
+    "حي المقطع": "حي المقطع",
+    "Cité Macta": "Cité Macta",
+    "حي ابن رشد": "حي ابن رشد",
+    "Cité Ibn Rochd": "Cité Ibn Rochd",
+    "حي قمبيطة": "حي قمبيطة",
+    "Cité Gambetta": "Cité Gambetta",
+    "حي الصديقية": "حي الصديقية",
+    "Cité Seddikia": "Cité Seddikia",
+    "حي إيسطو": "حي إيسطو",
+    "Cité USTO": "Cité USTO",
+    "مطلع الفجر": "مطلع الفجر",
+    "Point du Jour": "Point du Jour",
+    "حي النور": "حي النور",
+    "Haï Ennour": "Haï Ennour",
+    "حي بيت السلام 105 مسكن ترقوي": "حي بيت السلام 105 مسكن ترقوي",
+    "Cité 105 logements Beït Salem": "Cité 105 logements Beït Salem",
+    "حي 733 مسكن": "حي 733 مسكن",
+    "Cité 733 logements": "Cité 733 logements",
+    "حي الياسمين 2": "حي الياسمين 2",
+    "El Yasmine 2": "El Yasmine 2",
+    "اقامة 152 مسكن": "اقامة 152 مسكن",
+    "Résidence 152 logements": "Résidence 152 logements",
+    "إقامة المرجان": "إقامة المرجان",
+    "Residence El Mordjane": "Residence El Mordjane",
+    "بئر الجير": "بئر الجير",
+    "Bir El Djir": "Bir El Djir",
+    "حي الرياض": "حي الرياض",
+    "Haï El Riyad": "Haï El Riyad",
+    "دوار بوجمعة": "دوار بوجمعة",
+    "Douar Boudjemâa": "Douar Boudjemâa",
+    "Bendaoud": "Bendaoud",
+    "حي عقيد لطفي": "حي عقيد لطفي",
+    "Haï Akid Lotfi": "Haï Akid Lotfi",
+    "حي خميستي": "حي خميستي",
+    "Haï Khmesti": "Haï Khmesti",
+    "حي النخيل كناستال": "حي النخيل كناستال",
+    "Haï Nakhil Canastel": "Haï Nakhil Canastel",
+    "سيدي بشير": "سيدي بشير",
+    "Sidi Bachir": "Sidi Bachir",
+    "حي المنزه": "حي المنزه",
+    "Haï El Menzah": "Haï El Menzah",
+    "بلقايد": "بلقايد",
+    "Belgaid": "Belgaid",
+    "Renault Clio 4 GT-Line (facelift)": "Renault Clio 4 GT-Line (facelift)",
+    "SEAT Ibiza FR (KJ)": "SEAT Ibiza FR (KJ)",
+    "Audi A3 Sportback 8V": "Audi A3 Sportback 8V",
+    "Renault Symbol (3rd gen)": "Renault Symbol (3rd gen)",
+    "Box truck (cab-over, refrigerated box)": "Box truck (cab-over, refrigerated box)",
+    "Box truck (LCT 3000 '95)": "Box truck (LCT 3000 '95)",
+    "City bus (RoAZ-5236 type)": "City bus (RoAZ-5236 type)",
+    "Yellow taxi sedan (generic 90s)": "Yellow taxi sedan (generic 90s)",
+    "Pickup, Toyota Hilux 2014 double cab": "Pickup, Toyota Hilux 2014 double cab",
+    "Compact panel van (Kangoo type)": "Compact panel van (Kangoo type)",
+    "Passenger van / minibus (generic 90s)": "Passenger van / minibus (generic 90s)",
+    "European compact hatchback, 3-door (90s)": "European compact hatchback, 3-door (90s)",
+    "European city hatchback, 5-door (2010s)": "European city hatchback, 5-door (2010s)",
+    "125cc motorcycle (Yamaha YBR type)": "125cc motorcycle (Yamaha YBR type)",
+    "Retro scooter (low poly)": "Retro scooter (low poly)"
   },
   "stats": {
-    "entries": 297,
-    "linkedEntries": 297,
-    "sourceFiles": 7,
+    "entries": 917,
+    "linkedEntries": 917,
+    "sourceFiles": 11,
+    "mapPlaceLabels": 631,
+    "vehicleNames": 16,
     "editableBy": "texts[source] = replacement"
   },
   "references": {
@@ -393,7 +1020,8 @@
       "game/assets/index-BKADp_PW.js"
     ],
     "125cc Naked Motorcycle": [
-      "game/assets/index-BKADp_PW.js"
+      "game/assets/index-BKADp_PW.js",
+      "game/models/traffic/manifest.json"
     ],
     "2.0 Diesel": [
       "game/assets/index-BKADp_PW.js"
@@ -808,10 +1436,12 @@
       "game/assets/index-BKADp_PW.js"
     ],
     "Audi A3 2013 Sportback": [
-      "game/assets/index-BKADp_PW.js"
+      "game/assets/index-BKADp_PW.js",
+      "game/models/cars/manifest.json"
     ],
     "Audi A3 Sportback": [
-      "game/assets/index-BKADp_PW.js"
+      "game/assets/index-BKADp_PW.js",
+      "game/models/cars/manifest.json"
     ],
     "Audi RS3": [
       "game/assets/index-BKADp_PW.js"
@@ -862,7 +1492,8 @@
       "game/assets/index-BKADp_PW.js"
     ],
     "Clio IV+ Initiale+GT+1": [
-      "game/assets/index-BKADp_PW.js"
+      "game/assets/index-BKADp_PW.js",
+      "game/models/cars/manifest.json"
     ],
     "Clip vertical": [
       "game/assets/index-BKADp_PW.js"
@@ -886,7 +1517,8 @@
       "game/assets/index-BKADp_PW.js"
     ],
     "Dacia Logan Low Poly": [
-      "game/assets/index-BKADp_PW.js"
+      "game/assets/index-BKADp_PW.js",
+      "game/models/cars/manifest.json"
     ],
     "Défier un ami": [
       "game/assets/index-BKADp_PW.js"
@@ -928,7 +1560,8 @@
       "game/features/ui.mjs"
     ],
     "Free Standard": [
-      "game/assets/index-BKADp_PW.js"
+      "game/assets/index-BKADp_PW.js",
+      "game/models/cars/manifest.json"
     ],
     "Gamepad vibration": [
       "game/features/ui.mjs"
@@ -1036,7 +1669,8 @@
       "game/assets/index-BKADp_PW.js"
     ],
     "Low-Poly scooter": [
-      "game/assets/index-BKADp_PW.js"
+      "game/assets/index-BKADp_PW.js",
+      "game/models/traffic/manifest.json"
     ],
     "MathUtils: .setQuaternionFromProperEuler() encountered an unknown order:": [
       "game/assets/index-BKADp_PW.js"
@@ -1081,7 +1715,8 @@
       "game/assets/index-BKADp_PW.js"
     ],
     "Renault Clio 4": [
-      "game/assets/index-BKADp_PW.js"
+      "game/assets/index-BKADp_PW.js",
+      "game/models/cars/manifest.json"
     ],
     "Renault Master": [
       "game/assets/index-BKADp_PW.js"
@@ -1090,7 +1725,8 @@
       "game/assets/index-BKADp_PW.js"
     ],
     "Renault Symbol": [
-      "game/assets/index-BKADp_PW.js"
+      "game/assets/index-BKADp_PW.js",
+      "game/models/cars/manifest.json"
     ],
     "Revoir (V)": [
       "game/assets/index-BKADp_PW.js"
@@ -1102,10 +1738,12 @@
       "game/assets/index-BKADp_PW.js"
     ],
     "seat ibiza 2018": [
-      "game/assets/index-BKADp_PW.js"
+      "game/assets/index-BKADp_PW.js",
+      "game/models/cars/manifest.json"
     ],
     "SEAT Ibiza FR": [
-      "game/assets/index-BKADp_PW.js"
+      "game/assets/index-BKADp_PW.js",
+      "game/models/cars/manifest.json"
     ],
     "SEAT León": [
       "game/assets/index-BKADp_PW.js"
@@ -1114,10 +1752,12 @@
       "game/assets/index-BKADp_PW.js"
     ],
     "Shvan 92 Traveller - Low poly model": [
-      "game/assets/index-BKADp_PW.js"
+      "game/assets/index-BKADp_PW.js",
+      "game/models/traffic/manifest.json"
     ],
     "Simple european Compact van": [
-      "game/assets/index-BKADp_PW.js"
+      "game/assets/index-BKADp_PW.js",
+      "game/models/traffic/manifest.json"
     ],
     "Skeleton: No bone found with UUID:": [
       "game/assets/index-BKADp_PW.js"
@@ -1126,7 +1766,8 @@
       "game/assets/index-BKADp_PW.js"
     ],
     "Sketchfab Free Standard": [
-      "game/assets/index-BKADp_PW.js"
+      "game/assets/index-BKADp_PW.js",
+      "game/models/cars/manifest.json"
     ],
     "SkinnedMesh: Unrecognized bindMode:": [
       "game/assets/index-BKADp_PW.js"
@@ -1168,7 +1809,8 @@
       "game/assets/index-BKADp_PW.js"
     ],
     "Toyota Hilux Low Poly": [
-      "game/assets/index-BKADp_PW.js"
+      "game/assets/index-BKADp_PW.js",
+      "game/models/traffic/manifest.json"
     ],
     "UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms().": [
       "game/assets/index-BKADp_PW.js"
@@ -1189,7 +1831,8 @@
       "game/assets/index-BKADp_PW.js"
     ],
     "Volkswagen Golf 7.5": [
-      "game/assets/index-BKADp_PW.js"
+      "game/assets/index-BKADp_PW.js",
+      "game/models/cars/manifest.json"
     ],
     "Volkswagen Golf 7.5 R": [
       "game/assets/index-BKADp_PW.js"
@@ -1220,6 +1863,1961 @@
     ],
     "تحفظ التغييرات تلقائياً على هذا الجهاز": [
       "game/features/ui.mjs"
+    ],
+    "الحميز": [
+      "game/map/algiers.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "El Hamiz": [
+      "game/map/algiers.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "برج الكيفان": [
+      "game/map/algiers.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Bordj El Kiffan": [
+      "game/map/algiers.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "بئر مراد رايس": [
+      "game/map/algiers.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Bir Mourad Raïs": [
+      "game/map/algiers.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "الأبيار": [
+      "game/map/algiers.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "El Biar": [
+      "game/map/algiers.json"
+    ],
+    "باب الزوار": [
+      "game/map/algiers.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Bab Ezzouar": [
+      "game/map/algiers.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "بني مسوس": [
+      "game/map/algiers.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Beni Messous": [
+      "game/map/algiers.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "الشراقة": [
+      "game/map/algiers.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Chéraga": [
+      "game/map/algiers.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "دالي إبراهيم": [
+      "game/map/algiers.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Dely Brahim": [
+      "game/map/algiers.json"
+    ],
+    "درارية": [
+      "game/map/algiers.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Draria": [
+      "game/map/algiers.json"
+    ],
+    "السحاولة": [
+      "game/map/algiers.json"
+    ],
+    "Saoula": [
+      "game/map/algiers.json"
+    ],
+    "بئر خادم": [
+      "game/map/algiers.json"
+    ],
+    "Birkhadem": [
+      "game/map/algiers.json"
+    ],
+    "القبة": [
+      "game/map/algiers.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Kouba": [
+      "game/map/algiers.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "عين النعجة": [
+      "game/map/algiers.json"
+    ],
+    "Ain Naadja": [
+      "game/map/algiers.json"
+    ],
+    "الحراش": [
+      "game/map/algiers.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "El Harrach": [
+      "game/map/algiers.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "بوروبة": [
+      "game/map/algiers.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Bourouba": [
+      "game/map/algiers.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "باش جراح": [
+      "game/map/algiers.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Bachdjarrah": [
+      "game/map/algiers.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "بولوغين": [
+      "game/map/algiers.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Bologhine": [
+      "game/map/algiers.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "باب الوادي": [
+      "game/map/algiers.json"
+    ],
+    "Bab El Oued": [
+      "game/map/algiers.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "الجزائر": [
+      "game/map/algiers.json",
+      "game/assets/index-BKADp_PW.js",
+      "game/features/ui.mjs"
+    ],
+    "Alger": [
+      "game/map/algiers.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "سبالة": [
+      "game/map/algiers.json"
+    ],
+    "Sebala": [
+      "game/map/algiers.json"
+    ],
+    "تيقصراين": [
+      "game/map/algiers.json"
+    ],
+    "Tixeraïne": [
+      "game/map/algiers.json"
+    ],
+    "حسين داي": [
+      "game/map/algiers.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Hussein Dey": [
+      "game/map/algiers.json"
+    ],
+    "رويبة": [
+      "game/map/algiers.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Rouïba": [
+      "game/map/algiers.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "أولاد هداج": [
+      "game/map/algiers.json"
+    ],
+    "Ouled Haddadj": [
+      "game/map/algiers.json"
+    ],
+    "أولاد شباشب": [
+      "game/map/algiers.json"
+    ],
+    "Ouled Chebacheb": [
+      "game/map/algiers.json"
+    ],
+    "سباعات": [
+      "game/map/algiers.json"
+    ],
+    "Sbaat": [
+      "game/map/algiers.json"
+    ],
+    "حمادي": [
+      "game/map/algiers.json"
+    ],
+    "Hammedi": [
+      "game/map/algiers.json"
+    ],
+    "هراوة": [
+      "game/map/algiers.json"
+    ],
+    "H'raoua": [
+      "game/map/algiers.json"
+    ],
+    "عين طاية": [
+      "game/map/algiers.json"
+    ],
+    "Aïn Taya": [
+      "game/map/algiers.json"
+    ],
+    "المرسى": [
+      "game/map/algiers.json",
+      "game/map/oran.json"
+    ],
+    "El Marsa": [
+      "game/map/algiers.json"
+    ],
+    "برج البحري": [
+      "game/map/algiers.json"
+    ],
+    "Bordj El Bahri": [
+      "game/map/algiers.json"
+    ],
+    "درقانة": [
+      "game/map/algiers.json"
+    ],
+    "Dergana": [
+      "game/map/algiers.json"
+    ],
+    "تامنفوست": [
+      "game/map/algiers.json"
+    ],
+    "Tamentfoust": [
+      "game/map/algiers.json"
+    ],
+    "بن مراد": [
+      "game/map/algiers.json"
+    ],
+    "Ben Mred": [
+      "game/map/algiers.json"
+    ],
+    "العاشور": [
+      "game/map/algiers.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "El Achour": [
+      "game/map/algiers.json"
+    ],
+    "قادوس": [
+      "game/map/algiers.json"
+    ],
+    "Kadous": [
+      "game/map/algiers.json"
+    ],
+    "زغارة": [
+      "game/map/algiers.json"
+    ],
+    "Zghara": [
+      "game/map/algiers.json"
+    ],
+    "رایس حمیدو": [
+      "game/map/algiers.json"
+    ],
+    "Raïs Hamidou": [
+      "game/map/algiers.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "الحمامات": [
+      "game/map/algiers.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Hammamet": [
+      "game/map/algiers.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "المريجة": [
+      "game/map/algiers.json"
+    ],
+    "Meridja": [
+      "game/map/algiers.json"
+    ],
+    "وادي السمار": [
+      "game/map/algiers.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Oued Smar": [
+      "game/map/algiers.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "المكان الجميل": [
+      "game/map/algiers.json"
+    ],
+    "Beaulieu": [
+      "game/map/algiers.json"
+    ],
+    "الباخرة المحطمة": [
+      "game/map/algiers.json"
+    ],
+    "Bateau Cassé": [
+      "game/map/algiers.json"
+    ],
+    "حي إسطنبول": [
+      "game/map/algiers.json"
+    ],
+    "Stambul": [
+      "game/map/algiers.json"
+    ],
+    "الضفة الخضراء": [
+      "game/map/algiers.json"
+    ],
+    "La Verte Rive": [
+      "game/map/algiers.json"
+    ],
+    "بن عكنون": [
+      "game/map/algiers.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Ben Aknoun": [
+      "game/map/algiers.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "حيدرة": [
+      "game/map/algiers.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Hydra": [
+      "game/map/algiers.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "حي كوريفة": [
+      "game/map/algiers.json"
+    ],
+    "Haï Kourifa": [
+      "game/map/algiers.json"
+    ],
+    "بومعطي": [
+      "game/map/algiers.json"
+    ],
+    "Boumati": [
+      "game/map/algiers.json"
+    ],
+    "القرية سيلاست": [
+      "game/map/algiers.json"
+    ],
+    "Village Céleste": [
+      "game/map/algiers.json"
+    ],
+    "قرية ماريا": [
+      "game/map/algiers.json"
+    ],
+    "Village Marie": [
+      "game/map/algiers.json"
+    ],
+    "سيدي حسن": [
+      "game/map/algiers.json"
+    ],
+    "Sidi Hassen": [
+      "game/map/algiers.json"
+    ],
+    "موحوس": [
+      "game/map/algiers.json"
+    ],
+    "Mouhous": [
+      "game/map/algiers.json"
+    ],
+    "بن زرقة": [
+      "game/map/algiers.json"
+    ],
+    "Benzerga": [
+      "game/map/algiers.json"
+    ],
+    "بن زرقة اثنان": [
+      "game/map/algiers.json"
+    ],
+    "Benzerga Ii": [
+      "game/map/algiers.json"
+    ],
+    "راسوطة": [
+      "game/map/algiers.json"
+    ],
+    "Rassauta": [
+      "game/map/algiers.json"
+    ],
+    "حي بن رضوان": [
+      "game/map/algiers.json"
+    ],
+    "Cité Ben Redouan": [
+      "game/map/algiers.json"
+    ],
+    "سواشات": [
+      "game/map/algiers.json"
+    ],
+    "Souachette": [
+      "game/map/algiers.json"
+    ],
+    "مقهى شرڨي": [
+      "game/map/algiers.json"
+    ],
+    "Café Chergui": [
+      "game/map/algiers.json"
+    ],
+    "ديار الغرب": [
+      "game/map/algiers.json"
+    ],
+    "Diyar El Gherb": [
+      "game/map/algiers.json"
+    ],
+    "ديار الغرب 2": [
+      "game/map/algiers.json"
+    ],
+    "Diar El Gharb 2": [
+      "game/map/algiers.json"
+    ],
+    "البريدية": [
+      "game/map/algiers.json"
+    ],
+    "La plana": [
+      "game/map/algiers.json"
+    ],
+    "عدة": [
+      "game/map/algiers.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Adda": [
+      "game/map/algiers.json"
+    ],
+    "بن شوبان": [
+      "game/map/algiers.json"
+    ],
+    "Ben Choubane": [
+      "game/map/algiers.json"
+    ],
+    "سواسي": [
+      "game/map/algiers.json"
+    ],
+    "Souaci": [
+      "game/map/algiers.json"
+    ],
+    "حوش رويبة": [
+      "game/map/algiers.json"
+    ],
+    "Haouch Rouiba": [
+      "game/map/algiers.json"
+    ],
+    "حي النصر": [
+      "game/map/algiers.json",
+      "game/map/oran.json"
+    ],
+    "Cité Ennasr": [
+      "game/map/algiers.json",
+      "game/map/oran.json"
+    ],
+    "الجزائر الوسطى": [
+      "game/map/algiers.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Alger-Centre": [
+      "game/map/algiers.json"
+    ],
+    "سيدي محمد": [
+      "game/map/algiers.json"
+    ],
+    "Sidi M'Hamed": [
+      "game/map/algiers.json"
+    ],
+    "وادي قريش": [
+      "game/map/algiers.json"
+    ],
+    "Oued Koriche": [
+      "game/map/algiers.json"
+    ],
+    "جسر قسنطينة": [
+      "game/map/algiers.json"
+    ],
+    "Gué de Constantine": [
+      "game/map/algiers.json"
+    ],
+    "Cité Djenane El Kares ex Saint Yves": [
+      "game/map/algiers.json"
+    ],
+    "Cité Djenane El Kares Ex Saint Yves": [
+      "game/map/algiers.json"
+    ],
+    "الصنوبر البحري": [
+      "game/map/algiers.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Pins Maritimes": [
+      "game/map/algiers.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "تماريس": [
+      "game/map/algiers.json"
+    ],
+    "Tamaris": [
+      "game/map/algiers.json"
+    ],
+    "ليدو": [
+      "game/map/algiers.json",
+      "game/features/ui.mjs"
+    ],
+    "Lido": [
+      "game/map/algiers.json"
+    ],
+    "وادي الرمان": [
+      "game/map/algiers.json"
+    ],
+    "Oued Roumane": [
+      "game/map/algiers.json"
+    ],
+    "بابا حسن": [
+      "game/map/algiers.json"
+    ],
+    "Baba Hassen": [
+      "game/map/algiers.json"
+    ],
+    "عين الله": [
+      "game/map/algiers.json"
+    ],
+    "Aïn Allah": [
+      "game/map/algiers.json"
+    ],
+    "البساتين": [
+      "game/map/algiers.json"
+    ],
+    "Les Vergers": [
+      "game/map/algiers.json"
+    ],
+    "سعيد حمدين": [
+      "game/map/algiers.json"
+    ],
+    "Said Hamdine": [
+      "game/map/algiers.json"
+    ],
+    "المنظر الجميل": [
+      "game/map/algiers.json"
+    ],
+    "Jolie Vue": [
+      "game/map/algiers.json"
+    ],
+    "أولاد الشيخ": [
+      "game/map/algiers.json"
+    ],
+    "Ouled Chikh": [
+      "game/map/algiers.json"
+    ],
+    "قوادرية": [
+      "game/map/algiers.json"
+    ],
+    "Kouadria": [
+      "game/map/algiers.json"
+    ],
+    "ولاد بلهادي": [
+      "game/map/algiers.json"
+    ],
+    "Ouled Belhadi": [
+      "game/map/algiers.json"
+    ],
+    "سيدي يحيى": [
+      "game/map/algiers.json"
+    ],
+    "Sidi Yahia": [
+      "game/map/algiers.json"
+    ],
+    "بارادو": [
+      "game/map/algiers.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Paradou": [
+      "game/map/algiers.json"
+    ],
+    "حوش نجمة": [
+      "game/map/algiers.json"
+    ],
+    "Haouch Nadjma": [
+      "game/map/algiers.json"
+    ],
+    "الدار البيضاء": [
+      "game/map/algiers.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Dar El Beida": [
+      "game/map/algiers.json"
+    ],
+    "أيمار أحمد": [
+      "game/map/algiers.json"
+    ],
+    "Aimar Ahmed": [
+      "game/map/algiers.json"
+    ],
+    "حي تكارلي عبد الغني": [
+      "game/map/algiers.json"
+    ],
+    "Lotissement Takarli Abdelghani": [
+      "game/map/algiers.json"
+    ],
+    "برانيس": [
+      "game/map/algiers.json"
+    ],
+    "Baranès": [
+      "game/map/algiers.json"
+    ],
+    "شوفالي": [
+      "game/map/algiers.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Chevalley": [
+      "game/map/algiers.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "كارنو": [
+      "game/map/algiers.json"
+    ],
+    "Carnot": [
+      "game/map/algiers.json"
+    ],
+    "السكالة": [
+      "game/map/algiers.json"
+    ],
+    "Scala": [
+      "game/map/algiers.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "فنتان": [
+      "game/map/algiers.json"
+    ],
+    "La Fantan": [
+      "game/map/algiers.json"
+    ],
+    "المرادية": [
+      "game/map/algiers.json"
+    ],
+    "El Mouradia": [
+      "game/map/algiers.json"
+    ],
+    "بلوزداد": [
+      "game/map/algiers.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Belouizdad": [
+      "game/map/algiers.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "المدنية": [
+      "game/map/algiers.json"
+    ],
+    "El Madania": [
+      "game/map/algiers.json"
+    ],
+    "3 ساعات": [
+      "game/map/algiers.json"
+    ],
+    "Les Trois Horloges": [
+      "game/map/algiers.json"
+    ],
+    "قيدي": [
+      "game/map/algiers.json"
+    ],
+    "Kaidi": [
+      "game/map/algiers.json"
+    ],
+    "حسان بادي": [
+      "game/map/algiers.json"
+    ],
+    "Hassan Badi": [
+      "game/map/algiers.json"
+    ],
+    "الديار الخمس": [
+      "game/map/algiers.json"
+    ],
+    "Cinq Maisons": [
+      "game/map/algiers.json"
+    ],
+    "الأغا": [
+      "game/map/algiers.json"
+    ],
+    "Agha": [
+      "game/map/algiers.json"
+    ],
+    "عين مالحة": [
+      "game/map/algiers.json"
+    ],
+    "Aïn Malha": [
+      "game/map/algiers.json"
+    ],
+    "القبة القديمة": [
+      "game/map/algiers.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Vieux Kouba": [
+      "game/map/algiers.json"
+    ],
+    "عين الكحلة": [
+      "game/map/algiers.json"
+    ],
+    "Ain Kahla": [
+      "game/map/algiers.json"
+    ],
+    "بوتارن طاهر": [
+      "game/map/algiers.json"
+    ],
+    "boutaren taher": [
+      "game/map/algiers.json"
+    ],
+    "أولاد فايت": [
+      "game/map/algiers.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Ouled Fayet": [
+      "game/map/algiers.json"
+    ],
+    "حي البدر": [
+      "game/map/algiers.json",
+      "game/map/oran.json"
+    ],
+    "Hai El Badr": [
+      "game/map/algiers.json"
+    ],
+    "بوزريعة": [
+      "game/map/algiers.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Bouzaréah": [
+      "game/map/algiers.json"
+    ],
+    "بوفريزي": [
+      "game/map/algiers.json"
+    ],
+    "Beau Fraisier": [
+      "game/map/algiers.json"
+    ],
+    "مناخ فرنسا": [
+      "game/map/algiers.json"
+    ],
+    "Air de France": [
+      "game/map/algiers.json"
+    ],
+    "جنان المالك": [
+      "game/map/algiers.json"
+    ],
+    "Djenane El Malik": [
+      "game/map/algiers.json"
+    ],
+    "القصبة": [
+      "game/map/algiers.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Casbah": [
+      "game/map/algiers.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "مسكن حيدرة السغيرة": [
+      "game/map/algiers.json"
+    ],
+    "Résidence Petit Hydra": [
+      "game/map/algiers.json"
+    ],
+    "إقامة لطيفة": [
+      "game/map/algiers.json"
+    ],
+    "Beau Séjour": [
+      "game/map/algiers.json"
+    ],
+    "حي 762 مسكن": [
+      "game/map/algiers.json"
+    ],
+    "Cité 762 Logements": [
+      "game/map/algiers.json"
+    ],
+    "حي زرهوني مختار": [
+      "game/map/algiers.json"
+    ],
+    "Cité Zerhouni Mokhtar": [
+      "game/map/algiers.json"
+    ],
+    "حي سي سماعيل": [
+      "game/map/algiers.json"
+    ],
+    "Cité Si Smail": [
+      "game/map/algiers.json"
+    ],
+    "المحمدية": [
+      "game/map/algiers.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Mohammadia": [
+      "game/map/algiers.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "المغارية": [
+      "game/map/algiers.json"
+    ],
+    "El Magharia": [
+      "game/map/algiers.json"
+    ],
+    "حي آل عمران 2": [
+      "game/map/algiers.json"
+    ],
+    "City Ali Amran 2": [
+      "game/map/algiers.json"
+    ],
+    "حي جمارك الجديد": [
+      "game/map/algiers.json"
+    ],
+    "Cité Douanière": [
+      "game/map/algiers.json"
+    ],
+    "سيدي يوسف": [
+      "game/map/algiers.json"
+    ],
+    "Sidi Youcef": [
+      "game/map/algiers.json"
+    ],
+    "حي 384 مسكن": [
+      "game/map/algiers.json"
+    ],
+    "Cité 384 Logements": [
+      "game/map/algiers.json"
+    ],
+    "حي دوزي 4": [
+      "game/map/algiers.json"
+    ],
+    "Cité Douzi 04": [
+      "game/map/algiers.json"
+    ],
+    "حي برج البحري فيضي": [
+      "game/map/algiers.json"
+    ],
+    "Lpp Bordj el Bahri Faizi": [
+      "game/map/algiers.json"
+    ],
+    "وادي حيدرة": [
+      "game/map/algiers.json"
+    ],
+    "Val d'Hydra": [
+      "game/map/algiers.json"
+    ],
+    "زونكة": [
+      "game/map/algiers.json"
+    ],
+    "Zonka": [
+      "game/map/algiers.json"
+    ],
+    "سيدي مبارك": [
+      "game/map/algiers.json"
+    ],
+    "Sidi M'barek": [
+      "game/map/algiers.json"
+    ],
+    "حي المؤسسة التعزيز الإسكان الأسرة": [
+      "game/map/algiers.json"
+    ],
+    "Cité Eplf": [
+      "game/map/algiers.json"
+    ],
+    "حي الصومام": [
+      "game/map/algiers.json"
+    ],
+    "Cité Soummam": [
+      "game/map/algiers.json"
+    ],
+    "حي 420 مسكن": [
+      "game/map/algiers.json"
+    ],
+    "Cité 420 logements": [
+      "game/map/algiers.json"
+    ],
+    "600/1100 lpp": [
+      "game/map/algiers.json"
+    ],
+    "600/1100 Lpp": [
+      "game/map/algiers.json"
+    ],
+    "حي 48/84/192/346": [
+      "game/map/algiers.json"
+    ],
+    "48/84/192/346 Logts": [
+      "game/map/algiers.json"
+    ],
+    "حي 200 مسكن": [
+      "game/map/algiers.json"
+    ],
+    "Cité 200 Logements": [
+      "game/map/algiers.json"
+    ],
+    "882/1100 logts": [
+      "game/map/algiers.json"
+    ],
+    "882/1100 Logts": [
+      "game/map/algiers.json"
+    ],
+    "عين سلطان": [
+      "game/map/algiers.json"
+    ],
+    "Ain Soltane": [
+      "game/map/algiers.json"
+    ],
+    "حي 252 مسكن - الدفاع": [
+      "game/map/algiers.json"
+    ],
+    "252 logts la défense": [
+      "game/map/algiers.json"
+    ],
+    "حي مورياس": [
+      "game/map/algiers.json"
+    ],
+    "Cité Mauries": [
+      "game/map/algiers.json"
+    ],
+    "برايدية": [
+      "game/map/algiers.json"
+    ],
+    "Braïdia": [
+      "game/map/algiers.json"
+    ],
+    "أولاد معمر": [
+      "game/map/algiers.json"
+    ],
+    "Ouled Maamar": [
+      "game/map/algiers.json"
+    ],
+    "حي 150 مسكن": [
+      "game/map/algiers.json"
+    ],
+    "Cité 150 logements": [
+      "game/map/algiers.json"
+    ],
+    "الهضبة": [
+      "game/map/algiers.json"
+    ],
+    "Plateau": [
+      "game/map/algiers.json"
+    ],
+    "حي سونلغاز": [
+      "game/map/algiers.json"
+    ],
+    "Cité sonelgaz": [
+      "game/map/algiers.json"
+    ],
+    "Cité Bois des Pins": [
+      "game/map/algiers.json"
+    ],
+    "أرتزانة": [
+      "game/map/algiers.json"
+    ],
+    "Artisana": [
+      "game/map/algiers.json"
+    ],
+    "Tigzirt appartement": [
+      "game/map/algiers.json"
+    ],
+    "حي 250 مسكن": [
+      "game/map/algiers.json",
+      "game/map/oran.json"
+    ],
+    "Cité 250 logements": [
+      "game/map/algiers.json",
+      "game/map/oran.json"
+    ],
+    "حي الافاق": [
+      "game/map/algiers.json"
+    ],
+    "Cité El Afak": [
+      "game/map/algiers.json"
+    ],
+    "حي 617 مسكن": [
+      "game/map/algiers.json"
+    ],
+    "Cité 617 Logements": [
+      "game/map/algiers.json"
+    ],
+    "les orangers": [
+      "game/map/algiers.json"
+    ],
+    "Les Orangers": [
+      "game/map/algiers.json"
+    ],
+    "Safsafa": [
+      "game/map/algiers.json"
+    ],
+    "حي 20 أوت 1955": [
+      "game/map/algiers.json"
+    ],
+    "Cité 20 Aout 1955": [
+      "game/map/algiers.json"
+    ],
+    "حي 450 مسكن العربي عبد سلام": [
+      "game/map/algiers.json"
+    ],
+    "Cité 450 logements arbi abdeslam": [
+      "game/map/algiers.json"
+    ],
+    "ديار الجماعة": [
+      "game/map/algiers.json"
+    ],
+    "Diar Djemâa": [
+      "game/map/algiers.json"
+    ],
+    "حي الشهيد سواعدية خالد": [
+      "game/map/algiers.json"
+    ],
+    "Cité Souaadia Khaled": [
+      "game/map/algiers.json"
+    ],
+    "حي مكودي أحمد": [
+      "game/map/algiers.json"
+    ],
+    "City Moukoudi Ahmed": [
+      "game/map/algiers.json"
+    ],
+    "حي ديار العافية بوروبة": [
+      "game/map/algiers.json"
+    ],
+    "Cité Diar El Afia Bourouba": [
+      "game/map/algiers.json"
+    ],
+    "حي المحجر": [
+      "game/map/algiers.json"
+    ],
+    "Hai El Mahdjer": [
+      "game/map/algiers.json"
+    ],
+    "بوسماحة": [
+      "game/map/algiers.json"
+    ],
+    "Bousmaha": [
+      "game/map/algiers.json"
+    ],
+    "حي الابتسامة": [
+      "game/map/algiers.json"
+    ],
+    "Cité Al Ibtissama": [
+      "game/map/algiers.json"
+    ],
+    "سوايح": [
+      "game/map/algiers.json"
+    ],
+    "Swayah": [
+      "game/map/algiers.json"
+    ],
+    "ديار العافية": [
+      "game/map/algiers.json"
+    ],
+    "Diar El Afia": [
+      "game/map/algiers.json"
+    ],
+    "ديار العافية الفوقانية": [
+      "game/map/algiers.json"
+    ],
+    "Diar El Afia Pavillonnaire": [
+      "game/map/algiers.json"
+    ],
+    "حي مختاري": [
+      "game/map/algiers.json"
+    ],
+    "Cité Moukhtari": [
+      "game/map/algiers.json"
+    ],
+    "حي إسماعيل يفصح 2068 مسكن": [
+      "game/map/algiers.json"
+    ],
+    "Cité Smail Yefsah 2068 lgts": [
+      "game/map/algiers.json"
+    ],
+    "حي 324 مسكن": [
+      "game/map/algiers.json"
+    ],
+    "Cité 324 lgts": [
+      "game/map/algiers.json"
+    ],
+    "الرستمية": [
+      "game/map/algiers.json"
+    ],
+    "Rostomia": [
+      "game/map/algiers.json"
+    ],
+    "2400 عدل بابا حسن": [
+      "game/map/algiers.json"
+    ],
+    "Aadl Baba Hassen 2400": [
+      "game/map/algiers.json"
+    ],
+    "Vieux Ain Naadja": [
+      "game/map/algiers.json"
+    ],
+    "مسکن 144": [
+      "game/map/algiers.json"
+    ],
+    "144 Logements": [
+      "game/map/algiers.json"
+    ],
+    "الإدريسي": [
+      "game/map/algiers.json"
+    ],
+    "El Idrissi": [
+      "game/map/algiers.json"
+    ],
+    "روبر": [
+      "game/map/algiers.json"
+    ],
+    "Rouber": [
+      "game/map/algiers.json"
+    ],
+    "La Bruyère": [
+      "game/map/algiers.json"
+    ],
+    "Les Angels": [
+      "game/map/algiers.json"
+    ],
+    "حي بن زرڤة": [
+      "game/map/algiers.json"
+    ],
+    "Cité Ben Zarga": [
+      "game/map/algiers.json"
+    ],
+    "Cité Boualem Mokadem": [
+      "game/map/algiers.json"
+    ],
+    "Cité 252 log": [
+      "game/map/algiers.json"
+    ],
+    "Cité 252 Log": [
+      "game/map/algiers.json"
+    ],
+    "سيدي أل كبير": [
+      "game/map/algiers.json"
+    ],
+    "Sidi El Kebir": [
+      "game/map/algiers.json"
+    ],
+    "القزدري": [
+      "game/map/algiers.json"
+    ],
+    "Kasdari": [
+      "game/map/algiers.json"
+    ],
+    "پلاتو": [
+      "game/map/algiers.json"
+    ],
+    "جنان سفاري": [
+      "game/map/algiers.json"
+    ],
+    "Djenan Sefari": [
+      "game/map/algiers.json"
+    ],
+    "تيقصراين القديمة": [
+      "game/map/algiers.json"
+    ],
+    "Vieille Tixéraine": [
+      "game/map/algiers.json"
+    ],
+    "حفار": [
+      "game/map/algiers.json"
+    ],
+    "Haffar": [
+      "game/map/algiers.json"
+    ],
+    "Ouled El Aid": [
+      "game/map/algiers.json"
+    ],
+    "Résidence lilique": [
+      "game/map/algiers.json"
+    ],
+    "سوسطارة": [
+      "game/map/algiers.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Soustara": [
+      "game/map/algiers.json"
+    ],
+    "Résidence Palmira": [
+      "game/map/algiers.json"
+    ],
+    "ساحة الشهداء": [
+      "game/map/algiers.json"
+    ],
+    "Place des Martyrs": [
+      "game/map/algiers.json"
+    ],
+    "باب جديد/ القصبة العليا": [
+      "game/map/algiers.json"
+    ],
+    "Bab Jdid/ La Haute Casbah": [
+      "game/map/algiers.json"
+    ],
+    "الكتّاني": [
+      "game/map/algiers.json"
+    ],
+    "El Kettani": [
+      "game/map/algiers.json"
+    ],
+    "سركوف": [
+      "game/map/algiers.json"
+    ],
+    "Serkouf": [
+      "game/map/algiers.json"
+    ],
+    "ميموني حمّود": [
+      "game/map/algiers.json"
+    ],
+    "Mimouni Hammoud": [
+      "game/map/algiers.json"
+    ],
+    "باب عزون": [
+      "game/map/algiers.json"
+    ],
+    "Bab Azzoun": [
+      "game/map/algiers.json"
+    ],
+    "الأمير عبد القادر": [
+      "game/map/algiers.json",
+      "game/map/oran.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Èmir Abdelkader": [
+      "game/map/algiers.json"
+    ],
+    "علي بومنجل": [
+      "game/map/algiers.json"
+    ],
+    "Ali Boumendjel": [
+      "game/map/algiers.json"
+    ],
+    "القصبة السفلى": [
+      "game/map/algiers.json"
+    ],
+    "La Basse Casbah": [
+      "game/map/algiers.json"
+    ],
+    "سيدي عبد الرحمان": [
+      "game/map/algiers.json"
+    ],
+    "Sidi Abderrahmane": [
+      "game/map/algiers.json"
+    ],
+    "القلب المقدس": [
+      "game/map/algiers.json"
+    ],
+    "Sacré Cœur": [
+      "game/map/algiers.json"
+    ],
+    "ديدوش مراد": [
+      "game/map/algiers.json"
+    ],
+    "Didouche Mourad": [
+      "game/map/algiers.json"
+    ],
+    "البريد المركزي": [
+      "game/map/algiers.json"
+    ],
+    "La Grande Poste": [
+      "game/map/algiers.json"
+    ],
+    "ساحة أودان": [
+      "game/map/algiers.json"
+    ],
+    "Place Audin": [
+      "game/map/algiers.json"
+    ],
+    "ميسونيي": [
+      "game/map/algiers.json"
+    ],
+    "Meissonier": [
+      "game/map/algiers.json"
+    ],
+    "حسيبة بن بوعلي": [
+      "game/map/algiers.json"
+    ],
+    "Hassiba Ben Bouali": [
+      "game/map/algiers.json"
+    ],
+    "علي ملاح": [
+      "game/map/algiers.json"
+    ],
+    "Ali Mellah": [
+      "game/map/algiers.json"
+    ],
+    "ساحة أول ماي": [
+      "game/map/algiers.json"
+    ],
+    "Place 1er Mai": [
+      "game/map/algiers.json"
+    ],
+    "تيلملي": [
+      "game/map/algiers.json"
+    ],
+    "Télemly": [
+      "game/map/algiers.json"
+    ],
+    "بلكور": [
+      "game/map/algiers.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Belcourt": [
+      "game/map/algiers.json"
+    ],
+    "العناصر": [
+      "game/map/algiers.json",
+      "game/features/ui.mjs"
+    ],
+    "Ennaseurs": [
+      "game/map/algiers.json"
+    ],
+    "قاريدي": [
+      "game/map/algiers.json"
+    ],
+    "Garidi": [
+      "game/map/algiers.json"
+    ],
+    "الحامة": [
+      "game/map/algiers.json"
+    ],
+    "Hamma": [
+      "game/map/algiers.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "عيسات إدير": [
+      "game/map/algiers.json"
+    ],
+    "Aissat Idir": [
+      "game/map/algiers.json"
+    ],
+    "Golf": [
+      "game/map/algiers.json",
+      "game/assets/index-BKADp_PW.js",
+      "game/models/cars/manifest.json"
+    ],
+    "خروبة": [
+      "game/map/algiers.json"
+    ],
+    "Caroubier": [
+      "game/map/algiers.json"
+    ],
+    "لاكوت": [
+      "game/map/algiers.json"
+    ],
+    "La côte": [
+      "game/map/algiers.json"
+    ],
+    "طرابلس": [
+      "game/map/algiers.json"
+    ],
+    "Tripoli": [
+      "game/map/algiers.json"
+    ],
+    "Oued Tarfa واد الطرفة": [
+      "game/map/algiers.json"
+    ],
+    "Oued Tarfa": [
+      "game/map/algiers.json"
+    ],
+    "اقامة بدر": [
+      "game/map/algiers.json"
+    ],
+    "Résidence Badr": [
+      "game/map/algiers.json"
+    ],
+    "Cité Chevallier": [
+      "game/map/algiers.json"
+    ],
+    "cité mouloudien": [
+      "game/map/algiers.json"
+    ],
+    "Cité Mouloudien": [
+      "game/map/algiers.json"
+    ],
+    "مسرغين": [
+      "game/map/oran.json"
+    ],
+    "Misserghin": [
+      "game/map/oran.json"
+    ],
+    "حي بن عربة": [
+      "game/map/oran.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Haï Ben Arba": [
+      "game/map/oran.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "حاسي بوعمامة": [
+      "game/map/oran.json"
+    ],
+    "Hassi Bouamama": [
+      "game/map/oran.json"
+    ],
+    "عين البيضاء": [
+      "game/map/oran.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Aïn Beida": [
+      "game/map/oran.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "حي الرائد شريف يحيى": [
+      "game/map/oran.json"
+    ],
+    "Cité Commandant Chérif Yahia": [
+      "game/map/oran.json"
+    ],
+    "حي مرحبا": [
+      "game/map/oran.json"
+    ],
+    "Cité Marhaba": [
+      "game/map/oran.json"
+    ],
+    "حي سي رضوان": [
+      "game/map/oran.json"
+    ],
+    "Cité Si Redouane": [
+      "game/map/oran.json"
+    ],
+    "السانية": [
+      "game/map/oran.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Es-Senia": [
+      "game/map/oran.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "حي اللوز": [
+      "game/map/oran.json"
+    ],
+    "Cité Les Amandiers": [
+      "game/map/oran.json"
+    ],
+    "Cité El Badr": [
+      "game/map/oran.json"
+    ],
+    "يغمراسن": [
+      "game/map/oran.json"
+    ],
+    "Yaghmoracen": [
+      "game/map/oran.json"
+    ],
+    "حي السعادة": [
+      "game/map/oran.json"
+    ],
+    "Cité Essaada": [
+      "game/map/oran.json"
+    ],
+    "حي رأس العين": [
+      "game/map/oran.json"
+    ],
+    "Cité Ras El Ain": [
+      "game/map/oran.json"
+    ],
+    "مارافال": [
+      "game/map/oran.json"
+    ],
+    "Maraval": [
+      "game/map/oran.json"
+    ],
+    "حي النخيل": [
+      "game/map/oran.json"
+    ],
+    "Cité Les Palmiers": [
+      "game/map/oran.json"
+    ],
+    "حي السلام": [
+      "game/map/oran.json"
+    ],
+    "Cité Essalem": [
+      "game/map/oran.json"
+    ],
+    "حي الغوالم": [
+      "game/map/oran.json"
+    ],
+    "Cité El Ghoualem": [
+      "game/map/oran.json"
+    ],
+    "حي أوسامة": [
+      "game/map/oran.json"
+    ],
+    "Cité Oussama": [
+      "game/map/oran.json"
+    ],
+    "حي مقراني": [
+      "game/map/oran.json"
+    ],
+    "Cité El Mokrani": [
+      "game/map/oran.json"
+    ],
+    "حي الحمري": [
+      "game/map/oran.json"
+    ],
+    "Cité El Hamri": [
+      "game/map/oran.json"
+    ],
+    "حي الصنوبر": [
+      "game/map/oran.json"
+    ],
+    "Cité Essnouber": [
+      "game/map/oran.json"
+    ],
+    "المدينة الجديدة": [
+      "game/map/oran.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "El Medina El Djadida": [
+      "game/map/oran.json"
+    ],
+    "حي سيدي البشير": [
+      "game/map/oran.json"
+    ],
+    "Cité Sidi El Bachir": [
+      "game/map/oran.json"
+    ],
+    "حي المنور": [
+      "game/map/oran.json"
+    ],
+    "Cité M'Naouer": [
+      "game/map/oran.json"
+    ],
+    "حي الخلدية": [
+      "game/map/oran.json"
+    ],
+    "Cité El Khaldia": [
+      "game/map/oran.json"
+    ],
+    "حي المقري": [
+      "game/map/oran.json"
+    ],
+    "Cité Makari": [
+      "game/map/oran.json"
+    ],
+    "Placette Saint Hugene": [
+      "game/map/oran.json"
+    ],
+    "الكرمة": [
+      "game/map/oran.json"
+    ],
+    "El Kerma": [
+      "game/map/oran.json"
+    ],
+    "Brarik": [
+      "game/map/oran.json"
+    ],
+    "حاسي لبيوض": [
+      "game/map/oran.json"
+    ],
+    "Hassi Labiod": [
+      "game/map/oran.json"
+    ],
+    "نجمة": [
+      "game/map/oran.json",
+      "game/map/algiers.json"
+    ],
+    "Nedjma": [
+      "game/map/oran.json"
+    ],
+    "بوعمامة": [
+      "game/map/oran.json"
+    ],
+    "Bouamama": [
+      "game/map/oran.json"
+    ],
+    "Villa Abed Tlamsani": [
+      "game/map/oran.json"
+    ],
+    "البرية": [
+      "game/map/oran.json"
+    ],
+    "El Braya": [
+      "game/map/oran.json"
+    ],
+    "سيدي الشحمي": [
+      "game/map/oran.json"
+    ],
+    "Sidi Chami": [
+      "game/map/oran.json"
+    ],
+    "حي الضاية": [
+      "game/map/oran.json"
+    ],
+    "Cité Dhaya": [
+      "game/map/oran.json"
+    ],
+    "حي الشهداء": [
+      "game/map/oran.json"
+    ],
+    "Cité Chouhada": [
+      "game/map/oran.json"
+    ],
+    "حي زيتون": [
+      "game/map/oran.json"
+    ],
+    "Cité Zitoune": [
+      "game/map/oran.json"
+    ],
+    "حي فلاوسن": [
+      "game/map/oran.json"
+    ],
+    "Cité Fellaoucene": [
+      "game/map/oran.json"
+    ],
+    "حي جمال الدين": [
+      "game/map/oran.json"
+    ],
+    "Cité Djamel Eddine": [
+      "game/map/oran.json"
+    ],
+    "حي إل بي بي أش إر 1": [
+      "game/map/oran.json"
+    ],
+    "Cité 2100 Logements LPP - HR1": [
+      "game/map/oran.json"
+    ],
+    "Emir Abdelkader": [
+      "game/map/oran.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "حي 104 مسكن": [
+      "game/map/oran.json"
+    ],
+    "Cité des 104 logements": [
+      "game/map/oran.json"
+    ],
+    "حي 64 مسكن": [
+      "game/map/oran.json"
+    ],
+    "Cité des 64 logements": [
+      "game/map/oran.json"
+    ],
+    "حي 500 مسكن": [
+      "game/map/oran.json"
+    ],
+    "Cité 500 logements": [
+      "game/map/oran.json"
+    ],
+    "دوار سيدي معروف": [
+      "game/map/oran.json"
+    ],
+    "Douar Sidi Maârouf": [
+      "game/map/oran.json"
+    ],
+    "حي 344 مسكن": [
+      "game/map/oran.json"
+    ],
+    "Cité 344 logements": [
+      "game/map/oran.json"
+    ],
+    "سيدي معروف": [
+      "game/map/oran.json"
+    ],
+    "Sidi Maârouf": [
+      "game/map/oran.json"
+    ],
+    "حي الصباح": [
+      "game/map/oran.json"
+    ],
+    "Cité Essabah": [
+      "game/map/oran.json"
+    ],
+    "حي 364 مسكن": [
+      "game/map/oran.json"
+    ],
+    "Cité des 364 Logements": [
+      "game/map/oran.json"
+    ],
+    "حي 105 مسكن": [
+      "game/map/oran.json"
+    ],
+    "Cité 105 logements": [
+      "game/map/oran.json"
+    ],
+    "حي 152 مسكن إقامة قاسمي": [
+      "game/map/oran.json"
+    ],
+    "Résidence Kasmi": [
+      "game/map/oran.json"
+    ],
+    "حي 117 مسكن": [
+      "game/map/oran.json"
+    ],
+    "Cité 117 Logements": [
+      "game/map/oran.json"
+    ],
+    "Cité des Martyrs": [
+      "game/map/oran.json"
+    ],
+    "حي 172 مسكن": [
+      "game/map/oran.json"
+    ],
+    "Cité 172 logements": [
+      "game/map/oran.json"
+    ],
+    "حي بابيح": [
+      "game/map/oran.json"
+    ],
+    "Cité Babih": [
+      "game/map/oran.json"
+    ],
+    "حي الياسمين": [
+      "game/map/oran.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Hai El Yasmine": [
+      "game/map/oran.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "اقامة الافراح 84 مسكن": [
+      "game/map/oran.json"
+    ],
+    "Résidence Afrah": [
+      "game/map/oran.json"
+    ],
+    "Place Zeddour": [
+      "game/map/oran.json"
+    ],
+    "وهران": [
+      "game/map/oran.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Oran": [
+      "game/map/oran.json",
+      "game/assets/index-BKADp_PW.js",
+      "game/map/algiers.json"
+    ],
+    "سيدي الهواري": [
+      "game/map/oran.json"
+    ],
+    "Sidi El Houari": [
+      "game/map/oran.json"
+    ],
+    "ساحة بوتيه حسني يقول رباح": [
+      "game/map/oran.json"
+    ],
+    "Place Boutiah Hasni dit Rabah": [
+      "game/map/oran.json"
+    ],
+    "ساحة الجمهورية": [
+      "game/map/oran.json"
+    ],
+    "Place de la république": [
+      "game/map/oran.json"
+    ],
+    "ساحة المقراني": [
+      "game/map/oran.json"
+    ],
+    "Place Mokrani": [
+      "game/map/oran.json"
+    ],
+    "حي الأمير": [
+      "game/map/oran.json"
+    ],
+    "Cité Émir": [
+      "game/map/oran.json"
+    ],
+    "حي يغمراسن": [
+      "game/map/oran.json"
+    ],
+    "Cité Yaghmoracen": [
+      "game/map/oran.json"
+    ],
+    "حي المجاهدين": [
+      "game/map/oran.json"
+    ],
+    "Cité Moudjahidine": [
+      "game/map/oran.json"
+    ],
+    "المرسى الكبير": [
+      "game/map/oran.json"
+    ],
+    "Mers El Kebir": [
+      "game/map/oran.json"
+    ],
+    "حي العمارية": [
+      "game/map/oran.json"
+    ],
+    "Cité Omaria": [
+      "game/map/oran.json"
+    ],
+    "حي تافنة": [
+      "game/map/oran.json"
+    ],
+    "Cité Tafna": [
+      "game/map/oran.json"
+    ],
+    "حي المقطع": [
+      "game/map/oran.json"
+    ],
+    "Cité Macta": [
+      "game/map/oran.json"
+    ],
+    "حي ابن رشد": [
+      "game/map/oran.json"
+    ],
+    "Cité Ibn Rochd": [
+      "game/map/oran.json"
+    ],
+    "حي قمبيطة": [
+      "game/map/oran.json"
+    ],
+    "Cité Gambetta": [
+      "game/map/oran.json"
+    ],
+    "حي الصديقية": [
+      "game/map/oran.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Cité Seddikia": [
+      "game/map/oran.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "حي إيسطو": [
+      "game/map/oran.json"
+    ],
+    "Cité USTO": [
+      "game/map/oran.json"
+    ],
+    "مطلع الفجر": [
+      "game/map/oran.json"
+    ],
+    "Point du Jour": [
+      "game/map/oran.json"
+    ],
+    "حي النور": [
+      "game/map/oran.json"
+    ],
+    "Haï Ennour": [
+      "game/map/oran.json"
+    ],
+    "حي بيت السلام 105 مسكن ترقوي": [
+      "game/map/oran.json"
+    ],
+    "Cité 105 logements Beït Salem": [
+      "game/map/oran.json"
+    ],
+    "حي 733 مسكن": [
+      "game/map/oran.json"
+    ],
+    "Cité 733 logements": [
+      "game/map/oran.json"
+    ],
+    "حي الياسمين 2": [
+      "game/map/oran.json"
+    ],
+    "El Yasmine 2": [
+      "game/map/oran.json"
+    ],
+    "اقامة 152 مسكن": [
+      "game/map/oran.json"
+    ],
+    "Résidence 152 logements": [
+      "game/map/oran.json"
+    ],
+    "إقامة المرجان": [
+      "game/map/oran.json"
+    ],
+    "Residence El Mordjane": [
+      "game/map/oran.json"
+    ],
+    "بئر الجير": [
+      "game/map/oran.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Bir El Djir": [
+      "game/map/oran.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "حي الرياض": [
+      "game/map/oran.json"
+    ],
+    "Haï El Riyad": [
+      "game/map/oran.json"
+    ],
+    "دوار بوجمعة": [
+      "game/map/oran.json"
+    ],
+    "Douar Boudjemâa": [
+      "game/map/oran.json"
+    ],
+    "Bendaoud": [
+      "game/map/oran.json"
+    ],
+    "حي عقيد لطفي": [
+      "game/map/oran.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Haï Akid Lotfi": [
+      "game/map/oran.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "حي خميستي": [
+      "game/map/oran.json"
+    ],
+    "Haï Khmesti": [
+      "game/map/oran.json"
+    ],
+    "حي النخيل كناستال": [
+      "game/map/oran.json"
+    ],
+    "Haï Nakhil Canastel": [
+      "game/map/oran.json"
+    ],
+    "سيدي بشير": [
+      "game/map/oran.json"
+    ],
+    "Sidi Bachir": [
+      "game/map/oran.json"
+    ],
+    "حي المنزه": [
+      "game/map/oran.json"
+    ],
+    "Haï El Menzah": [
+      "game/map/oran.json"
+    ],
+    "بلقايد": [
+      "game/map/oran.json"
+    ],
+    "Belgaid": [
+      "game/map/oran.json"
+    ],
+    "Renault Clio 4 GT-Line (facelift)": [
+      "game/models/cars/manifest.json"
+    ],
+    "SEAT Ibiza FR (KJ)": [
+      "game/models/cars/manifest.json"
+    ],
+    "Audi A3 Sportback 8V": [
+      "game/models/cars/manifest.json"
+    ],
+    "Renault Symbol (3rd gen)": [
+      "game/models/cars/manifest.json"
+    ],
+    "Box truck (cab-over, refrigerated box)": [
+      "game/models/traffic/manifest.json"
+    ],
+    "Box truck (LCT 3000 '95)": [
+      "game/models/traffic/manifest.json"
+    ],
+    "City bus (RoAZ-5236 type)": [
+      "game/models/traffic/manifest.json"
+    ],
+    "Yellow taxi sedan (generic 90s)": [
+      "game/models/traffic/manifest.json"
+    ],
+    "Pickup, Toyota Hilux 2014 double cab": [
+      "game/models/traffic/manifest.json"
+    ],
+    "Compact panel van (Kangoo type)": [
+      "game/models/traffic/manifest.json"
+    ],
+    "Passenger van / minibus (generic 90s)": [
+      "game/models/traffic/manifest.json"
+    ],
+    "European compact hatchback, 3-door (90s)": [
+      "game/models/traffic/manifest.json"
+    ],
+    "European city hatchback, 5-door (2010s)": [
+      "game/models/traffic/manifest.json"
+    ],
+    "125cc motorcycle (Yamaha YBR type)": [
+      "game/models/traffic/manifest.json"
+    ],
+    "Retro scooter (low poly)": [
+      "game/models/traffic/manifest.json"
     ]
   }
 }
