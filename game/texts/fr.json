@@ -2205,7 +2205,7 @@
       "game/assets/index-BKADp_PW.js"
     ],
     "Le moteur de نطيرو a dépassé le délai de démarrage": [
-      "game/features/runtime-readiness.mjs"
+      "game/features/text-runtime.mjs"
     ]
   },
   "sources": [
