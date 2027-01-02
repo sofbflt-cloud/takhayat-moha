@@ -25,11 +25,15 @@ The four city-centre GLBs are catalogued but are not automatically mounted into 
 - **Skoda Rapid Spaceback Algeria** — retained under assets/algerian-pack/vehicles/skoda-rapid-dz.glb; Wheel layout needs manual rig validation before driving integration.
 - **Toyota Algerian utility vehicle** — retained under assets/algerian-pack/vehicles/toyota-utility-dz.glb; Wheel layout and source scale need manual validation before driving integration.
 
+## Additional source models
+- **Toyota Dyna Box Algeria** — retained under assets/algerian-pack/source-models/toyota-dyna-box.blend; conversion and wheel-rig work remain before runtime use.
+
 ## Integrity exclusions
 - algerian-ambulance__extracted/source/ALGERIAN AMBULANCE 4.glb — Truncated GLB; declared file length exceeds extracted data and bufferViews reference missing bytes.
 - toyota-bus-algerian (1)__extracted/source/TOYOTA BUS ALGERIAN .glb — Truncated GLB; declared file length exceeds extracted data.
 - van-hool-a500-algerian-bus__extracted/source/van hool a500 algerian .glb — Truncated GLB; declared file length exceeds extracted data.
 - annaba-terraprinter.com.glb — Reference-only asset: measured geometry bounds are approximately 0.2m × 0.01m × 0.2m, not a city map.
+- peugeot-j5-algerian__extracted/source/j11 peugeot algerie .blend — Nested ZIP member failed CRC verification and was excluded from the integrity-safe extraction.
 
 The source archive contained no siren or other audio files. The game existing synthesized engine and siren systems remain in use.
 
@@ -38,15 +42,3 @@ The source archive contained no siren or other audio files. The game existing sy
 The archive contained no license, creator, or attribution records. The importer records this explicitly as unverified; confirm usage rights and add creator credits before distributing the imported models commercially.
 
 The import process concatenates the 33 numbered source parts into one ZIP, extracts nested archives with per-file CRC checks, rejects truncated GLBs, and normalizes wheel pivots and scale only for runtime-ready models.
-
-## Build and verification
-
-Run these commands from the repository root after changing imported models or their catalogue:
-
-- `npm test` — feature and vehicle-system tests.
-- `npm run patch:build` — idempotently injects the Algerian player and traffic catalogues.
-- `npm run verify` — checks runtime model paths, GLB containers, wheel pivots, city assets, and catalogues.
-- `npm run build:win` — creates the Windows installer.
-- `npm run mobile:verify` and the Android workflow — validates and packages the Android application.
-
-The five runtime vehicles are stored under `game/models/cars`; four city-centre GLBs are stored under `game/models/cities`. The six non-rigged vehicle models and the Annaba reference tile remain outside the game runtime package under `assets/algerian-pack`.

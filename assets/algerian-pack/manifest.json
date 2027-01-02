@@ -193,6 +193,15 @@
     "bytes": 10326632,
     "runtime": "reference-only; not a full city model"
   },
+  "sourceModels": [
+    {
+      "name": "Toyota Dyna Box Algeria",
+      "target": "assets/algerian-pack/source-models/toyota-dyna-box.blend",
+      "bytes": 83921740,
+      "format": "Blender source",
+      "runtime": "source-only; export and wheel-rig conversion required"
+    }
+  ],
   "rejected": [
     {
       "source": "algerian-ambulance__extracted/source/ALGERIAN AMBULANCE 4.glb",
@@ -209,6 +218,10 @@
     {
       "source": "annaba-terraprinter.com.glb",
       "reason": "Reference-only asset: measured geometry bounds are approximately 0.2m × 0.01m × 0.2m, not a city map."
+    },
+    {
+      "source": "peugeot-j5-algerian__extracted/source/j11 peugeot algerie .blend",
+      "reason": "Nested ZIP member failed CRC verification and was excluded from the integrity-safe extraction."
     }
   ],
   "audioAssetsFound": 0,
