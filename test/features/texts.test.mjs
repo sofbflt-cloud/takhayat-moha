@@ -136,8 +136,8 @@ test('language and optional touch controls are configured from the original Sett
   assert.ok(language.includes('tekh-language-setting'));
   assert.ok(language.includes('tekh-steering-mode-setting'));
   assert.ok(language.includes('applySteeringMode'));
-  assert.ok(!language.includes('tekh-arrows-setting'));
-  assert.ok(!language.includes('tekh-wheel-setting'));
+  assert.ok(language.includes("document.getElementById('tekh-arrows-setting')?.remove()"));
+  assert.ok(language.includes("document.getElementById('tekh-wheel-setting')?.remove()"));
   assert.ok(!language.includes('n11-language-toggle'));
   assert.ok(arrows.includes('setEnabled(enabled)'));
   assert.ok(mobileCss.includes('data-steering-mode="arrows"'));
