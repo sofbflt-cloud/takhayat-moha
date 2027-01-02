@@ -1,56 +1,65 @@
-/* Separate left/right touch steering; the original wheel stays in place. */
+/* Large exclusive steering controls occupy the former wheel zone. */
 #touch .touch-arrows {
-  position: absolute;
-  z-index: 30;
-  left: max(16px, env(safe-area-inset-left));
-  bottom: calc(min(46vh, 184px) + 20px);
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  pointer-events: auto;
-  touch-action: none;
-  user-select: none;
-  -webkit-user-select: none;
+  position:absolute;
+  z-index:34;
+  left:max(18px,env(safe-area-inset-left));
+  bottom:12px;
+  width:min(46vh,184px);
+  height:min(46vh,184px);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:clamp(9px,2.6vw,16px);
+  pointer-events:auto;
+  touch-action:none;
+  user-select:none;
+  -webkit-user-select:none;
 }
 #touch .touch-arrow {
-  display: grid;
-  place-items: center;
-  width: 50px;
-  height: 50px;
-  padding: 0;
-  border: 1px solid #ffffff55;
-  border-radius: 15px;
-  background: linear-gradient(145deg, #263741ef, #111a20ef);
-  color: #f5ead5;
-  font: 900 23px/1 Arial, sans-serif;
-  text-shadow: 0 1px 4px #000;
-  box-shadow: 0 6px 18px #0007, inset 0 1px #ffffff20;
-  cursor: pointer;
-  pointer-events: auto;
-  touch-action: none;
-  -webkit-tap-highlight-color: transparent;
+  display:grid;
+  place-items:center;
+  width:clamp(64px,20vw,86px);
+  height:clamp(64px,20vw,86px);
+  flex:0 0 auto;
+  padding:0;
+  border:1px solid #7ce5b899;
+  border-radius:23px;
+  background:linear-gradient(145deg,#164d39f5,#071b14f5);
+  color:#effff5;
+  font:900 clamp(26px,6vw,34px)/1 Arial,sans-serif;
+  text-shadow:0 1px 4px #0009;
+  box-shadow:0 9px 24px #0009,inset 0 1px #ffffff30,0 0 0 1px #051b12;
+  cursor:pointer;
+  pointer-events:auto;
+  touch-action:none;
+  -webkit-tap-highlight-color:transparent;
 }
 #touch .touch-arrow.is-pressed {
-  border-color: #f4ce83;
-  background: linear-gradient(145deg, #d49b42, #875a20);
-  color: #17130d;
-  transform: translateY(1px) scale(.97);
+  border-color:#f0fbf4;
+  background:linear-gradient(145deg,#32c88a,#08774e);
+  color:#03160d;
+  transform:translateY(2px) scale(.96);
 }
-#ui :is(button, label, input, select, textarea, span, p, small, b, strong, h1, h2, h3, h4, output, kbd),
-#touch :is(button, b) {
-  -webkit-text-stroke: .13px currentColor;
-  text-rendering: optimizeLegibility;
+html[data-steering-mode="arrows"] #ui.phone #touch .whl {
+  display:none!important;
 }
-@media (max-height: 520px) {
-  #touch .touch-arrow { width: 44px; height: 44px; border-radius: 13px; font-size: 21px; }
-  #touch .touch-arrows { gap: 8px; bottom: calc(min(46vh, 160px) + 18px); }
+html[data-steering-mode="wheel"] #ui.phone #touch .touch-arrows {
+  display:none!important;
 }
-@media (prefers-reduced-motion: reduce) {
-  #touch .touch-arrow { transition: none; }
+#ui :is(button,label,input,select,textarea,span,p,small,b,strong,h1,h2,h3,h4,output,kbd),
+#touch :is(button,b) {
+  -webkit-text-stroke:.13px currentColor;
+  text-rendering:optimizeLegibility;
+}
+@media (max-height:520px) {
+  #touch .touch-arrow {width:64px;height:64px;border-radius:19px;font-size:27px}
+  #touch .touch-arrows {width:min(46vh,150px);height:min(46vh,150px);bottom:12px;gap:9px}
+}
+@media (prefers-reduced-motion:reduce) {
+  #touch .touch-arrow {transition:none}
 }
 
-
-/* Mobile control preferences live in Settings, not in the permanent driving HUD. */
+/* Settings cards use the same compact, exclusive control selector. */
 #sets .tekhyat-control-setting {
   grid-template-columns: minmax(104px, 30%) minmax(0, 1fr);
   align-items: center;
@@ -90,9 +99,9 @@
   transition: background .16s ease, border-color .16s ease, transform .16s ease;
 }
 #sets .tekh-control-setting .chips button.on {
-  border-color: #e9b44c;
+  border-color: #21b879;
   background: linear-gradient(145deg,#e7b85e,#a8712c);
-  color: #17130b;
+  color: #03140c;
   box-shadow: 0 5px 14px #0005,inset 0 1px #fff8;
 }
 html[data-locale="ar"] #sets .tekh-control-setting [lang="fr"],
@@ -121,3 +130,65 @@ html[data-steering-wheel="0"] #ui.phone #touch .whl {
   #sets .tekhyat-control-setting { padding: 7px 0; }
   #sets .tekh-control-setting .chips button { min-height: 36px; padding: 5px 9px; }
 }
+
+
+/* NATIRU — Algerian night-drive identity: asphalt, emerald and flag red. */
+:root {
+  --ink:#f1f8f3;
+  --dim:#a8b9ad;
+  --panel:#08170feF;
+  --line:#dffff01e;
+  --gold:#21b879;
+  --red:#df4d50;
+  --sea:#54c7c2;
+}
+html,body {background:#07140d}
+button {
+  border-color:#ffffff24;
+  background:linear-gradient(145deg,#10291eeb,#08160fec);
+  box-shadow:0 5px 16px #0004;
+}
+button:hover {background:linear-gradient(145deg,#194432f2,#0b1c14f2)}
+button.on {border-color:#51d99c;color:#9ef0c8}
+.primary {
+  background:linear-gradient(135deg,#28c487,#0c8055);
+  border-color:#7ce5b8;
+  color:#04150c;
+}
+.primary:hover {background:linear-gradient(135deg,#52dda0,#16986a)}
+.load {
+  background:radial-gradient(ellipse at 50% 110%,#164c35 0,#0a2418 42%,#050d09 100%);
+}
+.load:before {
+  content:"";
+  position:absolute;
+  inset:0;
+  opacity:.27;
+  pointer-events:none;
+  background:
+    linear-gradient(110deg,transparent 0 46%,#a5edc51c 46.2% 46.6%,transparent 46.8%),
+    linear-gradient(70deg,transparent 0 53%,#df4d5024 53.2% 53.6%,transparent 53.8%),
+    repeating-linear-gradient(90deg,transparent 0 46px,#ffffff08 47px 48px);
+}
+.load h1 span {color:#57d99a}
+.bar i {background:linear-gradient(90deg,#0c8055,#54c7c2)}
+.opening {background:#030a06}
+.opening .opening-skip {
+  background:linear-gradient(135deg,#31ca88,#0a7952);
+  border-color:#9cf0c8;
+  color:#03130b;
+  box-shadow:0 8px 26px #000b,inset 0 1px #ffffff55;
+}
+#sets .tekh-control-setting .chips button {
+  border-color:#a5e9c033;
+  background:linear-gradient(145deg,#102b20,#09170f);
+  color:#eaf6ee;
+}
+#sets .tekh-control-setting .chips button.on {
+  border-color:#a7f0c9;
+  background:linear-gradient(135deg,#2bc387,#0d7650);
+  color:#04140b;
+}
+#sets .tekh-control-setting [lang="ar"],
+#sets .tekh-control-setting [lang="fr"] {letter-spacing:0}
+#sets .tekh-setting-option:focus-visible {outline-color:#8beabc}
