@@ -1,10 +1,10 @@
-# Editable game text catalog
+# ملف نصوص لعبة TEKHYAT N11
 
-The game loads `game/texts/ar.json` at runtime through `game/features/text-loader.mjs`.
+الملف الرئيسي القابل للتعديل هو `ar.json`، ويُحمَّل تلقائياً عند تشغيل اللعبة.
 
-## Editing a phrase
+## طريقة التعديل
 
-The `texts` object maps the exact original phrase to the phrase shown in the game:
+داخل `texts`، المفتاح هو العبارة الأصلية التي تستخدمها ملفات اللعبة، والقيمة هي العبارة التي ستظهر للاعب. غيّر القيمة فقط واترك المفتاح كما هو.
 
 ```json
 {
@@ -15,15 +15,20 @@ The `texts` object maps the exact original phrase to the phrase shown in the gam
 }
 ```
 
-Keep the left-hand key (the original source phrase) unchanged and edit only its value. This preserves the connection to the original UI phrase and avoids editing the minified game bundle.
+## ربط العبارات بمصادرها
 
-## Where the original phrases come from
+القسم `references` يربط كل مفتاح بمسار الملف الأصلي الذي وُجدت فيه العبارة. هكذا تستطيع معرفة مكان النص داخل المشروع من دون البحث يدوياً. المصادر الأساسية هي:
 
-- `game/assets/index-BKADp_PW.js`: compiled core game menus, missions, vehicle descriptions, map labels, and in-game messages.
-- `game/features/ui.mjs`: the additional vehicle, controller, road, and HUD settings panel.
-- `game/features/boot.mjs`, `road-systems.mjs`, and `vehicle-systems.mjs`: runtime notifications and driving-system messages.
-- `game/index.html`: page title and accessible metadata.
+- `game/assets/index-BKADp_PW.js`: القوائم الأساسية ورسائل اللعبة والمركبات والخرائط.
+- `game/features/ui.mjs`: مركز الإعدادات والتحكم.
+- `game/features/boot.mjs`: رسائل بدء التشغيل.
+- `game/features/controls.mjs`: رسائل التحكم.
+- `game/features/road-systems.mjs`: رسائل الطريق.
+- `game/features/vehicle-systems.mjs`: رسائل أنظمة السيارة.
+- `game/index.html`: عنوان الصفحة والنصوص الوصفية.
 
-The loader applies exact phrase matches to visible text nodes and common text attributes, including content created later and open Shadow DOM panels. Dynamic messages that combine changing values are kept intact unless their complete rendered phrase is present in the catalog.
+## ملاحظات
 
-This keeps the game bundle stable while making the displayed text easy to customize from one file.
+يطبّق محمّل النصوص المطابقة التامة على النصوص الظاهرة وسمات العناوين والوصف، بما فيها العناصر التي تُنشأ أثناء اللعب ولوحات Shadow DOM المفتوحة. لا يغيّر نصوص الأكواد أو ملفات JavaScript نفسها.
+
+الرسائل التي تُركّب من أجزاء ومتغيرات وقت التشغيل قد تحتاج إلى إضافة العبارة النهائية كاملة إلى `texts` حتى تُطابق القاموس. مفاتيح المصدر تبقى ثابتة لضمان استمرار الارتباط بملفات اللعبة.
