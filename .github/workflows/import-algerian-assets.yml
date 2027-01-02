@@ -7,6 +7,7 @@ on:
       - ".github/workflows/import-algerian-assets.yml"
       - "scripts/import-algerian-assets.mjs"
       - "scripts/patch-build.mjs"
+      - "scripts/verify-build.mjs"
   workflow_dispatch:
 
 permissions:
