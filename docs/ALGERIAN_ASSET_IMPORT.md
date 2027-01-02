@@ -38,3 +38,15 @@ The source archive contained no siren or other audio files. The game existing sy
 The archive contained no license, creator, or attribution records. The importer records this explicitly as unverified; confirm usage rights and add creator credits before distributing the imported models commercially.
 
 The import process concatenates the 33 numbered source parts into one ZIP, extracts nested archives with per-file CRC checks, rejects truncated GLBs, and normalizes wheel pivots and scale only for runtime-ready models.
+
+## Build and verification
+
+Run these commands from the repository root after changing imported models or their catalogue:
+
+- `npm test` — feature and vehicle-system tests.
+- `npm run patch:build` — idempotently injects the Algerian player and traffic catalogues.
+- `npm run verify` — checks runtime model paths, GLB containers, wheel pivots, city assets, and catalogues.
+- `npm run build:win` — creates the Windows installer.
+- `npm run mobile:verify` and the Android workflow — validates and packages the Android application.
+
+The five runtime vehicles are stored under `game/models/cars`; four city-centre GLBs are stored under `game/models/cities`. The six non-rigged vehicle models and the Annaba reference tile remain outside the game runtime package under `assets/algerian-pack`.
