@@ -12,6 +12,8 @@ permissions:
 jobs:
   android-apk:
     runs-on: ubuntu-latest
+    env:
+      RELEASE_SIGNING_ENABLED: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' && secrets.ANDROID_KEYSTORE_PASSWORD != '' && secrets.ANDROID_KEY_ALIAS != '' && secrets.ANDROID_KEY_PASSWORD != '' }}
     steps:
       - uses: actions/checkout@v4
       - name: Detect complete game source
@@ -67,14 +69,57 @@ jobs:
           AAPT="$ANDROID_HOME/build-tools/35.0.0/aapt"
           test -s "$APK"
           "$AAPT" dump badging "$APK" | tee /tmp/tekhyat-apk-badging.txt
-          grep -F "package: name='dz.tekhyat.n11.debug' versionCode='142' versionName='1.4.2-debug'" /tmp/tekhyat-apk-badging.txt
+          grep -F "package: name='dz.tekhyat.n11.debug' versionCode='143' versionName='1.4.3-debug'" /tmp/tekhyat-apk-badging.txt
           grep -F "sdkVersion:'21'" /tmp/tekhyat-apk-badging.txt
           grep -F "targetSdkVersion:'35'" /tmp/tekhyat-apk-badging.txt
       - name: Upload universal Android APK
         if: ${{ steps.source.outputs.complete == 'true' }}
         uses: actions/upload-artifact@v4
         with:
-          name: tekhyat-n11-android-universal-1.4.2
+          name: tekhyat-n11-android-debug-1.4.3
           path: mobile/android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 30
+      - name: Prepare persistent Android release keystore
+        if: ${{ steps.source.outputs.complete == 'true' && env.RELEASE_SIGNING_ENABLED == 'true' }}
+        shell: bash
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          set -euo pipefail
+          SIGNING_DIR="$RUNNER_TEMP/tekhyat-signing"
+          mkdir -p "$SIGNING_DIR"
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$SIGNING_DIR/release.jks"
+          test -s "$SIGNING_DIR/release.jks"
+          echo "ANDROID_KEYSTORE_FILE=$SIGNING_DIR/release.jks" >> "$GITHUB_ENV"
+      - name: Build fixed-key signed release APK
+        if: ${{ steps.source.outputs.complete == 'true' && env.RELEASE_SIGNING_ENABLED == 'true' }}
+        working-directory: mobile/android
+        env:
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: gradle --no-daemon --stacktrace lintRelease assembleRelease
+      - name: Verify signed release APK
+        if: ${{ steps.source.outputs.complete == 'true' && env.RELEASE_SIGNING_ENABLED == 'true' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          APK="mobile/android/app/build/outputs/apk/release/app-release.apk"
+          AAPT="$ANDROID_HOME/build-tools/35.0.0/aapt"
+          APKSIGNER="$ANDROID_HOME/build-tools/35.0.0/apksigner"
+          test -s "$APK"
+          "$APKSIGNER" verify --verbose "$APK"
+          "$AAPT" dump badging "$APK" | tee /tmp/tekhyat-release-badging.txt
+          grep -F "package: name='dz.tekhyat.n11' versionCode='143' versionName='1.4.3'" /tmp/tekhyat-release-badging.txt
+      - name: Upload fixed-key signed release APK
+        if: ${{ steps.source.outputs.complete == 'true' && env.RELEASE_SIGNING_ENABLED == 'true' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: tekhyat-n11-android-signed-release-1.4.3
+          path: mobile/android/app/build/outputs/apk/release/app-release.apk
+          if-no-files-found: error
+          retention-days: 30
+      - name: Explain skipped release signing
+        if: ${{ steps.source.outputs.complete == 'true' && env.RELEASE_SIGNING_ENABLED != 'true' }}
+        run: echo "::notice title=Signing key required::Configure ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS and ANDROID_KEY_PASSWORD repository secrets to create the persistent signed release APK."
