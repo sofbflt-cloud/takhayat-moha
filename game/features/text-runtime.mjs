@@ -4,6 +4,10 @@ const SKIP_TAGS = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT', 'TEXTAREA', 'CODE', 'P
 const ARABIC_SCRIPT = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]/;
 
 const FRENCH_FALLBACKS = Object.freeze({
+  'إعدادات التحكم متاحة من قائمة الإعدادات.': 'Les réglages des commandes sont disponibles dans le menu Paramètres',
+  'التحكم بالأسهم': 'Commandes directionnelles',
+  'انعطاف يسار': 'Tourner à gauche',
+  'انعطاف يمين': 'Tourner à droite',
   'الصغيرة': 'Petite citadine',
   'انتهت مهلة انتظار محرك TEKHYAT N11': 'Le moteur TEKHYAT N11 a dépassé le délai de démarrage',
   'تخياط · الصابلات': 'TEKHYAT · Les Sablettes',
