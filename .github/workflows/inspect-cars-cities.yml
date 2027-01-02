@@ -1,4 +1,4 @@
-name: Inspect CARS AND CITIS ALGIRAN release
+name: Inspect CARS AND CITIS source repository
 
 on:
   push:
@@ -11,300 +11,99 @@ permissions:
   contents: read
 
 jobs:
-  inspect-assets:
+  inspect-source:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
-      - name: Download and verify all release archives
+      - name: Download all 33 source packages and inspect ZIP layout
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p "$RUNNER_TEMP/natiru-release"
-          cd "$RUNNER_TEMP/natiru-release"
-          declare -A EXPECTED=(
-            ["CARS.ALGIRAN1.zip"]="cb408833668cbfef8aed97232efe1585bdeece8a91830975e7aa5ff1c0c2d143"
-            ["CARS.ALGIRAN2.zip"]="24736f9775ea0dc60b89692daa47053075e9592a45f16bf2733667180ae355ea"
-            ["CARS.ALGIRAN3.zip"]="74a1092d00abba2f7b0ab09401f5ce5bdfa88599d4363a394eab7af851d9bfb6"
-            ["CARS.ALGIRAN4.zip"]="eec1a02c1096913bfc34b7e87a496fd1b42a0931b6fe3d093e481d5ec8db5f0f"
-          )
-          for name in "CARS.ALGIRAN1.zip" "CARS.ALGIRAN2.zip" "CARS.ALGIRAN3.zip" "CARS.ALGIRAN4.zip"; do
+          ROOT="$RUNNER_TEMP/cars-cities-source"
+          mkdir -p "$ROOT/parts" "$ROOT/extracted"
+          cd "$ROOT/parts"
+          for n in $(seq -w 1 33); do
+            name="CARS ALGIRAN${n}.zip"
+            url="https://raw.githubusercontent.com/sofbflt-cloud/CARS-AND-CITIS/main/${name// /%20}"
             echo "::group::Download $name"
-            curl --fail --location --retry 4 --retry-all-errors --connect-timeout 30 \
-              "https://github.com/sofbflt-cloud/takhayat-moha/releases/download/CARS-AND-CITIS/$name" \
-              --output "$name"
-            actual="$(sha256sum "$name" | cut -d' ' -f1)"
-            expected="${EXPECTED[$name]}"
-            test "$actual" = "$expected" || { echo "SHA256 mismatch for $name"; exit 1; }
-            file "$name"
-            ls -lh "$name"
-            echo "SHA256 verified: $actual"
+            curl --fail --location --retry 4 --retry-all-errors --connect-timeout 30 "$url" -o "$name"
+            test -s "$name"
+            sha256sum "$name"
+            stat -c '%n %s bytes' "$name"
             echo "::endgroup::"
           done
-          cat CARS.ALGIRAN1.zip CARS.ALGIRAN2.zip CARS.ALGIRAN3.zip CARS.ALGIRAN4.zip > CARS.ALGIRAN.full.zip
-          echo "::group::Validate reconstructed archive"
-          file CARS.ALGIRAN.full.zip
-          ls -lh CARS.ALGIRAN.full.zip
-          unzip -tqq CARS.ALGIRAN.full.zip
-          echo "All four volumes reconstructed and ZIP integrity passed."
-          echo "::endgroup::"
-      - name: Inspect archive contents and 3D model metadata
-        shell: bash
-        run: |
           python3 - <<'PY'
-          import json, os, re, struct, zipfile
+          import json, os, zipfile, hashlib, shutil, re
           from pathlib import Path, PurePosixPath
-
-          root = Path(os.environ["RUNNER_TEMP"]) / "natiru-release"
-          extract = root / "extracted"
-          extract.mkdir()
-          report = {"release": "CARS AND CITIS ALGIRAN", "archives": [], "assets": [], "warnings": []}
-          model_ext = {".glb", ".gltf", ".fbx", ".obj", ".blend", ".dae", ".3ds", ".stl", ".ply", ".usd", ".usdz"}
-          map_ext = {".json", ".bin", ".map", ".osm", ".pbf", ".gpx", ".geojson"}
-          audio_ext = {".mp3", ".wav", ".ogg", ".flac", ".m4a"}
-          name_pattern = re.compile(r"police|cop|ambul|siren|truck|lorry|bus|car|vehicle|city|ville|map|alger|oran|constant|algeria|dz|polizei|ambulance", re.I)
-
-          def inspect_glb(path):
-              try:
-                  with path.open("rb") as f:
-                      header = f.read(20)
-                      if len(header) < 20 or header[:4] != b"glTF":
-                          return {"valid_glb_header": False}
-                      version, total, chunk_len, chunk_type = struct.unpack("<IIII", header[4:20])
-                      if version != 2 or chunk_type != 0x4E4F534A or chunk_len > min(total, 64*1024*1024):
-                          return {"valid_glb_header": False, "version": version, "declared_bytes": total}
-                      meta = json.loads(f.read(chunk_len).decode("utf-8").rstrip(" \t\r\n\0"))
-                      return {
-                          "valid_glb_header": True, "version": version, "declared_bytes": total,
-                          "asset_version": meta.get("asset", {}).get("version"),
-                          "generator": meta.get("asset", {}).get("generator"),
-                          "scene_names": [x.get("name") for x in meta.get("scenes", [])[:20]],
-                          "nodes": [x.get("name") for x in meta.get("nodes", [])[:120]],
-                          "meshes": [x.get("name") for x in meta.get("meshes", [])[:60]],
-                          "materials": [x.get("name") for x in meta.get("materials", [])[:60]],
-                          "extensions_used": meta.get("extensionsUsed", []),
-                          "position_bounds": [
-                              {"accessor": primitive.get("attributes", {}).get("POSITION"),
-                               "min": meta.get("accessors", [])[primitive.get("attributes", {}).get("POSITION", -1)].get("min"),
-                               "max": meta.get("accessors", [])[primitive.get("attributes", {}).get("POSITION", -1)].get("max")}
-                              for mesh in meta.get("meshes", []) for primitive in mesh.get("primitives", [])
-                              if isinstance(primitive.get("attributes", {}).get("POSITION"), int)
-                              and primitive.get("attributes", {}).get("POSITION") < len(meta.get("accessors", []))
-                          ][:80],
-                      }
-              except Exception as e:
-                  return {"valid_glb_header": False, "error": str(e)[:240]}
-
-          for archive in sorted(root.glob("CARS.ALGIRAN.full.zip")):
-              files = []
-              with zipfile.ZipFile(archive) as z:
-                  bad = z.testzip()
-                  if bad:
-                      raise SystemExit(f"CRC failure in {archive.name}: {bad}")
-                  members = z.infolist()
-                  total_uncompressed = 0
-                  for info in members:
-                      if info.is_dir():
-                          continue
-                      rel = PurePosixPath(info.filename)
-                      if rel.is_absolute() or ".." in rel.parts or (info.flag_bits & 1):
-                          raise SystemExit(f"Unsafe/encrypted zip member in {archive.name}: {info.filename}")
-                      total_uncompressed += info.file_size
-                      suffix = Path(info.filename).suffix.lower()
-                      record = {"path": info.filename, "bytes": info.file_size, "ext": suffix}
-                      files.append(record)
-                      out = extract.joinpath(*rel.parts)
-                      out.parent.mkdir(parents=True, exist_ok=True)
-                      with z.open(info) as src, out.open("wb") as dst:
-                          import shutil
-                          shutil.copyfileobj(src, dst)
-                  report["archives"].append({
-                      "name": archive.name, "archive_bytes": archive.stat().st_size,
-                      "files": len(files), "uncompressed_bytes": total_uncompressed,
-                      "extensions": dict(sorted(__import__("collections").Counter(f["ext"] or "[no extension]" for f in files).items())),
-                      "file_list": files
-                  })
-
-          nested_archives = []
-          processed_archives = set()
-          nested_bytes = 0
-          for depth in range(6):
-              candidates = [p for p in sorted(extract.rglob("*.zip")) if str(p.resolve()) not in processed_archives]
-              if not candidates:
-                  break
-              for nested in candidates:
-                  processed_archives.add(str(nested.resolve()))
-                  try:
-                      with zipfile.ZipFile(nested) as z:
-                          members = [x for x in z.infolist() if not x.is_dir()]
-                          expanded = sum(x.file_size for x in members)
-                          nested_bytes += expanded
-                          if nested_bytes > 5 * 1024 * 1024 * 1024:
-                              raise RuntimeError("Nested archives exceed the 5 GiB extraction safety limit")
-                          target = nested.parent / (nested.stem + "__extracted")
-                          count = 0
-                          crc_failures = []
-                          for info in members:
-                              rel = PurePosixPath(info.filename)
-                              mode = (info.external_attr >> 16) & 0xFFFF
-                              import stat
-                              if rel.is_absolute() or ".." in rel.parts or (info.flag_bits & 1) or stat.S_ISLNK(mode):
-                                  raise RuntimeError(f"Unsafe/encrypted zip member: {info.filename}")
-                              out = target.joinpath(*rel.parts)
-                              out.parent.mkdir(parents=True, exist_ok=True)
-                              try:
-                                  with z.open(info) as src, out.open("wb") as dst:
-                                      import shutil
-                                      shutil.copyfileobj(src, dst)
-                              except zipfile.BadZipFile as crc_error:
-                                  # Keep the extracted bytes for structural inspection, but never label a CRC-failed asset as trusted.
-                                  crc_failures.append({"member": info.filename, "error": str(crc_error)[:180]})
-                              count += 1
-                          nested_archives.append({
-                              "path": nested.relative_to(extract).as_posix(),
-                              "files": count,
-                              "uncompressed_bytes": expanded,
-                              "extract_folder": target.relative_to(extract).as_posix(),
-                              "depth": depth + 1,
-                              "crc_failures": crc_failures,
-                              "status": "extracted_with_crc_warnings" if crc_failures else "extracted"
-                          })
-                  except Exception as e:
-                      nested_archives.append({
-                          "path": nested.relative_to(extract).as_posix(),
-                          "status": "not_extracted",
-                          "error": str(e)[:300]
-                      })
-
-          report["nested_archives"] = nested_archives
-          print("=== NESTED ZIP PACKAGES ===")
-          for package in nested_archives:
-              print(json.dumps(package, ensure_ascii=False))
-
-          for path in sorted(extract.rglob("*")):
-              if not path.is_file():
-                  continue
-              rel = path.relative_to(extract).as_posix()
-              ext = path.suffix.lower()
-              if ext in model_ext:
-                  detail = inspect_glb(path) if ext == ".glb" else {}
-                  report["assets"].append({"kind": "3d_model", "path": rel, "bytes": path.stat().st_size, **detail})
-              elif ext in audio_ext:
-                  report["assets"].append({"kind": "audio", "path": rel, "bytes": path.stat().st_size})
-              elif ext in map_ext and (name_pattern.search(rel) or ext in {".osm", ".pbf", ".geojson"}):
-                  entry = {"kind": "map_or_data", "path": rel, "bytes": path.stat().st_size}
-                  if ext == ".json" and path.stat().st_size < 4_000_000:
-                      try:
-                          obj = json.loads(path.read_text(encoding="utf-8-sig"))
-                          entry["json_type"] = type(obj).__name__
-                          if isinstance(obj, dict):
-                              entry["top_level_keys"] = list(obj.keys())[:60]
-                              for key in ("name", "city", "title", "description", "version", "models", "vehicles", "cars", "buildings", "features", "objects"):
-                                  if key in obj:
-                                      value = obj[key]
-                                      entry[key] = value if isinstance(value, (str, int, float, bool)) else f"{type(value).__name__} ({len(value) if hasattr(value,'__len__') else 'n/a'})"
-                          elif isinstance(obj, list):
-                              entry["items"] = len(obj)
-                              entry["first_item"] = obj[0] if obj else None
-                      except Exception as e:
-                          entry["json_error"] = str(e)[:200]
-                  report["assets"].append(entry)
-              elif ext != ".zip" and name_pattern.search(rel):
-                  report["assets"].append({"kind": "named_file", "path": rel, "bytes": path.stat().st_size, "ext": ext})
-
-          report["totals"] = {
-              "archives": len(report["archives"]),
-              "archive_files": sum(x["files"] for x in report["archives"]),
-              "archive_uncompressed_bytes": sum(x["uncompressed_bytes"] for x in report["archives"]),
-              "3d_models": sum(x["kind"] == "3d_model" for x in report["assets"]),
-              "audio_files": sum(x["kind"] == "audio" for x in report["assets"]),
-              "map_or_data_files": sum(x["kind"] == "map_or_data" for x in report["assets"]),
-              "nested_zip_packages": len(report["nested_archives"]),
-              "nested_uncompressed_bytes": nested_bytes,
-          }
-          (root / "asset-inventory.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
-          print("=== RELEASE INVENTORY SUMMARY ===")
-          print(json.dumps(report["totals"], ensure_ascii=False, indent=2))
-          for archive in report["archives"]:
-              print(f"\n--- {archive['name']} | {archive['files']} files | {archive['uncompressed_bytes']} bytes ---")
-              for file in archive["file_list"]:
-                  print(f"{file['bytes']:>12}  {file['path']}")
-          print("\n=== RECOGNIZED ASSETS ===")
-          for asset in report["assets"]:
-              print(json.dumps(asset, ensure_ascii=False))
-          print("\n=== INVENTORY JSON: " + str(root / "asset-inventory.json") + " ===")
+          root=Path(os.environ["RUNNER_TEMP"])/"cars-cities-source"
+          parts=root/"parts"
+          files=sorted(parts.glob("CARS ALGIRAN*.zip"))
+          report={"source":"sofbflt-cloud/CARS-AND-CITIS","parts":[],"archives":[],"assets":[],"warnings":[]}
+          for p in files:
+            rec={"name":p.name,"bytes":p.stat().st_size,"sha256":hashlib.sha256(p.read_bytes()).hexdigest()}
+            try:
+              with zipfile.ZipFile(p) as z:
+                bad=z.testzip()
+                rec.update({"zip_valid":bad is None,"members":len([x for x in z.infolist() if not x.is_dir()]),"first_member":next((x.filename for x in z.infolist() if not x.is_dir()),None)})
+                if bad: rec["bad_member"]=bad
+            except Exception as e:
+              rec.update({"zip_valid":False,"zip_error":str(e)[:240]})
+            report["parts"].append(rec)
+          combined=root/"CARS-AND-CITIS-combined.zip"
+          with combined.open("wb") as out:
+            for p in files:
+              with p.open("rb") as src: shutil.copyfileobj(src,out)
+          combined_valid=False
+          try:
+            with zipfile.ZipFile(combined) as z:
+              bad=z.testzip()
+              combined_valid=bad is None
+              report["combined"]={"bytes":combined.stat().st_size,"zip_valid":combined_valid,"members":len([x for x in z.infolist() if not x.is_dir()]),"bad_member":bad}
+              if combined_valid:
+                for info in z.infolist():
+                  if info.is_dir(): continue
+                  rel=PurePosixPath(info.filename)
+                  if rel.is_absolute() or ".." in rel.parts or (info.flag_bits & 1):
+                    raise RuntimeError("Unsafe/encrypted archive member: "+info.filename)
+                  target=root/"extracted"
+                  dest=target.joinpath(*rel.parts)
+                  dest.parent.mkdir(parents=True,exist_ok=True)
+                  with z.open(info) as src, dest.open("wb") as dst: shutil.copyfileobj(src,dst)
+          except Exception as e:
+            report["combined"]={"bytes":combined.stat().st_size,"zip_valid":False,"zip_error":str(e)[:400]}
+          if not combined_valid:
+            for p,rec in zip(files,report["parts"]):
+              if not rec.get("zip_valid"): continue
+              with zipfile.ZipFile(p) as z:
+                for info in z.infolist():
+                  if info.is_dir(): continue
+                  rel=PurePosixPath(info.filename)
+                  if rel.is_absolute() or ".." in rel.parts or (info.flag_bits & 1):
+                    raise RuntimeError("Unsafe/encrypted archive member: "+info.filename)
+                  dest=(root/"extracted"/p.stem).joinpath(*rel.parts)
+                  dest.parent.mkdir(parents=True,exist_ok=True)
+                  with z.open(info) as src, dest.open("wb") as dst: shutil.copyfileobj(src,dst)
+          ex=root/"extracted"
+          exts={".glb",".gltf",".fbx",".obj",".blend",".dae",".3ds",".stl",".ply",".usd",".usdz",".mp3",".wav",".ogg",".flac",".m4a",".json",".bin",".geojson",".osm",".pbf",".gpx"}
+          for p in sorted(ex.rglob("*")):
+            if p.is_file() and p.suffix.lower() in exts:
+              report["assets"].append({"path":p.relative_to(ex).as_posix(),"bytes":p.stat().st_size,"extension":p.suffix.lower()})
+          report["totals"]={"parts":len(files),"valid_individual_zip_parts":sum(bool(x.get("zip_valid")) for x in report["parts"]),"combined_zip_valid":combined_valid,"assets":len(report["assets"]),"glb":sum(x["extension"]==".glb" for x in report["assets"]),"gltf":sum(x["extension"]==".gltf" for x in report["assets"]),"audio":sum(x["extension"] in {".mp3",".wav",".ogg",".flac",".m4a"} for x in report["assets"]),"data":sum(x["extension"] in {".json",".bin",".geojson",".osm",".pbf",".gpx"} for x in report["assets"])}
+          (root/"asset-inventory.json").write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding="utf-8")
+          print("SOURCE_INVENTORY_SUMMARY="+json.dumps(report["totals"],ensure_ascii=False))
+          print("COMBINED_ARCHIVE="+json.dumps(report.get("combined",{}),ensure_ascii=False))
+          for x in report["parts"]: print("PART "+json.dumps(x,ensure_ascii=False))
+          for x in report["assets"]: print("ASSET "+json.dumps(x,ensure_ascii=False))
+          if not combined_valid and report["totals"]["valid_individual_zip_parts"]==0:
+            raise SystemExit("No valid ZIP archive found; parts are not independently valid ZIPs and concatenation failed.")
           PY
-
-      - name: Validate imported GLB assets with Khronos validator
-        shell: bash
-        run: |
-          set -euo pipefail
-          cd "$RUNNER_TEMP/natiru-release"
-          npm install --no-save gltf-validator
-          node <<'NODE'
-          const fs = require('node:fs');
-          const path = require('node:path');
-          const validator = require('gltf-validator');
-          const root = path.join(process.env.RUNNER_TEMP, 'natiru-release', 'extracted');
-          const result = { validator: 'Khronos glTF-Validator', files: [], totals: { valid: 0, invalid: 0, errors: 0, warnings: 0 } };
-          const filePaths = [];
-          function scan(dir) {
-            for (const entry of fs.readdirSync(dir, {withFileTypes:true})) {
-              const full = path.join(dir, entry.name);
-              if (entry.isDirectory()) scan(full);
-              else if (/\.glb$/i.test(entry.name)) filePaths.push(full);
-            }
-          }
-          scan(root);
-          (async () => {
-            for (const file of filePaths) {
-              const bytes = fs.readFileSync(file);
-              const actualLength = bytes.length;
-              const declaredLength = bytes.length >= 12 ? bytes.readUInt32LE(8) : 0;
-              const candidates = [{ label:'original', bytes:new Uint8Array(bytes) }];
-              if (declaredLength > actualLength && declaredLength <= actualLength + 2*1024*1024) {
-                const padded = Buffer.alloc(declaredLength);
-                bytes.copy(padded);
-                candidates.push({label:'zero-padded-tail-candidate',bytes:new Uint8Array(padded)});
-              }
-              let chosen = null;
-              for (const candidate of candidates) {
-                try {
-                  const report = await validator.validateBytes(candidate.bytes, {uri:path.relative(root,file), format:'glb', maxIssues:1000, writeTimestamp:false});
-                  const errors = report.issues?.numErrors ?? 0;
-                  const warnings = report.issues?.numWarnings ?? 0;
-                  const record = {path:path.relative(root,file), bytes:actualLength, declared_bytes:declaredLength, candidate:candidate.label,
-                    errors, warnings, infos:report.issues?.numInfos ?? 0,
-                    error_codes:(report.issues?.messages ?? []).filter(x=>x.severity===0).slice(0,10).map(x=>x.code),
-                    warning_codes:(report.issues?.messages ?? []).filter(x=>x.severity===1).slice(0,10).map(x=>x.code)};
-                  if (!chosen || errors < chosen.errors) chosen = record;
-                  if (errors === 0) break;
-                } catch (error) {
-                  const record = {path:path.relative(root,file), bytes:actualLength, declared_bytes:declaredLength, candidate:candidate.label,
-                    errors:1,warnings:0,error:String(error).slice(0,500)};
-                  if (!chosen || record.errors < chosen.errors) chosen = record;
-                }
-              }
-              chosen.valid = chosen.errors === 0 && chosen.candidate === 'original' && declaredLength === actualLength;
-              chosen.salvage_candidate_valid = chosen.errors === 0 && chosen.candidate === 'zero-padded-tail-candidate';
-              result.totals[chosen.valid || chosen.salvage_candidate_valid ? 'valid' : 'invalid']++;
-              result.totals.errors += chosen.errors;
-              result.totals.warnings += chosen.warnings;
-              result.files.push(chosen);
-              console.log(JSON.stringify(chosen));
-            }
-            const output = path.join(process.env.RUNNER_TEMP, 'natiru-release', 'gltf-validation.json');
-            fs.writeFileSync(output, JSON.stringify(result, null, 2));
-            console.log('GLTF_VALIDATION_SUMMARY=' + JSON.stringify(result.totals));
-          })().catch(error=>{console.error(error);process.exit(1)});
-          NODE
-
-      - name: Upload inspected inventory
+      - name: Upload complete source inventory and extracted assets
         uses: actions/upload-artifact@v4
         with:
-          name: cars-cities-asset-inventory
+          name: cars-cities-source-inspection
           path: |
-            ${{ runner.temp }}/natiru-release/asset-inventory.json
-            ${{ runner.temp }}/natiru-release/gltf-validation.json
+            ${{ runner.temp }}/cars-cities-source/asset-inventory.json
+            ${{ runner.temp }}/cars-cities-source/extracted/**
           if-no-files-found: error
           retention-days: 14
