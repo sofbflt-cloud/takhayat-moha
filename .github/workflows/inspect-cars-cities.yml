@@ -127,9 +127,6 @@ jobs:
                   processed_archives.add(str(nested.resolve()))
                   try:
                       with zipfile.ZipFile(nested) as z:
-                          bad = z.testzip()
-                          if bad:
-                              raise RuntimeError(f"CRC failure at {bad}")
                           members = [x for x in z.infolist() if not x.is_dir()]
                           expanded = sum(x.file_size for x in members)
                           nested_bytes += expanded
@@ -137,6 +134,7 @@ jobs:
                               raise RuntimeError("Nested archives exceed the 5 GiB extraction safety limit")
                           target = nested.parent / (nested.stem + "__extracted")
                           count = 0
+                          crc_failures = []
                           for info in members:
                               rel = PurePosixPath(info.filename)
                               mode = (info.external_attr >> 16) & 0xFFFF
@@ -145,9 +143,13 @@ jobs:
                                   raise RuntimeError(f"Unsafe/encrypted zip member: {info.filename}")
                               out = target.joinpath(*rel.parts)
                               out.parent.mkdir(parents=True, exist_ok=True)
-                              with z.open(info) as src, out.open("wb") as dst:
-                                  import shutil
-                                  shutil.copyfileobj(src, dst)
+                              try:
+                                  with z.open(info) as src, out.open("wb") as dst:
+                                      import shutil
+                                      shutil.copyfileobj(src, dst)
+                              except zipfile.BadZipFile as crc_error:
+                                  # Keep the extracted bytes for structural inspection, but never label a CRC-failed asset as trusted.
+                                  crc_failures.append({"member": info.filename, "error": str(crc_error)[:180]})
                               count += 1
                           nested_archives.append({
                               "path": nested.relative_to(extract).as_posix(),
@@ -155,7 +157,8 @@ jobs:
                               "uncompressed_bytes": expanded,
                               "extract_folder": target.relative_to(extract).as_posix(),
                               "depth": depth + 1,
-                              "status": "extracted"
+                              "crc_failures": crc_failures,
+                              "status": "extracted_with_crc_warnings" if crc_failures else "extracted"
                           })
                   except Exception as e:
                       nested_archives.append({
