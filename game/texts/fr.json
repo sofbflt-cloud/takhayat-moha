@@ -96,7 +96,318 @@
     "Appel de phares": "Appel de phares",
     "Passer": "Passer",
     "تخطي المقدمة": "Passer l’introduction",
-    "الوارنينغ": "Feux de détresse"
+    "الوارنينغ": "Feux de détresse",
+    ":[`الأوراس`,`#8d6a3f`],": ":[`alaouras`,`#8d6a3f`],",
+    ":[`مدينة الورود`,`#d9588f`],19:[`عين الفوارة`,`#2b9a8c`],15:[`بلاد جرجرة`,`#e0a526`],23:[`بونة`,`#c4452d`],": ":[`mdina alouroud`,`#d9588f`],19:[`ain alfouara`,`#2b9a8c`],15:[`blad djrdjra`,`#e0a526`],23:[`bouna`,`#c4452d`],",
+    ":[`يمّا ڤورايا`,`#2c9c58`],13:[`لالة ستي`,`#b8862d`],": ":[`ima vouraia`,`#2c9c58`],13:[`lala sti`,`#b8862d`],",
+    ":`الصابلات! نحبسو على كريمة؟`,": ":`alsablat! nhbsou ala krima?`,",
+    ":`المطار قريب، بصح ما راناش نطيرو`,": ":`almtar qrib, bsh ma ranach ntirou`,",
+    ":`الملعب! نهار الدربي ما تفوتش من هنا`,": ":`almlab! nhar aldrbi ma tfoutch mn hna`,",
+    ":`باب الواد! شميت ريحة السردين`,": ":`bab alouad! chmit riha alsrdin`,",
+    ":`بالعقل، هنا كلها دورات`,Rouïba:`الرويبة؟ وقيلا فتنا الدار`,": ":`balaql, hna klha dourat`,Rouïba:`alrouiba? ouqila ftna aldar`,",
+    "الصغيرة": "Petite citadine",
+    "انتهت مهلة انتظار محرك TEKHYAT N11": "Le moteur TEKHYAT N11 a dépassé le délai de démarrage",
+    "تخياط · الصابلات": "TEKHYAT · Les Sablettes",
+    "تخياط N11": "TEKHYAT N11",
+    "i(`hazard`)),s(`الكارطة": "i(`hazard`)),s(`alkarta",
+    "i(`mute`)),s(`الراديو": "i(`mute`)),s(`alradiou",
+    "i(`radio`)),s(`الوارنينغ": "i(`radio`)),s(`alouarningh",
+    "Sur la vraie route, on conduit doucement. طريق السلامة": "Sur la vraie route, on conduit doucement. Bonne route.",
+    "TEKHYAT N11 | تخياط N11": "TEKHYAT N11",
+    "الحميز": "El Hamiz",
+    "برج الكيفان": "Bordj El Kiffan",
+    "بئر مراد رايس": "Bir Mourad Raïs",
+    "الأبيار": "El Biar",
+    "باب الزوار": "Bab Ezzouar",
+    "بني مسوس": "Beni Messous",
+    "الشراقة": "Chéraga",
+    "دالي إبراهيم": "Dely Ibrahim",
+    "درارية": "Draria",
+    "السحاولة": "Saoula",
+    "بئر خادم": "Birkhadem",
+    "القبة": "Kouba",
+    "عين النعجة": "Aïn Naâdja",
+    "الحراش": "El Harrach",
+    "بوروبة": "Bourouba",
+    "باش جراح": "Bachdjerrah",
+    "بولوغين": "Bologhine",
+    "باب الوادي": "Bab El Oued",
+    "الجزائر": "Alger",
+    "سبالة": "sbala",
+    "تيقصراين": "tiqsrain",
+    "حسين داي": "hsin dai",
+    "رويبة": "rouiba",
+    "أولاد هداج": "aoulad hdadj",
+    "أولاد شباشب": "aoulad chbachb",
+    "سباعات": "sbaaat",
+    "حمادي": "hmadi",
+    "هراوة": "hraoua",
+    "عين طاية": "ain taia",
+    "المرسى": "almrsa",
+    "برج البحري": "brdj albhri",
+    "درقانة": "drqana",
+    "تامنفوست": "tamnfoust",
+    "بن مراد": "bn mrad",
+    "العاشور": "alaachour",
+    "قادوس": "qadous",
+    "زغارة": "zghara",
+    "رایس حمیدو": "raیs hmیdou",
+    "الحمامات": "alhmamat",
+    "المريجة": "almridja",
+    "وادي السمار": "ouadi alsmar",
+    "المكان الجميل": "almkan aldjmil",
+    "الباخرة المحطمة": "albakhra almhtma",
+    "حي إسطنبول": "hi istnboul",
+    "الضفة الخضراء": "aldfa alkhdra",
+    "بن عكنون": "bn aknoun",
+    "حيدرة": "hidra",
+    "حي كوريفة": "hi kourifa",
+    "بومعطي": "boumati",
+    "القرية سيلاست": "alqria silast",
+    "قرية ماريا": "qria maria",
+    "سيدي حسن": "sidi hsn",
+    "موحوس": "mouhous",
+    "بن زرقة": "bn zrqa",
+    "بن زرقة اثنان": "bn zrqa athnan",
+    "راسوطة": "rasouta",
+    "حي بن رضوان": "hi bn rdouan",
+    "سواشات": "souachat",
+    "مقهى شرڨي": "mqha chrڨi",
+    "ديار الغرب": "diar alghrb",
+    "ديار الغرب 2": "diar alghrb 2",
+    "البريدية": "albridia",
+    "عدة": "ada",
+    "بن شوبان": "bn chouban",
+    "سواسي": "souasi",
+    "حوش رويبة": "houch rouiba",
+    "حي النصر": "hi alnsr",
+    "الجزائر الوسطى": "aldjzayr alousta",
+    "سيدي محمد": "sidi mhmd",
+    "وادي قريش": "ouadi qrich",
+    "جسر قسنطينة": "djsr qsntina",
+    "الصنوبر البحري": "alsnoubr albhri",
+    "تماريس": "tmaris",
+    "ليدو": "lidou",
+    "وادي الرمان": "ouadi alrman",
+    "بابا حسن": "baba hsn",
+    "عين الله": "ain allh",
+    "البساتين": "albsatin",
+    "سعيد حمدين": "said hmdin",
+    "المنظر الجميل": "almndhr aldjmil",
+    "أولاد الشيخ": "aoulad alchikh",
+    "قوادرية": "qouadria",
+    "ولاد بلهادي": "oulad blhadi",
+    "سيدي يحيى": "sidi ihia",
+    "بارادو": "baradou",
+    "حوش نجمة": "houch ndjma",
+    "الدار البيضاء": "aldar albida",
+    "أيمار أحمد": "aimar ahmd",
+    "حي تكارلي عبد الغني": "hi tkarli abd alghni",
+    "برانيس": "branis",
+    "شوفالي": "choufali",
+    "كارنو": "karnou",
+    "السكالة": "alskala",
+    "فنتان": "fntan",
+    "المرادية": "almradia",
+    "بلوزداد": "blouzdad",
+    "المدنية": "almdnia",
+    "3 ساعات": "3 saaat",
+    "قيدي": "qidi",
+    "حسان بادي": "hsan badi",
+    "الديار الخمس": "aldiar alkhms",
+    "الأغا": "alagha",
+    "عين مالحة": "ain malha",
+    "القبة القديمة": "alqba alqdima",
+    "عين الكحلة": "ain alkhla",
+    "بوتارن طاهر": "boutarn tahr",
+    "أولاد فايت": "aoulad fait",
+    "حي البدر": "hi albdr",
+    "بوزريعة": "bouzriaa",
+    "بوفريزي": "boufrizi",
+    "مناخ فرنسا": "mnakh frnsa",
+    "جنان المالك": "djnan almalk",
+    "القصبة": "La Casbah",
+    "مسكن حيدرة السغيرة": "mskn hidra alsghira",
+    "إقامة لطيفة": "iqama ltifa",
+    "حي 762 مسكن": "hi 762 mskn",
+    "حي زرهوني مختار": "hi zrhouni mkhtar",
+    "حي سي سماعيل": "hi si smaail",
+    "المحمدية": "almhmdia",
+    "المغارية": "almgharia",
+    "حي آل عمران 2": "hi al amran 2",
+    "حي جمارك الجديد": "hi djmark aldjdid",
+    "سيدي يوسف": "sidi iousf",
+    "حي 384 مسكن": "hi 384 mskn",
+    "حي دوزي 4": "hi douzi 4",
+    "حي برج البحري فيضي": "hi brdj albhri fidi",
+    "وادي حيدرة": "ouadi hidra",
+    "زونكة": "zounka",
+    "سيدي مبارك": "sidi mbark",
+    "حي المؤسسة التعزيز الإسكان الأسرة": "hi almwssa altaziz aliskan alasra",
+    "حي الصومام": "hi alsoumam",
+    "حي 420 مسكن": "hi 420 mskn",
+    "حي 48/84/192/346": "hi 48/84/192/346",
+    "حي 200 مسكن": "hi 200 mskn",
+    "عين سلطان": "ain sltan",
+    "حي 252 مسكن - الدفاع": "hi 252 mskn - aldfaa",
+    "حي مورياس": "hi mourias",
+    "برايدية": "braidia",
+    "أولاد معمر": "aoulad mamr",
+    "حي 150 مسكن": "hi 150 mskn",
+    "الهضبة": "alhdba",
+    "حي سونلغاز": "hi sounlghaz",
+    "أرتزانة": "artzana",
+    "حي 250 مسكن": "hi 250 mskn",
+    "حي الافاق": "hi alafaq",
+    "حي 617 مسكن": "hi 617 mskn",
+    "حي 20 أوت 1955": "hi 20 aout 1955",
+    "حي 450 مسكن العربي عبد سلام": "hi 450 mskn alarbi abd slam",
+    "ديار الجماعة": "diar aldjmaaa",
+    "حي الشهيد سواعدية خالد": "hi alchhid souaadia khald",
+    "حي مكودي أحمد": "hi mkoudi ahmd",
+    "حي ديار العافية بوروبة": "hi diar alaafia bourouba",
+    "حي المحجر": "hi almhdjr",
+    "بوسماحة": "bousmaha",
+    "حي الابتسامة": "hi alabtsama",
+    "سوايح": "souaih",
+    "ديار العافية": "diar alaafia",
+    "ديار العافية الفوقانية": "diar alaafia alfouqania",
+    "حي مختاري": "hi mkhtari",
+    "حي إسماعيل يفصح 2068 مسكن": "hi ismaail ifsh 2068 mskn",
+    "حي 324 مسكن": "hi 324 mskn",
+    "الرستمية": "alrstmia",
+    "2400 عدل بابا حسن": "2400 adl baba hsn",
+    "مسکن 144": "msکn 144",
+    "الإدريسي": "alidrisi",
+    "روبر": "roubr",
+    "حي بن زرڤة": "hi bn zrva",
+    "سيدي أل كبير": "sidi al kbir",
+    "القزدري": "alqzdri",
+    "پلاتو": "platou",
+    "جنان سفاري": "djnan sfari",
+    "تيقصراين القديمة": "tiqsrain alqdima",
+    "حفار": "hfar",
+    "سوسطارة": "soustara",
+    "ساحة الشهداء": "saha alchhda",
+    "باب جديد/ القصبة العليا": "bab djdid/ alqsba alalia",
+    "الكتّاني": "alktani",
+    "سركوف": "srkouf",
+    "ميموني حمّود": "mimouni hmoud",
+    "باب عزون": "bab azoun",
+    "الأمير عبد القادر": "alamir abd alqadr",
+    "علي بومنجل": "ali boumndjl",
+    "القصبة السفلى": "alqsba alsfla",
+    "سيدي عبد الرحمان": "sidi abd alrhman",
+    "القلب المقدس": "alqlb almqds",
+    "ديدوش مراد": "didouch mrad",
+    "البريد المركزي": "albrid almrkzi",
+    "ساحة أودان": "saha aoudan",
+    "ميسونيي": "misounii",
+    "حسيبة بن بوعلي": "hsiba bn bouali",
+    "علي ملاح": "ali mlah",
+    "ساحة أول ماي": "saha aoul mai",
+    "تيلملي": "tilmli",
+    "بلكور": "blkour",
+    "العناصر": "alanasr",
+    "قاريدي": "qaridi",
+    "الحامة": "alhama",
+    "عيسات إدير": "aisat idir",
+    "خروبة": "khrouba",
+    "لاكوت": "lakout",
+    "طرابلس": "trabls",
+    "Oued Tarfa واد الطرفة": "Oued Tarfa ouad altrfa",
+    "اقامة بدر": "aqama bdr",
+    "مسرغين": "msrghin",
+    "حي بن عربة": "hi bn arba",
+    "حاسي بوعمامة": "hasi bouamama",
+    "عين البيضاء": "ain albida",
+    "حي الرائد شريف يحيى": "hi alrayd chrif ihia",
+    "حي مرحبا": "hi mrhba",
+    "حي سي رضوان": "hi si rdouan",
+    "السانية": "alsania",
+    "حي اللوز": "hi allouz",
+    "يغمراسن": "ighmrasn",
+    "حي السعادة": "hi alsaada",
+    "حي رأس العين": "hi ras alain",
+    "مارافال": "marafal",
+    "حي النخيل": "hi alnkhil",
+    "حي السلام": "hi alslam",
+    "حي الغوالم": "hi alghoualm",
+    "حي أوسامة": "hi aousama",
+    "حي مقراني": "hi mqrani",
+    "حي الحمري": "hi alhmri",
+    "حي الصنوبر": "hi alsnoubr",
+    "المدينة الجديدة": "almdina aldjdida",
+    "حي سيدي البشير": "hi sidi albchir",
+    "حي المنور": "hi almnour",
+    "حي الخلدية": "hi alkhldia",
+    "حي المقري": "hi almqri",
+    "الكرمة": "alkrma",
+    "حاسي لبيوض": "hasi lbioud",
+    "نجمة": "ndjma",
+    "بوعمامة": "bouamama",
+    "البرية": "albria",
+    "سيدي الشحمي": "sidi alchhmi",
+    "حي الضاية": "hi aldaia",
+    "حي الشهداء": "hi alchhda",
+    "حي زيتون": "hi zitoun",
+    "حي فلاوسن": "hi flaousn",
+    "حي جمال الدين": "hi djmal aldin",
+    "حي إل بي بي أش إر 1": "hi il bi bi ach ir 1",
+    "حي 104 مسكن": "hi 104 mskn",
+    "حي 64 مسكن": "hi 64 mskn",
+    "حي 500 مسكن": "hi 500 mskn",
+    "دوار سيدي معروف": "douar sidi marouf",
+    "حي 344 مسكن": "hi 344 mskn",
+    "سيدي معروف": "sidi marouf",
+    "حي الصباح": "hi alsbah",
+    "حي 364 مسكن": "hi 364 mskn",
+    "حي 105 مسكن": "hi 105 mskn",
+    "حي 152 مسكن إقامة قاسمي": "hi 152 mskn iqama qasmi",
+    "حي 117 مسكن": "hi 117 mskn",
+    "حي 172 مسكن": "hi 172 mskn",
+    "حي بابيح": "hi babih",
+    "حي الياسمين": "hi aliasmin",
+    "اقامة الافراح 84 مسكن": "aqama alafrah 84 mskn",
+    "وهران": "Oran",
+    "سيدي الهواري": "Sidi El Houari",
+    "ساحة بوتيه حسني يقول رباح": "saha boutih hsni iqoul rbah",
+    "ساحة الجمهورية": "saha aldjmhouria",
+    "ساحة المقراني": "saha almqrani",
+    "حي الأمير": "hi alamir",
+    "حي يغمراسن": "hi ighmrasn",
+    "حي المجاهدين": "hi almdjahdin",
+    "المرسى الكبير": "Mers El Kébir",
+    "حي العمارية": "hi alamaria",
+    "حي تافنة": "hi tafna",
+    "حي المقطع": "hi almqta",
+    "حي ابن رشد": "hi abn rchd",
+    "حي قمبيطة": "hi qmbita",
+    "حي الصديقية": "hi alsdiqia",
+    "حي إيسطو": "hi iistou",
+    "مطلع الفجر": "mtla alfdjr",
+    "حي النور": "hi alnour",
+    "حي بيت السلام 105 مسكن ترقوي": "hi bit alslam 105 mskn trqoui",
+    "حي 733 مسكن": "hi 733 mskn",
+    "حي الياسمين 2": "hi aliasmin 2",
+    "اقامة 152 مسكن": "aqama 152 mskn",
+    "إقامة المرجان": "iqama almrdjan",
+    "بئر الجير": "Bir El Djir",
+    "حي الرياض": "hi alriad",
+    "دوار بوجمعة": "douar boudjmaa",
+    "حي عقيد لطفي": "hi aqid ltfi",
+    "حي خميستي": "hi khmisti",
+    "حي النخيل كناستال": "hi alnkhil knastal",
+    "سيدي بشير": "sidi bchir",
+    "حي المنزه": "hi almnzh",
+    "بلقايد": "blqaid",
+    "الصابلات! نحبسو على كريمة؟": "Les Sablettes ! On s’arrête prendre une glace ?",
+    "المطار قريب، بصح ما راناش نطيرو": "L’aéroport est proche, mais on ne décolle pas.",
+    "الملعب! نهار الدربي ما تفوتش من هنا": "Le stade ! C’est le jour du derby, ne passe pas par ici.",
+    "باب الواد! شميت ريحة السردين": "Bab El Oued ! Ça sent la sardine.",
+    "بالعقل، هنا كلها دورات": "Doucement, cette route est pleine de virages.",
+    "الرويبة؟ وقيلا فتنا الدار": "Rouïba ? On a peut-être dépassé la maison.",
+    "الجاية قريب ·": "Bientôt disponible ·"
   },
   "references": {
     "0 كم/س": [
@@ -382,6 +693,1006 @@
     ],
     "الوارنينغ": [
       "game/assets/index-BKADp_PW.js"
+    ],
+    ":[`الأوراس`,`#8d6a3f`],": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    ":[`مدينة الورود`,`#d9588f`],19:[`عين الفوارة`,`#2b9a8c`],15:[`بلاد جرجرة`,`#e0a526`],23:[`بونة`,`#c4452d`],": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    ":[`يمّا ڤورايا`,`#2c9c58`],13:[`لالة ستي`,`#b8862d`],": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    ":`الصابلات! نحبسو على كريمة؟`,": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    ":`المطار قريب، بصح ما راناش نطيرو`,": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    ":`الملعب! نهار الدربي ما تفوتش من هنا`,": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    ":`باب الواد! شميت ريحة السردين`,": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    ":`بالعقل، هنا كلها دورات`,Rouïba:`الرويبة؟ وقيلا فتنا الدار`,": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "الصغيرة": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "انتهت مهلة انتظار محرك TEKHYAT N11": [
+      "game/features/boot.mjs"
+    ],
+    "تخياط · الصابلات": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "تخياط N11": [
+      "game/assets/index-BKADp_PW.js",
+      "game/index.html"
+    ],
+    "i(`hazard`)),s(`الكارطة": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "i(`mute`)),s(`الراديو": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "i(`radio`)),s(`الوارنينغ": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Sur la vraie route, on conduit doucement. طريق السلامة": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "TEKHYAT N11 | تخياط N11": [
+      "game/index.html"
+    ],
+    "الحميز": [
+      "game/map/algiers.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "برج الكيفان": [
+      "game/map/algiers.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "بئر مراد رايس": [
+      "game/map/algiers.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "الأبيار": [
+      "game/map/algiers.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "باب الزوار": [
+      "game/map/algiers.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "بني مسوس": [
+      "game/map/algiers.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "الشراقة": [
+      "game/map/algiers.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "دالي إبراهيم": [
+      "game/map/algiers.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "درارية": [
+      "game/map/algiers.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "السحاولة": [
+      "game/map/algiers.json"
+    ],
+    "بئر خادم": [
+      "game/map/algiers.json"
+    ],
+    "القبة": [
+      "game/map/algiers.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "عين النعجة": [
+      "game/map/algiers.json"
+    ],
+    "الحراش": [
+      "game/map/algiers.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "بوروبة": [
+      "game/map/algiers.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "باش جراح": [
+      "game/map/algiers.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "بولوغين": [
+      "game/map/algiers.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "باب الوادي": [
+      "game/map/algiers.json"
+    ],
+    "الجزائر": [
+      "game/map/algiers.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "سبالة": [
+      "game/map/algiers.json"
+    ],
+    "تيقصراين": [
+      "game/map/algiers.json"
+    ],
+    "حسين داي": [
+      "game/map/algiers.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "رويبة": [
+      "game/map/algiers.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "أولاد هداج": [
+      "game/map/algiers.json"
+    ],
+    "أولاد شباشب": [
+      "game/map/algiers.json"
+    ],
+    "سباعات": [
+      "game/map/algiers.json"
+    ],
+    "حمادي": [
+      "game/map/algiers.json"
+    ],
+    "هراوة": [
+      "game/map/algiers.json"
+    ],
+    "عين طاية": [
+      "game/map/algiers.json"
+    ],
+    "المرسى": [
+      "game/map/algiers.json",
+      "game/map/oran.json"
+    ],
+    "برج البحري": [
+      "game/map/algiers.json"
+    ],
+    "درقانة": [
+      "game/map/algiers.json"
+    ],
+    "تامنفوست": [
+      "game/map/algiers.json"
+    ],
+    "بن مراد": [
+      "game/map/algiers.json"
+    ],
+    "العاشور": [
+      "game/map/algiers.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "قادوس": [
+      "game/map/algiers.json"
+    ],
+    "زغارة": [
+      "game/map/algiers.json"
+    ],
+    "رایس حمیدو": [
+      "game/map/algiers.json"
+    ],
+    "الحمامات": [
+      "game/map/algiers.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "المريجة": [
+      "game/map/algiers.json"
+    ],
+    "وادي السمار": [
+      "game/map/algiers.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "المكان الجميل": [
+      "game/map/algiers.json"
+    ],
+    "الباخرة المحطمة": [
+      "game/map/algiers.json"
+    ],
+    "حي إسطنبول": [
+      "game/map/algiers.json"
+    ],
+    "الضفة الخضراء": [
+      "game/map/algiers.json"
+    ],
+    "بن عكنون": [
+      "game/map/algiers.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "حيدرة": [
+      "game/map/algiers.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "حي كوريفة": [
+      "game/map/algiers.json"
+    ],
+    "بومعطي": [
+      "game/map/algiers.json"
+    ],
+    "القرية سيلاست": [
+      "game/map/algiers.json"
+    ],
+    "قرية ماريا": [
+      "game/map/algiers.json"
+    ],
+    "سيدي حسن": [
+      "game/map/algiers.json"
+    ],
+    "موحوس": [
+      "game/map/algiers.json"
+    ],
+    "بن زرقة": [
+      "game/map/algiers.json"
+    ],
+    "بن زرقة اثنان": [
+      "game/map/algiers.json"
+    ],
+    "راسوطة": [
+      "game/map/algiers.json"
+    ],
+    "حي بن رضوان": [
+      "game/map/algiers.json"
+    ],
+    "سواشات": [
+      "game/map/algiers.json"
+    ],
+    "مقهى شرڨي": [
+      "game/map/algiers.json"
+    ],
+    "ديار الغرب": [
+      "game/map/algiers.json"
+    ],
+    "ديار الغرب 2": [
+      "game/map/algiers.json"
+    ],
+    "البريدية": [
+      "game/map/algiers.json"
+    ],
+    "عدة": [
+      "game/map/algiers.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "بن شوبان": [
+      "game/map/algiers.json"
+    ],
+    "سواسي": [
+      "game/map/algiers.json"
+    ],
+    "حوش رويبة": [
+      "game/map/algiers.json"
+    ],
+    "حي النصر": [
+      "game/map/algiers.json",
+      "game/map/oran.json"
+    ],
+    "الجزائر الوسطى": [
+      "game/map/algiers.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "سيدي محمد": [
+      "game/map/algiers.json"
+    ],
+    "وادي قريش": [
+      "game/map/algiers.json"
+    ],
+    "جسر قسنطينة": [
+      "game/map/algiers.json"
+    ],
+    "الصنوبر البحري": [
+      "game/map/algiers.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "تماريس": [
+      "game/map/algiers.json"
+    ],
+    "ليدو": [
+      "game/map/algiers.json"
+    ],
+    "وادي الرمان": [
+      "game/map/algiers.json"
+    ],
+    "بابا حسن": [
+      "game/map/algiers.json"
+    ],
+    "عين الله": [
+      "game/map/algiers.json"
+    ],
+    "البساتين": [
+      "game/map/algiers.json"
+    ],
+    "سعيد حمدين": [
+      "game/map/algiers.json"
+    ],
+    "المنظر الجميل": [
+      "game/map/algiers.json"
+    ],
+    "أولاد الشيخ": [
+      "game/map/algiers.json"
+    ],
+    "قوادرية": [
+      "game/map/algiers.json"
+    ],
+    "ولاد بلهادي": [
+      "game/map/algiers.json"
+    ],
+    "سيدي يحيى": [
+      "game/map/algiers.json"
+    ],
+    "بارادو": [
+      "game/map/algiers.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "حوش نجمة": [
+      "game/map/algiers.json"
+    ],
+    "الدار البيضاء": [
+      "game/map/algiers.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "أيمار أحمد": [
+      "game/map/algiers.json"
+    ],
+    "حي تكارلي عبد الغني": [
+      "game/map/algiers.json"
+    ],
+    "برانيس": [
+      "game/map/algiers.json"
+    ],
+    "شوفالي": [
+      "game/map/algiers.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "كارنو": [
+      "game/map/algiers.json"
+    ],
+    "السكالة": [
+      "game/map/algiers.json"
+    ],
+    "فنتان": [
+      "game/map/algiers.json"
+    ],
+    "المرادية": [
+      "game/map/algiers.json"
+    ],
+    "بلوزداد": [
+      "game/map/algiers.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "المدنية": [
+      "game/map/algiers.json"
+    ],
+    "3 ساعات": [
+      "game/map/algiers.json"
+    ],
+    "قيدي": [
+      "game/map/algiers.json"
+    ],
+    "حسان بادي": [
+      "game/map/algiers.json"
+    ],
+    "الديار الخمس": [
+      "game/map/algiers.json"
+    ],
+    "الأغا": [
+      "game/map/algiers.json"
+    ],
+    "عين مالحة": [
+      "game/map/algiers.json"
+    ],
+    "القبة القديمة": [
+      "game/map/algiers.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "عين الكحلة": [
+      "game/map/algiers.json"
+    ],
+    "بوتارن طاهر": [
+      "game/map/algiers.json"
+    ],
+    "أولاد فايت": [
+      "game/map/algiers.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "حي البدر": [
+      "game/map/algiers.json",
+      "game/map/oran.json"
+    ],
+    "بوزريعة": [
+      "game/map/algiers.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "بوفريزي": [
+      "game/map/algiers.json"
+    ],
+    "مناخ فرنسا": [
+      "game/map/algiers.json"
+    ],
+    "جنان المالك": [
+      "game/map/algiers.json"
+    ],
+    "القصبة": [
+      "game/map/algiers.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "مسكن حيدرة السغيرة": [
+      "game/map/algiers.json"
+    ],
+    "إقامة لطيفة": [
+      "game/map/algiers.json"
+    ],
+    "حي 762 مسكن": [
+      "game/map/algiers.json"
+    ],
+    "حي زرهوني مختار": [
+      "game/map/algiers.json"
+    ],
+    "حي سي سماعيل": [
+      "game/map/algiers.json"
+    ],
+    "المحمدية": [
+      "game/map/algiers.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "المغارية": [
+      "game/map/algiers.json"
+    ],
+    "حي آل عمران 2": [
+      "game/map/algiers.json"
+    ],
+    "حي جمارك الجديد": [
+      "game/map/algiers.json"
+    ],
+    "سيدي يوسف": [
+      "game/map/algiers.json"
+    ],
+    "حي 384 مسكن": [
+      "game/map/algiers.json"
+    ],
+    "حي دوزي 4": [
+      "game/map/algiers.json"
+    ],
+    "حي برج البحري فيضي": [
+      "game/map/algiers.json"
+    ],
+    "وادي حيدرة": [
+      "game/map/algiers.json"
+    ],
+    "زونكة": [
+      "game/map/algiers.json"
+    ],
+    "سيدي مبارك": [
+      "game/map/algiers.json"
+    ],
+    "حي المؤسسة التعزيز الإسكان الأسرة": [
+      "game/map/algiers.json"
+    ],
+    "حي الصومام": [
+      "game/map/algiers.json"
+    ],
+    "حي 420 مسكن": [
+      "game/map/algiers.json"
+    ],
+    "حي 48/84/192/346": [
+      "game/map/algiers.json"
+    ],
+    "حي 200 مسكن": [
+      "game/map/algiers.json"
+    ],
+    "عين سلطان": [
+      "game/map/algiers.json"
+    ],
+    "حي 252 مسكن - الدفاع": [
+      "game/map/algiers.json"
+    ],
+    "حي مورياس": [
+      "game/map/algiers.json"
+    ],
+    "برايدية": [
+      "game/map/algiers.json"
+    ],
+    "أولاد معمر": [
+      "game/map/algiers.json"
+    ],
+    "حي 150 مسكن": [
+      "game/map/algiers.json"
+    ],
+    "الهضبة": [
+      "game/map/algiers.json"
+    ],
+    "حي سونلغاز": [
+      "game/map/algiers.json"
+    ],
+    "أرتزانة": [
+      "game/map/algiers.json"
+    ],
+    "حي 250 مسكن": [
+      "game/map/algiers.json",
+      "game/map/oran.json"
+    ],
+    "حي الافاق": [
+      "game/map/algiers.json"
+    ],
+    "حي 617 مسكن": [
+      "game/map/algiers.json"
+    ],
+    "حي 20 أوت 1955": [
+      "game/map/algiers.json"
+    ],
+    "حي 450 مسكن العربي عبد سلام": [
+      "game/map/algiers.json"
+    ],
+    "ديار الجماعة": [
+      "game/map/algiers.json"
+    ],
+    "حي الشهيد سواعدية خالد": [
+      "game/map/algiers.json"
+    ],
+    "حي مكودي أحمد": [
+      "game/map/algiers.json"
+    ],
+    "حي ديار العافية بوروبة": [
+      "game/map/algiers.json"
+    ],
+    "حي المحجر": [
+      "game/map/algiers.json"
+    ],
+    "بوسماحة": [
+      "game/map/algiers.json"
+    ],
+    "حي الابتسامة": [
+      "game/map/algiers.json"
+    ],
+    "سوايح": [
+      "game/map/algiers.json"
+    ],
+    "ديار العافية": [
+      "game/map/algiers.json"
+    ],
+    "ديار العافية الفوقانية": [
+      "game/map/algiers.json"
+    ],
+    "حي مختاري": [
+      "game/map/algiers.json"
+    ],
+    "حي إسماعيل يفصح 2068 مسكن": [
+      "game/map/algiers.json"
+    ],
+    "حي 324 مسكن": [
+      "game/map/algiers.json"
+    ],
+    "الرستمية": [
+      "game/map/algiers.json"
+    ],
+    "2400 عدل بابا حسن": [
+      "game/map/algiers.json"
+    ],
+    "مسکن 144": [
+      "game/map/algiers.json"
+    ],
+    "الإدريسي": [
+      "game/map/algiers.json"
+    ],
+    "روبر": [
+      "game/map/algiers.json"
+    ],
+    "حي بن زرڤة": [
+      "game/map/algiers.json"
+    ],
+    "سيدي أل كبير": [
+      "game/map/algiers.json"
+    ],
+    "القزدري": [
+      "game/map/algiers.json"
+    ],
+    "پلاتو": [
+      "game/map/algiers.json"
+    ],
+    "جنان سفاري": [
+      "game/map/algiers.json"
+    ],
+    "تيقصراين القديمة": [
+      "game/map/algiers.json"
+    ],
+    "حفار": [
+      "game/map/algiers.json"
+    ],
+    "سوسطارة": [
+      "game/map/algiers.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "ساحة الشهداء": [
+      "game/map/algiers.json"
+    ],
+    "باب جديد/ القصبة العليا": [
+      "game/map/algiers.json"
+    ],
+    "الكتّاني": [
+      "game/map/algiers.json"
+    ],
+    "سركوف": [
+      "game/map/algiers.json"
+    ],
+    "ميموني حمّود": [
+      "game/map/algiers.json"
+    ],
+    "باب عزون": [
+      "game/map/algiers.json"
+    ],
+    "الأمير عبد القادر": [
+      "game/map/algiers.json",
+      "game/map/oran.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "علي بومنجل": [
+      "game/map/algiers.json"
+    ],
+    "القصبة السفلى": [
+      "game/map/algiers.json"
+    ],
+    "سيدي عبد الرحمان": [
+      "game/map/algiers.json"
+    ],
+    "القلب المقدس": [
+      "game/map/algiers.json"
+    ],
+    "ديدوش مراد": [
+      "game/map/algiers.json"
+    ],
+    "البريد المركزي": [
+      "game/map/algiers.json"
+    ],
+    "ساحة أودان": [
+      "game/map/algiers.json"
+    ],
+    "ميسونيي": [
+      "game/map/algiers.json"
+    ],
+    "حسيبة بن بوعلي": [
+      "game/map/algiers.json"
+    ],
+    "علي ملاح": [
+      "game/map/algiers.json"
+    ],
+    "ساحة أول ماي": [
+      "game/map/algiers.json"
+    ],
+    "تيلملي": [
+      "game/map/algiers.json"
+    ],
+    "بلكور": [
+      "game/map/algiers.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "العناصر": [
+      "game/map/algiers.json"
+    ],
+    "قاريدي": [
+      "game/map/algiers.json"
+    ],
+    "الحامة": [
+      "game/map/algiers.json"
+    ],
+    "عيسات إدير": [
+      "game/map/algiers.json"
+    ],
+    "خروبة": [
+      "game/map/algiers.json"
+    ],
+    "لاكوت": [
+      "game/map/algiers.json"
+    ],
+    "طرابلس": [
+      "game/map/algiers.json"
+    ],
+    "Oued Tarfa واد الطرفة": [
+      "game/map/algiers.json"
+    ],
+    "اقامة بدر": [
+      "game/map/algiers.json"
+    ],
+    "مسرغين": [
+      "game/map/oran.json"
+    ],
+    "حي بن عربة": [
+      "game/map/oran.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "حاسي بوعمامة": [
+      "game/map/oran.json"
+    ],
+    "عين البيضاء": [
+      "game/map/oran.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "حي الرائد شريف يحيى": [
+      "game/map/oran.json"
+    ],
+    "حي مرحبا": [
+      "game/map/oran.json"
+    ],
+    "حي سي رضوان": [
+      "game/map/oran.json"
+    ],
+    "السانية": [
+      "game/map/oran.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "حي اللوز": [
+      "game/map/oran.json"
+    ],
+    "يغمراسن": [
+      "game/map/oran.json"
+    ],
+    "حي السعادة": [
+      "game/map/oran.json"
+    ],
+    "حي رأس العين": [
+      "game/map/oran.json"
+    ],
+    "مارافال": [
+      "game/map/oran.json"
+    ],
+    "حي النخيل": [
+      "game/map/oran.json"
+    ],
+    "حي السلام": [
+      "game/map/oran.json"
+    ],
+    "حي الغوالم": [
+      "game/map/oran.json"
+    ],
+    "حي أوسامة": [
+      "game/map/oran.json"
+    ],
+    "حي مقراني": [
+      "game/map/oran.json"
+    ],
+    "حي الحمري": [
+      "game/map/oran.json"
+    ],
+    "حي الصنوبر": [
+      "game/map/oran.json"
+    ],
+    "المدينة الجديدة": [
+      "game/map/oran.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "حي سيدي البشير": [
+      "game/map/oran.json"
+    ],
+    "حي المنور": [
+      "game/map/oran.json"
+    ],
+    "حي الخلدية": [
+      "game/map/oran.json"
+    ],
+    "حي المقري": [
+      "game/map/oran.json"
+    ],
+    "الكرمة": [
+      "game/map/oran.json"
+    ],
+    "حاسي لبيوض": [
+      "game/map/oran.json"
+    ],
+    "نجمة": [
+      "game/map/oran.json",
+      "game/map/algiers.json"
+    ],
+    "بوعمامة": [
+      "game/map/oran.json"
+    ],
+    "البرية": [
+      "game/map/oran.json"
+    ],
+    "سيدي الشحمي": [
+      "game/map/oran.json"
+    ],
+    "حي الضاية": [
+      "game/map/oran.json"
+    ],
+    "حي الشهداء": [
+      "game/map/oran.json"
+    ],
+    "حي زيتون": [
+      "game/map/oran.json"
+    ],
+    "حي فلاوسن": [
+      "game/map/oran.json"
+    ],
+    "حي جمال الدين": [
+      "game/map/oran.json"
+    ],
+    "حي إل بي بي أش إر 1": [
+      "game/map/oran.json"
+    ],
+    "حي 104 مسكن": [
+      "game/map/oran.json"
+    ],
+    "حي 64 مسكن": [
+      "game/map/oran.json"
+    ],
+    "حي 500 مسكن": [
+      "game/map/oran.json"
+    ],
+    "دوار سيدي معروف": [
+      "game/map/oran.json"
+    ],
+    "حي 344 مسكن": [
+      "game/map/oran.json"
+    ],
+    "سيدي معروف": [
+      "game/map/oran.json"
+    ],
+    "حي الصباح": [
+      "game/map/oran.json"
+    ],
+    "حي 364 مسكن": [
+      "game/map/oran.json"
+    ],
+    "حي 105 مسكن": [
+      "game/map/oran.json"
+    ],
+    "حي 152 مسكن إقامة قاسمي": [
+      "game/map/oran.json"
+    ],
+    "حي 117 مسكن": [
+      "game/map/oran.json"
+    ],
+    "حي 172 مسكن": [
+      "game/map/oran.json"
+    ],
+    "حي بابيح": [
+      "game/map/oran.json"
+    ],
+    "حي الياسمين": [
+      "game/map/oran.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "اقامة الافراح 84 مسكن": [
+      "game/map/oran.json"
+    ],
+    "وهران": [
+      "game/map/oran.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "سيدي الهواري": [
+      "game/map/oran.json"
+    ],
+    "ساحة بوتيه حسني يقول رباح": [
+      "game/map/oran.json"
+    ],
+    "ساحة الجمهورية": [
+      "game/map/oran.json"
+    ],
+    "ساحة المقراني": [
+      "game/map/oran.json"
+    ],
+    "حي الأمير": [
+      "game/map/oran.json"
+    ],
+    "حي يغمراسن": [
+      "game/map/oran.json"
+    ],
+    "حي المجاهدين": [
+      "game/map/oran.json"
+    ],
+    "المرسى الكبير": [
+      "game/map/oran.json"
+    ],
+    "حي العمارية": [
+      "game/map/oran.json"
+    ],
+    "حي تافنة": [
+      "game/map/oran.json"
+    ],
+    "حي المقطع": [
+      "game/map/oran.json"
+    ],
+    "حي ابن رشد": [
+      "game/map/oran.json"
+    ],
+    "حي قمبيطة": [
+      "game/map/oran.json"
+    ],
+    "حي الصديقية": [
+      "game/map/oran.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "حي إيسطو": [
+      "game/map/oran.json"
+    ],
+    "مطلع الفجر": [
+      "game/map/oran.json"
+    ],
+    "حي النور": [
+      "game/map/oran.json"
+    ],
+    "حي بيت السلام 105 مسكن ترقوي": [
+      "game/map/oran.json"
+    ],
+    "حي 733 مسكن": [
+      "game/map/oran.json"
+    ],
+    "حي الياسمين 2": [
+      "game/map/oran.json"
+    ],
+    "اقامة 152 مسكن": [
+      "game/map/oran.json"
+    ],
+    "إقامة المرجان": [
+      "game/map/oran.json"
+    ],
+    "بئر الجير": [
+      "game/map/oran.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "حي الرياض": [
+      "game/map/oran.json"
+    ],
+    "دوار بوجمعة": [
+      "game/map/oran.json"
+    ],
+    "حي عقيد لطفي": [
+      "game/map/oran.json",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "حي خميستي": [
+      "game/map/oran.json"
+    ],
+    "حي النخيل كناستال": [
+      "game/map/oran.json"
+    ],
+    "سيدي بشير": [
+      "game/map/oran.json"
+    ],
+    "حي المنزه": [
+      "game/map/oran.json"
+    ],
+    "بلقايد": [
+      "game/map/oran.json"
+    ],
+    "الصابلات! نحبسو على كريمة؟": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "المطار قريب، بصح ما راناش نطيرو": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "الملعب! نهار الدربي ما تفوتش من هنا": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "باب الواد! شميت ريحة السردين": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "بالعقل، هنا كلها دورات": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "الرويبة؟ وقيلا فتنا الدار": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "الجاية قريب ·": [
+      "game/assets/index-BKADp_PW.js"
     ]
-  }
+  },
+  "sources": [
+    "game/assets/index-BKADp_PW.js",
+    "game/features/boot.mjs",
+    "game/features/controls.mjs",
+    "game/features/road-systems.mjs",
+    "game/features/vehicle-systems.mjs",
+    "game/index.html",
+    "game/map/algiers.json",
+    "game/map/oran.json",
+    "game/models/cars/manifest.json",
+    "game/models/traffic/manifest.json",
+    "game/features/touch-arrows.mjs",
+    "game/features/mobile-controls.css"
+  ]
 }
