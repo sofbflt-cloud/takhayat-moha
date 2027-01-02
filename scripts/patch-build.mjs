@@ -99,6 +99,7 @@ if (!bundle.includes('globalThis.__natiruWorldVersion=1')) throw new Error('Nati
 fs.writeFileSync(bundlePath, bundle);
 
 let nextHtml = fs.readFileSync(htmlPath, 'utf8');
+nextHtml = nextHtml.replaceAll('La N11, la vraie : trafic, barrages, cortèges et un cousin mort de peur à côté de toi. Quelle wilaya roule le mieux ?', 'نطيرو: تجربة قيادة ثلاثية الأبعاد عبر طرق ومدن الجزائر، بسيارات متنوعة وتخصيص للألوان والوقت.');
 const featureScript = '<script type="module" src="./features/boot.mjs"></script>';
 const timeScript = '<script type="module" src="./features/time-picker.mjs"></script>';
 const themeLink = '<link rel="stylesheet" href="./features/natiru-theme.css">';
