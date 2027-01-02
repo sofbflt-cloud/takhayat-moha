@@ -10,23 +10,38 @@ export function translateText(value, dictionary = {}) {
   return leading + String(dictionary[key] ?? key) + trailing;
 }
 
-export async function installTextCatalog({ url = new URL('../texts/ar.json', import.meta.url), fetcher = globalThis.fetch } = {}) {
-  let payload;
+export async function installTextCatalog({
+  url = new URL('../texts/ar.json', import.meta.url),
+  fetcher = globalThis.fetch,
+  payload: suppliedPayload = null,
+  dictionaries: extraDictionaries = {},
+  locale: requestedLocale = 'ar'
+} = {}) {
+  let payload = suppliedPayload;
   try {
-    const response = await fetcher(url);
-    if (!response.ok) throw new Error('Text catalog request failed: ' + response.status);
-    payload = await response.json();
+    if (!payload) {
+      const response = await fetcher(url);
+      if (!response.ok) throw new Error('Text catalog request failed: ' + response.status);
+      payload = await response.json();
+    }
     if (payload?.version !== 1 || !payload.texts || typeof payload.texts !== 'object' || Array.isArray(payload.texts)) {
       throw new Error('Unsupported text catalog format');
     }
   } catch (error) {
     console.warn('[TEKHYAT texts] external catalog unavailable; source text remains active', error);
-    return { loaded: false, count: 0, disconnect() {} };
+    return { loaded: false, count: 0, setLocale() {}, disconnect() {} };
   }
 
-  const dictionary = payload.texts;
+  const dictionaries = { ar: payload.texts, ...extraDictionaries };
+  const availableLocales = Object.keys(dictionaries);
+  let currentLocale = Object.prototype.hasOwnProperty.call(dictionaries, requestedLocale) ? requestedLocale : 'ar';
+  let dictionary = dictionaries[currentLocale] || dictionaries.ar;
   const observedRoots = new WeakSet();
-  const translatedNodes = new WeakMap();
+  const allRoots = new Set();
+  const sourceNodes = new WeakMap();
+  const appliedNodes = new WeakMap();
+  const sourceAttributes = new WeakMap();
+  const appliedAttributes = new WeakMap();
   const observer = new MutationObserver((records) => {
     for (const record of records) {
       if (record.type === 'attributes') {
@@ -45,8 +60,21 @@ export async function installTextCatalog({ url = new URL('../texts/ar.json', imp
     if (attribute === 'value' && element.tagName === 'INPUT' &&
         !['button', 'submit', 'reset'].includes((element.getAttribute('type') || '').toLowerCase())) return;
     if (!element.hasAttribute(attribute)) return;
+
+    let originals = sourceAttributes.get(element);
+    if (!originals) { originals = new Map(); sourceAttributes.set(element, originals); }
+    let applied = appliedAttributes.get(element);
+    if (!applied) { applied = new Map(); appliedAttributes.set(element, applied); }
+
     const current = element.getAttribute(attribute) ?? '';
-    const next = translateText(current, dictionary);
+    let source = originals.get(attribute);
+    const previous = applied.get(attribute);
+    if (source === undefined || (previous !== undefined && current !== previous)) {
+      source = current;
+      originals.set(attribute, source);
+    }
+    const next = translateText(source, dictionary);
+    applied.set(attribute, next);
     if (next !== current) element.setAttribute(attribute, next);
   }
 
@@ -54,18 +82,24 @@ export async function installTextCatalog({ url = new URL('../texts/ar.json', imp
     if (node.nodeType !== Node.TEXT_NODE) return;
     const parent = node.parentElement;
     if (parent && SKIP_TAGS.has(parent.tagName)) return;
+
     const current = node.nodeValue ?? '';
-    if (!current.trim() || translatedNodes.get(node) === current) return;
-    const next = translateText(current, dictionary);
-    if (next !== current) {
-      translatedNodes.set(node, next);
-      node.nodeValue = next;
+    if (!current.trim()) return;
+    let source = sourceNodes.get(node);
+    const previous = appliedNodes.get(node);
+    if (source === undefined || (previous !== undefined && current !== previous)) {
+      source = current;
+      sourceNodes.set(node, source);
     }
+    const next = translateText(source, dictionary);
+    appliedNodes.set(node, next);
+    if (next !== current) node.nodeValue = next;
   }
 
   function watchRoot(root) {
     if (!root || observedRoots.has(root)) return;
     observedRoots.add(root);
+    allRoots.add(root);
     observer.observe(root, {
       subtree: true,
       childList: true,
@@ -127,10 +161,21 @@ export async function installTextCatalog({ url = new URL('../texts/ar.json', imp
     console.warn('[TEKHYAT texts] Shadow DOM hook unavailable', error);
   }
 
+  function setLocale(locale) {
+    if (!Object.prototype.hasOwnProperty.call(dictionaries, locale)) return false;
+    currentLocale = locale;
+    dictionary = dictionaries[locale];
+    for (const root of allRoots) scan(root);
+    return true;
+  }
+
   watchRoot(document.documentElement);
   return {
     loaded: true,
-    count: Object.keys(dictionary).length,
+    count: Object.keys(dictionaries.ar || {}).length,
+    locales: availableLocales,
+    get locale() { return currentLocale; },
+    setLocale,
     disconnect() {
       observer.disconnect();
       for (const patch of canvasPatches) {

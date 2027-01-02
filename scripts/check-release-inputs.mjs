@@ -14,7 +14,9 @@ const required = [
   'game/features/boot.mjs',
   'game/features/text-loader.mjs',
   'game/features/text-runtime.mjs',
+  'game/features/language.mjs',
   'game/texts/ar.json',
+  'game/texts/fr.json',
   'scripts/patch-build.mjs',
   'scripts/verify-build.mjs'
 ];

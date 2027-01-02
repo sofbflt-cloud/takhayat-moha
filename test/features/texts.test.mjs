@@ -65,3 +65,34 @@ test('Algerian Arabic replacements are the visible values and legacy settings en
   assert.ok(!Object.values(catalog.references).some(refs => refs.includes('game/features/ui.mjs')));
   assert.ok(!Object.values(catalog.references).some(refs => refs.includes('game/features/hud-editor.mjs')));
 });
+
+
+test('French catalog translates the main Arabic driving controls and result actions', () => {
+  const fr = JSON.parse(fs.readFileSync(path.join(root, 'game/texts/fr.json'), 'utf8'));
+  assert.equal(fr.locale, 'fr');
+  assert.equal(translateText('فراني', fr.texts), 'Freiner');
+  assert.equal(translateText('عطيها!', fr.texts), 'Accélérer !');
+  assert.equal(translateText('يلا نسوقو', fr.texts), 'Conduire');
+  assert.equal(translateText('الكراج', fr.texts), 'Garage');
+  assert.equal(translateText('تحدّى صاحبك', fr.texts), 'Défie un ami');
+});
+
+test('both locales preserve source keys and are available to the runtime', () => {
+  const fr = JSON.parse(fs.readFileSync(path.join(root, 'game/texts/fr.json'), 'utf8'));
+  assert.ok(Object.keys(fr.texts).length >= 80);
+  assert.ok(fr.references['فراني']?.length);
+  const runtime = fs.readFileSync(path.join(root, 'game/features/text-runtime.mjs'), 'utf8');
+  const loader = fs.readFileSync(path.join(root, 'game/features/text-loader.mjs'), 'utf8');
+  assert.ok(runtime.includes('function setLocale(locale)'));
+  assert.ok(runtime.includes('sourceNodes'));
+  assert.ok(loader.includes("loadCatalog('fr')"));
+  assert.ok(loader.includes("localStorage.getItem('tekhyat.locale')"));
+});
+
+test('intro copy contains an accessible skip button and faster typing interval', () => {
+  const bundle = fs.readFileSync(path.join(root, 'game/assets/index-BKADp_PW.js'), 'utf8');
+  assert.ok(bundle.includes('opening-skip'));
+  assert.ok(bundle.includes('Passer l’introduction'));
+  assert.ok(bundle.includes('/.014'));
+  assert.ok(bundle.includes('Bienvenue dans TEKHYAT N11.'));
+});

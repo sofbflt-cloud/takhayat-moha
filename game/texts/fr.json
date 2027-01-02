@@ -1,0 +1,415 @@
+{
+  "version": 1,
+  "locale": "fr",
+  "instruction": "Catalogue français de l’interface TEKHYAT N11. Les clés restent les textes source du jeu.",
+  "texts": {
+    "0 كم/س": "0 km/h",
+    "58 ولاية": "58 wilayas d’Algérie",
+    "ابدأ القيادة ثم ضع عنصر الطريق في الموقع المطلوب": "Commence à conduire, puis place l’élément de route où tu le souhaites",
+    "إشارة حمراء — توقف": "Feu rouge — Arrête-toi",
+    "إشارة صفراء — استعد للتوقف": "Feu orange — Prépare-toi à t’arrêter",
+    "إشارة مرور": "Feu de circulation",
+    "اضغط القابض بالكامل قبل تبديل السرعة": "Enfonce complètement l’embrayage avant de changer de vitesse",
+    "اضغط القابض قبل تشغيل المحرك": "Appuie sur l’embrayage avant de démarrer le moteur",
+    "الإعدادات": "Paramètres",
+    "التحكم": "Commandes",
+    "الطريق": "Route",
+    "الطريق مفتوح": "Route dégagée",
+    "الفيديو": "Vidéo",
+    "الكارطة": "Carte",
+    "الكراج": "Garage",
+    "الكل": "Tout",
+    "المحرك يعمل": "Moteur en marche",
+    "الموقف نشط — يتم احتساب مدة الوقوف": "Stationnement actif — le temps est comptabilisé",
+    "النوادي": "Clubs",
+    "أنظمة الطريق في وضع الاستعداد": "Systèmes routiers prêts",
+    "أي زر باش تفوت": "Appuie sur une touche pour passer",
+    "بالعقل": "Doucement",
+    "بخاخ الزجاج": "Lave-glace",
+    "بدأ توقيت الموقف": "Le chronomètre du stationnement a démarré",
+    "بوابة رسوم": "Péage",
+    "تجاوز الإشارة الحمراء": "Feu rouge franchi",
+    "تجاوز حاجز السكة الحديدية": "Passage à niveau franchi",
+    "تحدّي": "Défi",
+    "تحدّى صاحبك": "Défie un ami",
+    "تم إطفاء المحرك": "Moteur arrêté",
+    "تم اكتشاف وحدة تحكم / عجلة قيادة": "Manette ou volant détecté",
+    "تم إلغاء مثبت السرعة": "Régulateur désactivé",
+    "تم إنهاء الوقوف دون رسوم": "Stationnement terminé sans frais",
+    "تم تشغيل بخاخ الزجاج": "Lave-glace activé",
+    "تم فصل وحدة التحكم": "Manette déconnectée",
+    "توقف المحرك: اضغط القابض ثم أعد التشغيل بالمفتاح I": "Moteur calé : appuie sur l’embrayage et redémarre avec la touche I",
+    "توقف داخل منطقة الموقف أولاً لبدء احتساب الوقت": "Entre dans la zone de stationnement et arrête-toi pour lancer le chronomètre",
+    "جاري تشغيل المحرك…": "Démarrage du moteur…",
+    "خروج": "Quitter",
+    "ديماري طول": "Démarrer et conduire",
+    "رادار": "Radar",
+    "شد الشمس وجرّها": "Attrape le soleil et fais-le glisser",
+    "طريق اليوم": "Route du jour",
+    "عطيها": "Accélérer",
+    "عطيها!": "Accélérer !",
+    "عندك كود؟": "Tu as un code ?",
+    "فراني": "Freiner",
+    "فهمت، يلا": "Compris, c’est parti",
+    "فوت قريب من الطوموبيلات بلا ما تقيسهم: كل ما تقرب، كل ما تربح.": "Passe près des voitures sans les toucher : plus tu t’en approches, plus tu gagnes de points.",
+    "قهوة": "Café",
+    "كلاكسونك": "Ton klaxon",
+    "كيفاش تسوق": "Comment conduire",
+    "لا توجد أحداث طريق مهيأة لهذا المسار": "Aucun événement routier n’est configuré sur ce trajet",
+    "لافاج": "Lavage auto",
+    "ماتريكيل": "Plaque d’immatriculation",
+    "مثبت السرعة متاح أثناء القيادة فوق 30 كم/س": "Le régulateur est disponible au-dessus de 30 km/h",
+    "محطة البنزين": "Station-service",
+    "مدار دائري": "Rond-point",
+    "مدار دائري — أفسح الأولوية للمركبات داخله": "Tu entres dans le rond-point — priorité aux véhicules déjà engagés",
+    "معبر السكة مغلق — القطار يمر، توقف قبل الحاجز": "Passage à niveau fermé — le train arrive, arrête-toi avant la barrière",
+    "معبر سكة حديد": "Passage à niveau",
+    "معركة 58 ولاية": "Défi des 58 wilayas",
+    "معلم": "Point d’intérêt",
+    "منطقة موقف": "Zone de stationnement",
+    "نحلّو في الكارطة...": "Ouverture de la carte…",
+    "ولد العم": "Le cousin",
+    "وين راني": "Où suis-je ?",
+    "يلا نسوقو": "Conduire",
+    "الجاية قريب · Être prévenu de la suite": "Bientôt disponible · Être averti de la suite",
+    "التحكم جاهز: الأسهم أو المقود على الشاشة.": "Commandes prêtes : flèches ou volant à l’écran",
+    "الموطور راه يخدم": "Moteur en marche",
+    "طفيت الموطور": "Moteur arrêté",
+    "راهم يشعلو في الموطور…": "Démarrage du moteur…",
+    "الراديو": "Radio",
+    "الفلاشر": "Feux de détresse",
+    "ولايات دزاير الـ58": "Les 58 wilayas d’Algérie",
+    "Encore une fois (R)": "Rejouer",
+    "Encore une fois": "Rejouer",
+    "Revoir (V)": "Revoir",
+    "Revoir": "Revoir",
+    "Clip vertical": "Clip vertical",
+    "Défier un ami": "Défier un ami",
+    "Garage": "Garage",
+    "Ta carte": "Ta carte",
+    "Distance": "Distance",
+    "Vitesse max": "Vitesse maximale",
+    "Passages serrés": "Passages serrés",
+    "Meilleur fil": "Meilleure série",
+    "Radars": "Radars",
+    "En poche": "Solde restant",
+    "Gagné": "Gagné",
+    "Wilaya": "Wilaya",
+    "Alger : 1re place": "Alger : 1re place",
+    "Nouveau record": "Nouveau record",
+    "Paramètres": "Paramètres",
+    "Conduire": "Conduire",
+    "Frein": "Frein",
+    "Frein à main": "Frein à main",
+    "Klaxon": "Klaxon",
+    "Appel de phares": "Appel de phares",
+    "Passer": "Passer"
+  },
+  "references": {
+    "0 كم/س": [
+      "game/features/vehicle-systems.mjs"
+    ],
+    "58 ولاية": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "ابدأ القيادة ثم ضع عنصر الطريق في الموقع المطلوب": [
+      "game/features/road-systems.mjs"
+    ],
+    "إشارة حمراء — توقف": [
+      "game/features/road-systems.mjs"
+    ],
+    "إشارة صفراء — استعد للتوقف": [
+      "game/features/road-systems.mjs"
+    ],
+    "إشارة مرور": [
+      "game/features/road-systems.mjs"
+    ],
+    "اضغط القابض بالكامل قبل تبديل السرعة": [
+      "game/features/vehicle-systems.mjs"
+    ],
+    "اضغط القابض قبل تشغيل المحرك": [
+      "game/features/vehicle-systems.mjs"
+    ],
+    "الإعدادات": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "التحكم": [
+      "game/features/boot.mjs"
+    ],
+    "الطريق": [
+      "game/assets/index-BKADp_PW.js",
+      "game/features/road-systems.mjs"
+    ],
+    "الطريق مفتوح": [
+      "game/features/road-systems.mjs"
+    ],
+    "الفيديو": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "الكارطة": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "الكراج": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "الكل": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "المحرك يعمل": [
+      "game/features/vehicle-systems.mjs"
+    ],
+    "الموقف نشط — يتم احتساب مدة الوقوف": [
+      "game/features/road-systems.mjs"
+    ],
+    "النوادي": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "أنظمة الطريق في وضع الاستعداد": [
+      "game/features/road-systems.mjs"
+    ],
+    "أي زر باش تفوت": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "بالعقل": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "بخاخ الزجاج": [
+      "game/features/vehicle-systems.mjs"
+    ],
+    "بدأ توقيت الموقف": [
+      "game/features/road-systems.mjs"
+    ],
+    "بوابة رسوم": [
+      "game/features/road-systems.mjs"
+    ],
+    "تجاوز الإشارة الحمراء": [
+      "game/features/road-systems.mjs"
+    ],
+    "تجاوز حاجز السكة الحديدية": [
+      "game/features/road-systems.mjs"
+    ],
+    "تحدّي": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "تحدّى صاحبك": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "تم إطفاء المحرك": [
+      "game/features/vehicle-systems.mjs"
+    ],
+    "تم اكتشاف وحدة تحكم / عجلة قيادة": [
+      "game/features/boot.mjs"
+    ],
+    "تم إلغاء مثبت السرعة": [
+      "game/features/vehicle-systems.mjs"
+    ],
+    "تم إنهاء الوقوف دون رسوم": [
+      "game/features/road-systems.mjs"
+    ],
+    "تم تشغيل بخاخ الزجاج": [
+      "game/features/vehicle-systems.mjs"
+    ],
+    "تم فصل وحدة التحكم": [
+      "game/features/boot.mjs"
+    ],
+    "توقف المحرك: اضغط القابض ثم أعد التشغيل بالمفتاح I": [
+      "game/features/vehicle-systems.mjs"
+    ],
+    "توقف داخل منطقة الموقف أولاً لبدء احتساب الوقت": [
+      "game/features/road-systems.mjs"
+    ],
+    "جاري تشغيل المحرك…": [
+      "game/features/vehicle-systems.mjs"
+    ],
+    "خروج": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "ديماري طول": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "رادار": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "شد الشمس وجرّها": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "طريق اليوم": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "عطيها": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "عطيها!": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "عندك كود؟": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "فراني": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "فهمت، يلا": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "فوت قريب من الطوموبيلات بلا ما تقيسهم: كل ما تقرب، كل ما تربح.": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "قهوة": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "كلاكسونك": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "كيفاش تسوق": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "لا توجد أحداث طريق مهيأة لهذا المسار": [
+      "game/features/road-systems.mjs"
+    ],
+    "لافاج": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "ماتريكيل": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "مثبت السرعة متاح أثناء القيادة فوق 30 كم/س": [
+      "game/features/vehicle-systems.mjs"
+    ],
+    "محطة البنزين": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "مدار دائري": [
+      "game/features/road-systems.mjs"
+    ],
+    "مدار دائري — أفسح الأولوية للمركبات داخله": [
+      "game/features/road-systems.mjs"
+    ],
+    "معبر السكة مغلق — القطار يمر، توقف قبل الحاجز": [
+      "game/features/road-systems.mjs"
+    ],
+    "معبر سكة حديد": [
+      "game/features/road-systems.mjs"
+    ],
+    "معركة 58 ولاية": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "معلم": [
+      "game/assets/index-BKADp_PW.js",
+      "game/features/road-systems.mjs"
+    ],
+    "منطقة موقف": [
+      "game/features/road-systems.mjs"
+    ],
+    "نحلّو في الكارطة...": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "ولد العم": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "وين راني": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "يلا نسوقو": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "الجاية قريب · Être prévenu de la suite": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "التحكم جاهز: الأسهم أو المقود على الشاشة.": [
+      "game/features/boot.mjs"
+    ],
+    "الموطور راه يخدم": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "طفيت الموطور": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "راهم يشعلو في الموطور…": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "الراديو": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "الفلاشر": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "ولايات دزاير الـ58": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Encore une fois (R)": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Encore une fois": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Revoir (V)": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Revoir": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Clip vertical": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Défier un ami": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Garage": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Ta carte": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Distance": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Vitesse max": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Passages serrés": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Meilleur fil": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Radars": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "En poche": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Gagné": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Wilaya": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Alger : 1re place": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Nouveau record": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Paramètres": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Conduire": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Frein": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Frein à main": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Klaxon": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Appel de phares": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Passer": [
+      "game/assets/index-BKADp_PW.js"
+    ]
+  }
+}

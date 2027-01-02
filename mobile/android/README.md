@@ -11,6 +11,8 @@ This is a native Android application shell around the existing TEKHYAT N11 WebGL
 - The game opens directly; there is no activation-code screen.
 - Touch input remains the game's own implementation; Android back/exit and copy/Telegram bridges are native.
 - The shared text catalog at `game/texts/ar.json` is included in the APK and loaded at runtime. Edit values in `texts` and keep each original phrase key unchanged.
+- Arabic and French are selectable from an on-screen language switch; the choice is saved locally and the text runtime updates live without stacking both languages.
+- The introduction has a dedicated skip button and faster text reveal. The result screen, steering arrows, wheel, pedals and action buttons use a refreshed responsive design.
 - The original game settings UI is retained; no extra extension settings panel or HUD editor is injected. Mobile driving includes the original touch wheel plus separate left/right steering buttons. Arrow keys and physical Gamepad/steering-wheel axes are supported.
 - The mobile graphics profile defaults to balanced normal quality with the game's adaptive scaling enabled; anti-aliasing stays disabled in the Android WebView to reduce GPU overhead.
 - WebView debugging is enabled only in debug builds.

@@ -51,7 +51,7 @@
     "310 ch, quatre sorties, elle colle à la route.": "310 ch, quatre sorties, elle colle à la route.",
     "333 ch, le diffuseur que tout le monde regarde.": "333 ch, le diffuseur que tout le monde regarde.",
     "400 ch, cinq cylindres : on l'entend avant de la voir.": "400 ch, cinq cylindres : on l'entend avant de la voir.",
-    "58 ولاية": "ولايات دزاير الـ58",
+    "58 ولاية": "ولايات الجزائر الـ58",
     "ابدأ القيادة ثم ضع عنصر الطريق في الموقع المطلوب": "بدا تسوق، ومن بعد حطّ عنصر الطريق في البلاصة اللي حابها",
     "إشارة حمراء — توقف": "الضو لحمر — حبّس",
     "إشارة صفراء — استعد للتوقف": "الضو الصفرا — حضّر روحك باش تحبس",
@@ -142,7 +142,7 @@
     "Citadine nerveuse, pneus larges.": "Citadine nerveuse, pneus larges.",
     "City Bus - rigged - RoAZ-5236": "City Bus - rigged - RoAZ-5236",
     "Clio IV+ Initiale+GT+1": "Clio IV+ Initiale+GT+1",
-    "Clip vertical": "Clip vertical",
+    "Clip vertical": "مقطع عمودي",
     "Colle ici le message ou le lien de ton ami": "Colle ici le message ou le lien de ton ami",
     "Color: Alpha component of": "Color: Alpha component of",
     "Color: Invalid hex color": "Color: Invalid hex color",
@@ -150,7 +150,7 @@
     "Color: Unknown color model": "Color: Unknown color model",
     "Copier le défi": "Copier le défi",
     "Dacia Logan Low Poly": "Dacia Logan Low Poly",
-    "Défier un ami": "Défier un ami",
+    "Défier un ami": "تحدَّ صديقاً",
     "Des airs de GTI, le 1.6 tranquille de Relizane.": "Des airs de GTI, le 1.6 tranquille de Relizane.",
     "Diesel 7.5": "Diesel 7.5",
     "Diesel premium, posée et silencieuse.": "Diesel premium, posée et silencieuse.",
@@ -158,7 +158,7 @@
     "Droit sur la route (Entrée)": "Droit sur la route (Entrée)",
     "Échap pour revenir": "Échap pour revenir",
     "El Bahia FR": "El Bahia FR",
-    "Encore une fois (R)": "Encore une fois (R)",
+    "Encore une fois (R)": "أعد المحاولة",
     "ExtrudeGeometry: vec does not exist": "ExtrudeGeometry: vec does not exist",
     "Familiale 25": "Familiale 25",
     "Fiat Doblo 2025": "Fiat Doblo 2025",
@@ -216,7 +216,7 @@
     "Renault Master": "Renault Master",
     "Renault Master MK3 2014-2024": "Renault Master MK3 2014-2024",
     "Renault Symbol": "Renault Symbol",
-    "Revoir (V)": "Revoir (V)",
+    "Revoir (V)": "إعادة المشاهدة",
     "Route du jour": "Route du jour",
     "Seat Cupra Mk3 2016": "Seat Cupra Mk3 2016",
     "seat ibiza 2018": "seat ibiza 2018",
@@ -233,7 +233,7 @@
     "Sport 7.5 R": "Sport 7.5 R",
     "Sport 8.5 R": "Sport 8.5 R",
     "Sur la vraie route, on conduit doucement. طريق السلامة": "Sur la vraie route, on conduit doucement. طريق السلامة",
-    "Ta carte": "Ta carte",
+    "Ta carte": "بطاقتك",
     "Ta signature sur le pont": "Ta signature sur le pont",
     "TEKHYAT N11": "TEKHYAT N11",
     "TEKHYAT N11 | تخياط N11": "TEKHYAT N11 | تخياط N11",
@@ -880,7 +880,38 @@
     "الرويبة؟ وقيلا فتنا الدار": "الرويبة؟ وقيلا فوتنا الطريق تاع الدار!",
     "الجاية قريب ·": "الجاية قريبة ·",
     "الوارنينغ": "الفلاشر",
-    "التحكم جاهز: الأسهم أو المقود على الشاشة.": "التحكم جاهز: الأسهم أو المقود على الشاشة."
+    "التحكم جاهز: الأسهم أو المقود على الشاشة.": "التحكم جاهز: الأسهم أو المقود على الشاشة.",
+    "Distance": "المسافة",
+    "Vitesse max": "أقصى سرعة",
+    "Passages serrés": "مناورات قريبة",
+    "Meilleur fil": "أفضل سلسلة",
+    "Radars": "الرادارات",
+    "En poche": "الرصيد المتبقي",
+    "Gagné": "الأرباح",
+    "Wilaya": "الولاية",
+    "Alger : 1re place": "الجزائر: المركز الأول",
+    "Nouveau record": "رقم قياسي جديد",
+    "Encore une fois": "أعد المحاولة",
+    "Revoir": "إعادة المشاهدة",
+    "Garage": "المرآب",
+    "Une touche pour passer": "اضغط لتخطي المقدمة",
+    "Conduire": "ابدأ القيادة",
+    "Frein": "الفرامل",
+    "Frein à main": "فرامل اليد",
+    "Klaxon": "البوق",
+    "Appel de phares": "إشارة ضوئية",
+    "Passer": "تخطي",
+    "Boutique": "المتجر",
+    "Paramètres": "الإعدادات",
+    "Pause": "إيقاف مؤقت",
+    "Retour": "رجوع",
+    "Reprendre": "متابعة",
+    "Carte": "الخريطة",
+    "Son": "الصوت",
+    "Radio": "الراديو",
+    "Warnings": "أضواء التحذير",
+    "Plaque": "لوحة الترقيم",
+    "Contrôles prêts : flèches ou volant à l’écran.": "التحكم جاهز: الأسهم أو المقود على الشاشة."
   },
   "stats": {
     "entries": 917,
@@ -3595,6 +3626,99 @@
     ],
     "التحكم جاهز: الأسهم أو المقود على الشاشة.": [
       "game/features/boot.mjs"
+    ],
+    "Distance": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Vitesse max": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Passages serrés": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Meilleur fil": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Radars": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "En poche": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Gagné": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Wilaya": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Alger : 1re place": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Nouveau record": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Encore une fois": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Revoir": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Garage": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Une touche pour passer": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Conduire": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Frein": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Frein à main": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Klaxon": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Appel de phares": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Passer": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Boutique": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Paramètres": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Pause": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Retour": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Reprendre": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Carte": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Son": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Radio": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Warnings": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Plaque": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Contrôles prêts : flèches ou volant à l’écran.": [
+      "game/assets/index-BKADp_PW.js"
     ]
   }
 }
