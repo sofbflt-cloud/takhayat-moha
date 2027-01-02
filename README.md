@@ -11,7 +11,13 @@ TEKHYAT N11 includes a native Android application under `mobile/android/`. The a
 - The mobile profile starts with the low graphics preset, disables MSAA, and keeps the existing player settings if they were already selected.
 - If the renderer exits or loading fails, the app records the device, Android, WebView, JavaScript-console, HTTP, and renderer details. The diagnostic report can be copied from the in-app error prompt.
 
-The app retains the offline activation gate and the limited Android bridge for exit, copy, and Telegram actions. Game files are served from a local HTTPS origin through `WebViewAssetLoader`; direct file access is disabled.
+The Android and Windows desktop versions now open the game directly without an access-code screen. The Android shell keeps its native bridge for exit, clipboard, and Telegram actions. Game files are served from a local HTTPS origin through `WebViewAssetLoader`; direct file access is disabled.
+
+## Editing game text and settings
+
+All editable display phrases are centralized in `game/texts/ar.json`. Change the value on the right side of an entry in `texts`, and keep the original phrase on the left unchanged. The `references` section maps each phrase to the original source file where it appears. The runtime loader applies the catalog to game text and dynamically created interface elements.
+
+The in-game settings panel has been redesigned as a responsive control center with vehicle, controls, road, and HUD sections. Changes continue to save locally on the device.
 
 ## Build and verification
 
@@ -33,7 +39,8 @@ GitHub Actions runs the feature tests, Android static verification, Android Lint
 ## Project layout
 
 - `game/`: game client, maps, vehicle and traffic models, audio, fonts, Draco files, and extension modules.
-- `game/features/`: vehicle systems, road rules, controller input, HUD editor, UI, and bootstrap.
+- `game/features/`: vehicle systems, road rules, controller input, HUD editor, settings UI, text loader, and bootstrap.
+- `game/texts/ar.json`: editable game text catalog and original-source references.
 - `mobile/android/`: native Android app, WebView asset host, bridge, manifest, icon, and Gradle configuration.
 - `.github/workflows/android-build.yml`: Android lint/build/artifact workflow.
 - `scripts/`: bundle patch, integrity checks, release preflight, and Android verification.
