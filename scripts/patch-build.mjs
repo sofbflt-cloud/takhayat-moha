@@ -5,30 +5,79 @@ import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const htmlPath = path.join(root, 'game', 'index.html');
 const mainPath = path.join(root, 'main.cjs');
+const routesPath = path.join(root, 'game', 'features', 'algerian-routes.json');
 const html = fs.readFileSync(htmlPath, 'utf8');
+const routeCatalog = JSON.parse(fs.readFileSync(routesPath, 'utf8'));
 const bundleMatch = html.match(/src=["']\.\/assets\/(index-[^"']+\.js)["']/);
 if (!bundleMatch) throw new Error('Expected one Vite index bundle reference in game/index.html');
+
 const bundlePath = path.join(root, 'game', 'assets', bundleMatch[1]);
 let bundle = fs.readFileSync(bundlePath, 'utf8');
-const before = 'this.abs+=(+(M>1&&b>3)-this.abs)*s(M>1?30:12),';
-const after = 'this.abs+=((this.absEnabled!==false&&M>1&&b>3?1:0)-this.abs)*s(M>1?30:12),';
-const beforeCount = bundle.split(before).length - 1;
-const afterCount = bundle.split(after).length - 1;
-if (beforeCount === 1 && afterCount === 0) {
-  bundle = bundle.replace(before, after);
-  fs.writeFileSync(bundlePath, bundle);
-} else if (beforeCount === 0 && afterCount === 1) {
-  // Already patched: safe to run again.
-} else {
-  throw new Error(`ABS patch guard failed: original=${beforeCount}, patched=${afterCount}. No changes made.`);
+
+function replaceOnce(source, before, after, label) {
+  const count = source.split(before).length - 1;
+  if (count !== 1) throw new Error(label + ' patch anchor count was ' + count + '; expected exactly one.');
+  return source.replace(before, after);
 }
+
+const absBefore = 'this.abs+=(+(M>1&&b>3)-this.abs)*s(M>1?30:12),';
+const absAfter = 'this.abs+=((this.absEnabled!==false&&M>1&&b>3?1:0)-this.abs)*s(M>1?30:12),';
+const beforeCount = bundle.split(absBefore).length - 1;
+const afterCount = bundle.split(absAfter).length - 1;
+if (beforeCount === 1 && afterCount === 0) bundle = bundle.replace(absBefore, absAfter);
+else if (!(beforeCount === 0 && afterCount === 1)) throw new Error('ABS patch guard failed: original=' + beforeCount + ', patched=' + afterCount);
+
+if (!bundle.includes('globalThis.__natiruWorldVersion=1')) {
+  bundle = bundle.replaceAll('TEKHYAT N11', 'نطيرو')
+    .replaceAll('TEKHYAT', 'نطيرو')
+    .replaceAll('تخياط N11', 'نطيرو')
+    .replaceAll('تخياط · الصابلات', 'نطيرو')
+    .replaceAll('TEKHYAT · Les Sablettes', 'نطيرو');
+
+  bundle = replaceOnce(
+    bundle,
+    'mg5:{name:\`Khamsa\`,engine:\`1.5\`}},words:',
+    'mg5:{name:\`Khamsa\`,engine:\`1.5\`},"taxi-sedan":{name:\`Taxi populaire\`,engine:\`1.8 essence\`},"van-compact":{name:\`Fourgon compact\`,engine:\`1.5 Diesel\`},"hatch-ace":{name:\`Citadine populaire\`,engine:\`1.4 essence\`},"hatch-milano":{name:\`Milano 95\`,engine:\`1.3 essence\`}},words:',
+    'vehicle display names'
+  );
+
+  const newPlayerCars = [
+    '{id:"taxi-sedan",name:"Taxi populaire",blurb:"La berline de taxi robuste des rues algériennes.",mass:1280,powerKW:74,powerRpm:5200,torqueNm:150,torqueRpm:2800,redline:6200,idle:850,gears:5,topSpeedKmh:175,wheelbase:2.739,length:5,width:1.82,height:1.466,frontWeight:.58,cgHeight:.52,grip:.94,agility:6.4,corneringStiffness:10.6,rollDeg:4.7,pitchDeg:2.7,steerRate:3.2,turbo:!1,diesel:!1,cylinders:4,engine:"1.8 essence",gearbox:"manual",plateClass:1,yearFrom:1992,yearTo:1997,paints:[m.yellow,m.white,m.grey,m.green,m.black],releaseSafe:!0}',
+    '{id:"van-compact",name:"Fourgon populaire",blurb:"Un utilitaire compact taillé pour les rues et les livraisons.",mass:1480,powerKW:80,powerRpm:4000,torqueNm:210,torqueRpm:1800,redline:5000,idle:820,gears:5,topSpeedKmh:165,wheelbase:2.685,length:4.2,width:1.85,height:1.863,frontWeight:.59,cgHeight:.72,grip:.91,agility:6.2,corneringStiffness:9.7,rollDeg:5.8,pitchDeg:3.1,steerRate:3.2,turbo:!0,diesel:!0,cylinders:4,engine:"1.5 dCi",gearbox:"manual",plateClass:3,yearFrom:2001,yearTo:2010,paints:[m.white,m.silver,m.blue,m.grey,m.green],releaseSafe:!0}',
+    '{id:"hatch-ace",name:"Citadine populaire",blurb:"Une petite cinq portes vive et facile à placer.",mass:1190,powerKW:66,powerRpm:5400,torqueNm:145,torqueRpm:3000,redline:6200,idle:850,gears:5,topSpeedKmh:182,wheelbase:2.503,length:4,width:1.72,height:1.504,frontWeight:.61,cgHeight:.52,grip:.98,agility:7.8,corneringStiffness:12,rollDeg:3.8,pitchDeg:2,steerRate:4,turbo:!1,diesel:!1,cylinders:4,engine:"1.4 MPI",gearbox:"manual",plateClass:1,yearFrom:2011,yearTo:2016,paints:[m.white,m.red,m.grey,m.black,m.blue],releaseSafe:!0}',
+    '{id:"hatch-milano",name:"Milano 95",blurb:"Une petite trois portes des années 90, légère et joueuse.",mass:960,powerKW:46,powerRpm:5800,torqueNm:95,torqueRpm:3400,redline:6700,idle:880,gears:5,topSpeedKmh:170,wheelbase:2.39,length:3.8,width:1.61,height:1.417,frontWeight:.63,cgHeight:.52,grip:.92,agility:7.6,corneringStiffness:10.5,rollDeg:4.8,pitchDeg:2.4,steerRate:4.2,turbo:!1,diesel:!1,cylinders:4,engine:"1.3 MPI",gearbox:"manual",plateClass:1,yearFrom:1993,yearTo:1999,paints:[m.red,m.white,m.blue,m.grey,m.black],releaseSafe:!0}'
+  ].join(',');
+  bundle = replaceOnce(
+    bundle,
+    ';for(let e of h)u(e.id)&&Object.assign(e,_[e.id]);var v=h',
+    ';h.push(' + newPlayerCars + ');for(let e of h)u(e.id)&&Object.assign(e,_[e.id]);var v=h',
+    'selectable Algerian vehicle models'
+  );
+
+  const attribution = '<br>Modèles ajoutés : <a href="https://sketchfab.com/3d-models/72d91f4bce814818b3cd1f2de60f8ef2" target="_blank" rel="noopener">Taxi sedan</a>, DanielZhabotinsky, CC BY 4.0 · <a href="https://sketchfab.com/3d-models/794dd0d59d7d4eae9a15a87802546619" target="_blank" rel="noopener">Compact van</a>, MaG80, CC BY 4.0 · <a href="https://sketchfab.com/3d-models/055ff8a21b8d4d279debca089e2fafcd" target="_blank" rel="noopener">Hatchback</a>, DanielZhabotinsky, CC BY 4.0 · <a href="https://sketchfab.com/3d-models/122a22d210234596ad23623588d0d166" target="_blank" rel="noopener">Milano 95</a>, DanielZhabotinsky, CC BY 4.0.';
+  bundle = replaceOnce(bundle, ',m={white:{name:\`Blanc\`', ';p+=' + JSON.stringify(attribution) + ';var m={white:{name:\`Blanc\`', 'vehicle attributions');
+
+  const routeBlock = '];{const ntRoutes=' + JSON.stringify(routeCatalog.routes) + ';const ntMakeRoute=(cfg)=>{const ntSource=p9.find((entry)=>entry.id===cfg.source);if(!ntSource)throw new Error("Natiru route source missing: "+cfg.source);const ntTotal=ntSource.route.bend.length*10;return{...ntSource,id:cfg.id,city:cfg.city,region:cfg.region,ar:cfg.ar,fr:cfg.fr,blurb:cfg.blurb,route:{...ntSource.route,bend:ntSource.route.bend.map((value,index)=>value*cfg.curve+Math.sin(index*.037+cfg.phase)*.00002)},places:cfg.places.map((place,index)=>({s:Math.round((ntTotal-400)*index/(cfg.places.length-1)),ar:place[0],fr:place[1]})),signs:ntSource.signs.map((entry)=>({...entry})),zones:ntSource.zones.map((entry)=>({...entry})),footbridges:[...ntSource.footbridges],bridges:[...ntSource.bridges],humps:[...ntSource.humps],works:ntSource.works.map((entry)=>[...entry]),wide:ntSource.wide.map((entry)=>[...entry]),tunnels:ntSource.tunnels.map((entry)=>[...entry]),overpasses:[...ntSource.overpasses],mosques:ntSource.mosques.map((entry)=>[...entry]),stadiums:ntSource.stadiums.map((entry)=>[...entry]),stations:[...ntSource.stations],marks:ntSource.marks.map((entry)=>[...entry]),buildings:ntSource.buildings,left:ntSource.left,right:ntSource.right};};p9.push(...ntRoutes.map(ntMakeRoute));globalThis.__natiruWorldVersion=1;}var m9=3.5,h9=';
+  bundle = replaceOnce(bundle, '],m9=3.5,h9=', routeBlock, 'Algerian city-to-city routes');
+
+  const cityTables = 'xI={n11:\`16\`,vallon:\`16\`,oran:\`31\`},SI={oran:{ar:\`الباهية\`,fr:\`Oran, El Bahia\`}}';
+  const expandedCityTables = 'xI={n11:\`16\`,vallon:\`16\`,oran:\`31\`,"alger-tipaza":\`42\`,"alger-tizi":\`15\`,"tizi-bejaia":\`06\`,"constantine-setif":\`19\`,"constantine-annaba":\`23\`,"oran-tlemcen":\`13\`,"batna-biskra":\`07\`},SI={algiers:{ar:\`الجزائر العاصمة\`,fr:\`Alger\`},oran:{ar:\`وهران\`,fr:\`Oran\`},tipaza:{ar:\`تيبازة\`,fr:\`Tipaza\`},tizi:{ar:\`تيزي وزو\`,fr:\`Tizi Ouzou\`},bejaia:{ar:\`بجاية\`,fr:\`Béjaïa\`},setif:{ar:\`سطيف\`,fr:\`Sétif\`},annaba:{ar:\`عنابة\`,fr:\`Annaba\`},tlemcen:{ar:\`تلمسان\`,fr:\`Tlemcen\`},biskra:{ar:\`بسكرة\`,fr:\`Biskra\`}}';
+  bundle = replaceOnce(bundle, cityTables, expandedCityTables, 'Algerian city labels and wilaya plates');
+  bundle = replaceOnce(bundle, 'vC=e=>e===\`oran\`?\`oran\`:\`alger\`', 'vC=e=>p9.find(t=>t.id===e)?.region??(e===\`oran\`?\`oran\`:\`alger\`)', 'city region routing');
+  bundle = replaceOnce(bundle, 'n===\`oran\`?\`وهران\`:\`الجزائر العاصمة\`', 'SI[n]?.ar??(n===\`oran\`?\`وهران\`:\`الجزائر العاصمة\`)', 'city map heading');
+  bundle = replaceOnce(bundle, 'SI[K.id]:void 0', 'SI[K.city]??SI[K.id]:void 0', 'district city identity');
+}
+
+if (bundle.includes('TEKHYAT N11') || bundle.includes('تخياط N11')) throw new Error('Old game branding remains in the generated bundle.');
+if (!bundle.includes('globalThis.__natiruWorldVersion=1')) throw new Error('Natiru world integration marker missing after patching.');
+fs.writeFileSync(bundlePath, bundle);
 
 let nextHtml = fs.readFileSync(htmlPath, 'utf8');
 const featureScript = '<script type="module" src="./features/boot.mjs"></script>';
 if (!nextHtml.includes(featureScript)) {
-  const scriptPattern = new RegExp(`(<script[^>]+src=["']\\.\\/assets\\/${bundleMatch[1].replace(/[.*+?^${}()|[\\]\\]/g, '\\$&')}["'][^>]*><\\/script>)`);
-  if (!scriptPattern.test(nextHtml)) throw new Error('Could not find the unique bundle script to anchor feature loader');
-  nextHtml = nextHtml.replace(scriptPattern, `$1\n  ${featureScript}`);
+  const bundleTag = '<script type="module" crossorigin src="./assets/' + bundleMatch[1] + '"></script>';
+  if (nextHtml.split(bundleTag).length - 1 !== 1) throw new Error('Could not find the unique bundle script to anchor feature loader');
+  nextHtml = nextHtml.replace(bundleTag, bundleTag + '\n  ' + featureScript);
   fs.writeFileSync(htmlPath, nextHtml);
 }
 
@@ -36,8 +85,8 @@ let main = fs.readFileSync(mainPath, 'utf8');
 if (!main.includes("'.mjs': 'text/javascript; charset=utf-8'")) {
   const jsMime = "'.js': 'text/javascript; charset=utf-8',";
   if ((main.match(/'\.js': 'text\/javascript; charset=utf-8',/g) || []).length !== 1) throw new Error('Could not find a unique JS MIME type entry');
-  main = main.replace(jsMime, `${jsMime} '.mjs': 'text/javascript; charset=utf-8',`);
+  main = main.replace(jsMime, jsMime + " '.mjs': 'text/javascript; charset=utf-8',");
   fs.writeFileSync(mainPath, main);
 }
 
-console.log(`TEKHYAT build integration verified: ${bundleMatch[1]} (idempotent)`);
+console.log('Natiru build integration verified: ' + bundleMatch[1] + ' (idempotent)');
