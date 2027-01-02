@@ -94,6 +94,6 @@ test('times out predictably when no usable engine API is published', async () =>
       now: () => elapsed,
       delay: async (ms) => { elapsed += ms; }
     }),
-    /\/لم تُنشأ واجهة محرك نطيرو/
+    /لم تُنشأ واجهة محرك نطيرو/
   );
 });
