@@ -14,7 +14,8 @@
     "game/models/cars/manifest.json",
     "game/models/traffic/manifest.json",
     "game/features/touch-arrows.mjs",
-    "game/features/mobile-controls.css"
+    "game/features/mobile-controls.css",
+    "game/features/algerian-routes.json"
   ],
   "texts": {
     ", ArnaudGaidon,": ", ArnaudGaidon,",
@@ -71,7 +72,6 @@
     "المحرك يعمل": "الموطور راه يخدم",
     "الموقف نشط — يتم احتساب مدة الوقوف": "الباركينغ راه مفعّل — الوقت تاع الوقوف راه يتحسب",
     "النوادي": "النوادي",
-    "انتهت مهلة انتظار محرك TEKHYAT N11": "فات الوقت المسموح لمحرك TEKHYAT N11 باش يردّ",
     "أنظمة الطريق في وضع الاستعداد": "أنظمة الطريق راهي واجدة",
     "بالعقل": "بالشوية",
     "بخاخ الزجاج": "رشّاش الزجاج",
@@ -81,8 +81,6 @@
     "تجاوز حاجز السكة الحديدية": "دوزت حاجز السكة الحديدية",
     "تحدّي": "تحدّي",
     "تحدّى صاحبك": "تحدّى صاحبك",
-    "تخياط · الصابلات": "تخياط · الصابلات",
-    "تخياط N11": "تخياط N11",
     "تم إطفاء المحرك": "طفيت الموطور",
     "تم اكتشاف وحدة تحكم / عجلة قيادة": "تعرّفنا على مانيت ولا فولون",
     "تم إلغاء مثبت السرعة": "تلغى مثبت السرعة",
@@ -153,7 +151,6 @@
     "Des airs de GTI, le 1.6 tranquille de Relizane.": "بروح GTI ومحرك 1.6 هادئ من غليزان.",
     "Diesel 7.5": "ديزل 7.5",
     "Diesel premium, posée et silencieuse.": "ديزل مميز، ثابت وهادئ.",
-    "Dix voitures modélisées pour ce jeu : TEKHYAT N11.": "عشر سيارات ثلاثية الأبعاد في هذه اللعبة: TEKHYAT N11.",
     "Droit sur la route (Entrée)": "القيادة للأمام (Enter)",
     "Échap pour revenir": "اضغط Esc للعودة",
     "El Bahia FR": "El Bahia FR",
@@ -199,7 +196,7 @@
     "Low-Poly scooter": "سكوتر ثلاثي الأبعاد منخفض التفاصيل",
     "MathUtils: .setQuaternionFromProperEuler() encountered an unknown order:": "MathUtils: .setQuaternionFromProperEuler() encountered an unknown order:",
     "Même route, mêmes voitures, contre ton fantôme": "نفس الطريق ونفس السيارات في مواجهة مسارك السابق",
-    "Milano 95": "Milano 95",
+    "Milano 95": "ميلانو 95",
     "Minuscule, elle passe partout.": "صغيرة الحجم وتصلح لكل الأزقة.",
     "Modèles 3D, modifiés (nettoyage, simplification, matériaux) :": "نماذج ثلاثية الأبعاد معدلة (تنظيف وتبسيط وتحسين المواد):",
     "Object3D.add: object can't be added as a child of itself.": "Object3D.add: object can't be added as a child of itself.",
@@ -234,8 +231,6 @@
     "Sur la vraie route, on conduit doucement. طريق السلامة": "Sur la vraie route, on conduit doucement. طريق السلامة",
     "Ta carte": "بطاقتك",
     "Ta signature sur le pont": "بصمتك على الجسر",
-    "TEKHYAT N11": "TEKHYAT N11",
-    "TEKHYAT N11 | تخياط N11": "TEKHYAT N11 | تخياط N11",
     "Tes courses comptent pour la wilaya de ta plaque, un défi reçu pour la sienne": "سباقاتك تُحتسب لولاية لوحة ترقيمك، والتحدي الذي تتلقاه يُحتسب لولاية صاحبها.",
     "Texture: Unable to serialize Texture.": "Texture: Unable to serialize Texture.",
     "Toute la famille dedans, et les bagages.": "تتسع للعائلة كاملة مع الأمتعة.",
@@ -288,7 +283,7 @@
     "باب الوادي": "باب الوادي",
     "Bab El Oued": "باب الوادي",
     "الجزائر": "الجزائر",
-    "Alger": "الجزائر",
+    "Alger": "الجزائر العاصمة",
     "سبالة": "سبالة",
     "Sebala": "سبالة",
     "تيقصراين": "تيقصراين",
@@ -910,7 +905,110 @@
     "التحكم بالأسهم": "التحكم بالأسهم",
     "انعطاف يسار": "انعطاف يسار",
     "انعطاف يمين": "انعطاف يمين",
-    "الراديو": "الراديو"
+    "الراديو": "الراديو",
+    "انتهت مهلة انتظار محرك نطيرو": "انتهت مهلة انتظار محرك نطيرو",
+    "نطيرو": "نطيرو",
+    "الجزائر · تيبازة": "الجزائر · تيبازة",
+    "Alger · Tipaza": "الجزائر · تيبازة",
+    "الجزائر العاصمة": "الجزائر العاصمة",
+    "زرالدة": "زرالدة",
+    "Zéralda": "زرالدة",
+    "سيدي فرج": "سيدي فرج",
+    "Sidi Fredj": "سيدي فرج",
+    "فوكة": "فوكة",
+    "Fouka": "فوكة",
+    "بواسماعيل": "بواسماعيل",
+    "Bou Ismaïl": "بواسماعيل",
+    "القليعة": "القليعة",
+    "Koléa": "القليعة",
+    "تيبازة": "تيبازة",
+    "Tipaza": "تيبازة",
+    "الجزائر · تيزي وزو": "الجزائر · تيزي وزو",
+    "Alger · Tizi Ouzou": "الجزائر · تيزي وزو",
+    "بومرداس": "بومرداس",
+    "Boumerdès": "بومرداس",
+    "الثنية": "الثنية",
+    "Thenia": "الثنية",
+    "سي مصطفى": "سي مصطفى",
+    "Si Mustapha": "سي مصطفى",
+    "الناصرية": "الناصرية",
+    "Naciria": "الناصرية",
+    "ذراع بن خدة": "ذراع بن خدة",
+    "Draâ Ben Khedda": "ذراع بن خدة",
+    "تيزي وزو": "تيزي وزو",
+    "Tizi Ouzou": "تيزي وزو",
+    "تيزي وزو · بجاية": "تيزي وزو · بجاية",
+    "Tizi Ouzou · Béjaïa": "تيزي وزو · بجاية",
+    "عزازقة": "عزازقة",
+    "Azazga": "عزازقة",
+    "ياكوران": "ياكوران",
+    "Yakouren": "ياكوران",
+    "أدكار": "أدكار",
+    "Adekar": "أدكار",
+    "القصر": "القصر",
+    "El Kseur": "القصر",
+    "بجاية": "بجاية",
+    "Béjaïa": "بجاية",
+    "قسنطينة · سطيف": "قسنطينة · سطيف",
+    "Constantine · Sétif": "قسنطينة · سطيف",
+    "قسنطينة": "قسنطينة",
+    "Constantine": "قسنطينة",
+    "الخروب": "الخروب",
+    "El Khroub": "الخروب",
+    "عين السمارة": "عين السمارة",
+    "Aïn Smara": "عين السمارة",
+    "شلغوم العيد": "شلغوم العيد",
+    "Chelghoum Laïd": "شلغوم العيد",
+    "تاجنانت": "تاجنانت",
+    "Tadjenanet": "تاجنانت",
+    "العلمة": "العلمة",
+    "El Eulma": "العلمة",
+    "سطيف": "سطيف",
+    "Sétif": "سطيف",
+    "قسنطينة · عنابة": "قسنطينة · عنابة",
+    "Constantine · Annaba": "قسنطينة · عنابة",
+    "زيغود يوسف": "زيغود يوسف",
+    "Zighoud Youcef": "زيغود يوسف",
+    "سكيكدة": "سكيكدة",
+    "Skikda": "سكيكدة",
+    "عزابة": "عزابة",
+    "Azzaba": "عزابة",
+    "برحال": "برحال",
+    "Berrahal": "برحال",
+    "عنابة": "عنابة",
+    "Annaba": "عنابة",
+    "وهران · تلمسان": "وهران · تلمسان",
+    "Oran · Tlemcen": "وهران · تلمسان",
+    "بوتليليس": "بوتليليس",
+    "Boutlelis": "بوتليليس",
+    "عين تموشنت": "عين تموشنت",
+    "Aïn Témouchent": "عين تموشنت",
+    "الرمشي": "الرمشي",
+    "Remchi": "الرمشي",
+    "تلمسان": "تلمسان",
+    "Tlemcen": "تلمسان",
+    "باتنة · بسكرة": "باتنة · بسكرة",
+    "Batna · Biskra": "باتنة · بسكرة",
+    "باتنة": "باتنة",
+    "Batna": "باتنة",
+    "تازولت": "تازولت",
+    "Tazoult": "تازولت",
+    "أريس": "أريس",
+    "Arris": "أريس",
+    "مشونش": "مشونش",
+    "M’Chouneche": "مشونش",
+    "سيدي عقبة": "سيدي عقبة",
+    "Sidi Okba": "سيدي عقبة",
+    "بسكرة": "بسكرة",
+    "Biskra": "بسكرة",
+    "طاكسي قديم": "طاكسي قديم",
+    "Taxi populaire": "طاكسي قديم",
+    "فان شعبي": "فان شعبي",
+    "Fourgon populaire": "فان شعبي",
+    "سيارة صغيرة": "سيارة صغيرة",
+    "Citadine populaire": "سيارة صغيرة",
+    "ميلانو 95": "ميلانو 95",
+    "Dix voitures modélisées pour ce jeu : نطيرو.": "عشر سيارات ثلاثية الأبعاد في هذه اللعبة: نطيرو."
   },
   "stats": {
     "entries": 917,
@@ -1085,9 +1183,6 @@
     "النوادي": [
       "game/assets/index-BKADp_PW.js"
     ],
-    "انتهت مهلة انتظار محرك TEKHYAT N11": [
-      "game/features/boot.mjs"
-    ],
     "أنظمة الطريق في وضع الاستعداد": [
       "game/features/road-systems.mjs"
     ],
@@ -1114,13 +1209,6 @@
     ],
     "تحدّى صاحبك": [
       "game/assets/index-BKADp_PW.js"
-    ],
-    "تخياط · الصابلات": [
-      "game/assets/index-BKADp_PW.js"
-    ],
-    "تخياط N11": [
-      "game/assets/index-BKADp_PW.js",
-      "game/index.html"
     ],
     "تم إطفاء المحرك": [
       "game/features/vehicle-systems.mjs"
@@ -1335,9 +1423,6 @@
       "game/assets/index-BKADp_PW.js"
     ],
     "Diesel premium, posée et silencieuse.": [
-      "game/assets/index-BKADp_PW.js"
-    ],
-    "Dix voitures modélisées pour ce jeu : TEKHYAT N11.": [
       "game/assets/index-BKADp_PW.js"
     ],
     "Droit sur la route (Entrée)": [
@@ -1589,14 +1674,6 @@
     "Ta signature sur le pont": [
       "game/assets/index-BKADp_PW.js"
     ],
-    "TEKHYAT N11": [
-      "game/assets/index-BKADp_PW.js",
-      "game/features/boot.mjs",
-      "game/index.html"
-    ],
-    "TEKHYAT N11 | تخياط N11": [
-      "game/index.html"
-    ],
     "Tes courses comptent pour la wilaya de ta plaque, un défi reçu pour la sienne": [
       "game/assets/index-BKADp_PW.js"
     ],
@@ -1783,7 +1860,6 @@
       "game/assets/index-BKADp_PW.js"
     ],
     "Alger": [
-      "game/map/algiers.json",
       "game/assets/index-BKADp_PW.js"
     ],
     "سبالة": [
@@ -3005,10 +3081,10 @@
       "game/map/algiers.json"
     ],
     "مسرغين": [
-      "game/map/oran.json"
+      "game/assets/index-BKADp_PW.js"
     ],
     "Misserghin": [
-      "game/map/oran.json"
+      "game/assets/index-BKADp_PW.js"
     ],
     "حي بن عربة": [
       "game/map/oran.json",
@@ -3349,13 +3425,10 @@
       "game/map/oran.json"
     ],
     "وهران": [
-      "game/map/oran.json",
       "game/assets/index-BKADp_PW.js"
     ],
     "Oran": [
-      "game/map/oran.json",
-      "game/assets/index-BKADp_PW.js",
-      "game/map/algiers.json"
+      "game/assets/index-BKADp_PW.js"
     ],
     "سيدي الهواري": [
       "game/map/oran.json"
@@ -3715,6 +3788,316 @@
       "game/features/touch-arrows.mjs"
     ],
     "الراديو": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "انتهت مهلة انتظار محرك نطيرو": [
+      "game/features/boot.mjs"
+    ],
+    "نطيرو": [
+      "game/index.html",
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "الجزائر · تيبازة": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Alger · Tipaza": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "الجزائر العاصمة": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "زرالدة": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Zéralda": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "سيدي فرج": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Sidi Fredj": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "فوكة": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Fouka": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "بواسماعيل": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Bou Ismaïl": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "القليعة": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Koléa": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "تيبازة": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Tipaza": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "الجزائر · تيزي وزو": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Alger · Tizi Ouzou": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "بومرداس": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Boumerdès": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "الثنية": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Thenia": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "سي مصطفى": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Si Mustapha": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "الناصرية": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Naciria": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "ذراع بن خدة": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Draâ Ben Khedda": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "تيزي وزو": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Tizi Ouzou": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "تيزي وزو · بجاية": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Tizi Ouzou · Béjaïa": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "عزازقة": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Azazga": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "ياكوران": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Yakouren": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "أدكار": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Adekar": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "القصر": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "El Kseur": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "بجاية": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Béjaïa": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "قسنطينة · سطيف": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Constantine · Sétif": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "قسنطينة": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Constantine": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "الخروب": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "El Khroub": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "عين السمارة": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Aïn Smara": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "شلغوم العيد": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Chelghoum Laïd": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "تاجنانت": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Tadjenanet": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "العلمة": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "El Eulma": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "سطيف": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Sétif": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "قسنطينة · عنابة": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Constantine · Annaba": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "زيغود يوسف": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Zighoud Youcef": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "سكيكدة": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Skikda": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "عزابة": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Azzaba": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "برحال": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Berrahal": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "عنابة": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Annaba": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "وهران · تلمسان": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Oran · Tlemcen": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "بوتليليس": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Boutlelis": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "عين تموشنت": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Aïn Témouchent": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "الرمشي": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Remchi": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "تلمسان": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Tlemcen": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "باتنة · بسكرة": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Batna · Biskra": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "باتنة": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Batna": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "تازولت": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Tazoult": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "أريس": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Arris": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "مشونش": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "M’Chouneche": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "سيدي عقبة": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Sidi Okba": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "بسكرة": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Biskra": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "طاكسي قديم": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Taxi populaire": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "فان شعبي": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Fourgon populaire": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "سيارة صغيرة": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Citadine populaire": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "ميلانو 95": [
+      "game/assets/index-BKADp_PW.js"
+    ],
+    "Dix voitures modélisées pour ce jeu : نطيرو.": [
       "game/assets/index-BKADp_PW.js"
     ]
   }
