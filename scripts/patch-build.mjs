@@ -115,7 +115,7 @@ const algerianTrafficModels = [
   {id:"police-suv",file:"cars/police-suv.glb",weight:.018,heavy:!1,plateClass:3,yearFrom:2016,yearTo:2025,releaseSafe:!0}
 ];
 const trafficAnchor = 'bike:!0}],S=new Set([';
-if (!bundle.includes('id:"police-sprinter",file:"cars/police-sprinter.glb"')) {
+if (!bundle.includes('"id":"police-sprinter","file":"cars/police-sprinter.glb"')) {
   const entries = algerianTrafficModels.map((entry) => JSON.stringify(entry)).join(',');
   bundle = replaceOnce(bundle, trafficAnchor, 'bike:!0},' + entries + '],S=new Set([', 'Algerian emergency and truck traffic models');
 }
