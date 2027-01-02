@@ -32,25 +32,29 @@ export class FeatureUI {
       <style>
         :host{all:initial;color-scheme:dark;font-family:Arial,"Cairo",sans-serif;}
         *{box-sizing:border-box}
-        .fab{position:fixed;z-index:2147482000;top:14px;right:14px;width:52px;height:42px;border:1px solid #d6aa59;border-radius:13px;background:#111c25eF;color:#f5d48e;font-weight:900;font-size:13px;cursor:pointer;box-shadow:0 8px 26px #0007;pointer-events:auto}
-        .panel{position:fixed;z-index:2147481999;top:66px;right:14px;width:min(420px,calc(100vw - 28px));max-height:min(82vh,760px);background:linear-gradient(160deg,#182630f5,#101820f7);border:1px solid #52636d;border-radius:18px;color:#edf2f4;box-shadow:0 20px 70px #0009;overflow:hidden;display:none;pointer-events:auto;backdrop-filter:blur(12px)}
-        .panel.open{display:flex;flex-direction:column}.titlebar{display:flex;align-items:center;justify-content:space-between;padding:13px 15px;background:#0d151c;border-bottom:1px solid #42515a;cursor:move;touch-action:none}.brand{font-weight:900;color:#f4d28a;font-size:14px;letter-spacing:.3px}.sub{font-size:10px;color:#aab8c0;margin-top:3px}.title-actions{display:flex;gap:6px}.iconbtn,.btn{border:1px solid #53656e;border-radius:9px;background:#22323d;color:#edf2f4;padding:8px 10px;font:inherit;font-size:12px;cursor:pointer}.iconbtn{padding:6px 9px}.btn.primary{background:#9a6c27;border-color:#d8ad5c;color:#fff}.btn.danger{background:#6a3434;border-color:#a75f5f}.btn:disabled{opacity:.4;cursor:not-allowed}
-        .statusbar{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:8px 14px;background:#182630;font-size:11px;color:#c8d3d8}.statusbar b{color:#fff}.pill{border-radius:99px;padding:4px 8px;background:#30444f;color:#d6e0e3}.pill.good{background:#20543d;color:#bdf5cf}.pill.warn{background:#70502a;color:#ffe0a6}.pill.bad{background:#6c3030;color:#ffd0d0}
-        nav{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;padding:9px;background:#111a21}.tab{border:0;background:#263640;color:#afbdc3;padding:9px 4px;border-radius:9px;font:inherit;font-size:11px;cursor:pointer}.tab.active{background:#b17d30;color:#fff;font-weight:bold}.content{overflow:auto;padding:12px 14px 16px;overscroll-behavior:contain}.section{border:1px solid #344752;border-radius:12px;padding:11px;margin-bottom:10px;background:#17232c}.section h3{font-size:12px;margin:0 0 9px;color:#f2d39a}.muted{font-size:10px;color:#aab8c0;line-height:1.6}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:7px}.row{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.row.between{justify-content:space-between}.switch-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid #2b3b44;font-size:12px}.switch-row:last-child{border-bottom:0}.switch-row small{display:block;font-size:10px;color:#95a5ad;margin-top:3px}.switch-row input{accent-color:#c18b3d;width:17px;height:17px}.range-row{display:block;margin:9px 0;font-size:12px}.range-row span{display:flex;justify-content:space-between;gap:8px;margin-bottom:6px}.range-row output{color:#f3d08e;font-variant-numeric:tabular-nums}.range-row input{width:100%;accent-color:#c18b3d}.keyrow{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid #2b3b44;font-size:11px}.keyrow code{color:#f3d08e;background:#273741;padding:4px 6px;border-radius:6px}.event{border-top:1px solid #344752;padding:8px 0;font-size:11px}.event:first-of-type{border-top:0}.event strong{color:#f2d39a}.empty{padding:12px;border:1px dashed #4d5d66;border-radius:10px;text-align:center;color:#adbac0;font-size:11px;line-height:1.7}.road-alert{border-radius:11px;padding:10px;background:#293943;font-size:12px;line-height:1.6}.road-alert.danger{background:#652f32}.road-alert.warning{background:#684c26}.road-alert.success{background:#20513b}.clutch{height:50px;min-width:110px;background:#384c58;border:1px solid #91a2a9;border-radius:10px;color:#fff;touch-action:none;font-weight:800}.footer{padding:8px 14px;border-top:1px solid #344752;color:#93a3aa;font-size:10px;line-height:1.5}.n11-edit-layer{position:fixed;inset:0;z-index:2147481900;pointer-events:none;display:none}.n11-edit-layer.active{display:block;pointer-events:none}.n11-hud-outline{position:fixed;border:2px dashed #f2b84e;background:#f2b84e12;pointer-events:auto;cursor:move;touch-action:none}.n11-hud-outline.selected{border:3px solid #44d7f0;background:#44d7f018}
-        @media(max-width:600px){.panel{right:7px;top:60px;width:calc(100vw - 14px);max-height:84vh}.fab{right:8px;top:8px}.content{padding:9px}}
+        .fab{position:fixed;z-index:2147482000;right:20px;bottom:20px;width:54px;height:54px;border:1px solid #e8bc70;border-radius:18px;background:linear-gradient(145deg,#d5a04a,#8d6124);color:#17130d;font-weight:900;font-size:23px;cursor:pointer;box-shadow:0 12px 34px #0009;pointer-events:auto;transition:transform .18s ease,box-shadow .18s ease}.fab:hover{transform:translateY(-2px);box-shadow:0 16px 40px #000b}.fab:focus-visible{outline:3px solid #f7d796;outline-offset:3px}
+        .backdrop{position:fixed;inset:0;z-index:2147481998;background:rgba(3,8,12,.68);backdrop-filter:blur(5px);opacity:0;visibility:hidden;transition:opacity .2s ease,visibility .2s ease;pointer-events:none}.backdrop.open{opacity:1;visibility:visible;pointer-events:auto}.panel{position:fixed;z-index:2147481999;left:50%;top:50%;width:min(960px,calc(100vw - 36px));height:min(84vh,820px);max-height:84vh;background:linear-gradient(155deg,#182630f8,#101820fb);border:1px solid #52636d;border-radius:22px;color:#edf2f4;box-shadow:0 28px 100px #000c;overflow:hidden;display:none;pointer-events:auto;backdrop-filter:blur(18px);transform:translate(-50%,-50%);transform-origin:center center}
+        .panel.open{display:flex;flex-direction:column}.titlebar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 22px;background:linear-gradient(110deg,#0d151c,#1c2d38);border-bottom:1px solid #42515a;cursor:move;touch-action:none;user-select:none}.brand{font-weight:900;color:#f4d28a;font-size:17px;letter-spacing:.5px}.sub{font-size:11px;color:#aab8c0;margin-top:4px}.title-actions{display:flex;gap:8px}.iconbtn,.btn{border:1px solid #53656e;border-radius:9px;background:#22323d;color:#edf2f4;padding:8px 10px;font:inherit;font-size:12px;cursor:pointer}.iconbtn{padding:6px 9px}.btn.primary{background:#9a6c27;border-color:#d8ad5c;color:#fff}.btn.danger{background:#6a3434;border-color:#a75f5f}.btn:disabled{opacity:.4;cursor:not-allowed}
+        .statusbar{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:11px 22px;background:#14212a;font-size:12px;color:#c8d3d8;border-bottom:1px solid #253943}.statusbar b{color:#fff}.pill{border-radius:99px;padding:4px 8px;background:#30444f;color:#d6e0e3}.pill.good{background:#20543d;color:#bdf5cf}.pill.warn{background:#70502a;color:#ffe0a6}.pill.bad{background:#6c3030;color:#ffd0d0}
+        nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:13px 20px;background:#111a21;border-bottom:1px solid #293b45}.tab{border:1px solid transparent;background:#24343e;color:#b9c6cc;padding:12px 8px;border-radius:12px;font:inherit;font-size:12px;cursor:pointer;transition:background .15s ease,border-color .15s ease}.tab:hover{background:#304550}.tab.active{background:linear-gradient(135deg,#b98539,#8d6228);border-color:#e1b66d;color:#fff;font-weight:800;box-shadow:0 5px 16px #0004}.content{overflow:auto;padding:18px 20px 22px;overscroll-behavior:contain;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;gap:14px}.section{border:1px solid #344752;border-radius:16px;padding:16px;margin:0;background:linear-gradient(155deg,#1b2a34,#15212a);box-shadow:0 8px 22px #0002;min-width:0}.section h3{font-size:13px;margin:0 0 12px;color:#f2d39a;letter-spacing:.1px}.muted{font-size:10px;color:#aab8c0;line-height:1.6}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:7px}.row{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.row.between{justify-content:space-between}.switch-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid #2b3b44;font-size:12px}.switch-row:last-child{border-bottom:0}.switch-row small{display:block;font-size:10px;color:#95a5ad;margin-top:3px}.switch-row input{accent-color:#c18b3d;width:17px;height:17px}.range-row{display:block;margin:9px 0;font-size:12px}.range-row span{display:flex;justify-content:space-between;gap:8px;margin-bottom:6px}.range-row output{color:#f3d08e;font-variant-numeric:tabular-nums}.range-row input{width:100%;accent-color:#c18b3d}.keyrow{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid #2b3b44;font-size:11px}.keyrow code{color:#f3d08e;background:#273741;padding:4px 6px;border-radius:6px}.event{border-top:1px solid #344752;padding:8px 0;font-size:11px}.event:first-of-type{border-top:0}.event strong{color:#f2d39a}.empty{padding:12px;border:1px dashed #4d5d66;border-radius:10px;text-align:center;color:#adbac0;font-size:11px;line-height:1.7}.road-alert{border-radius:11px;padding:10px;background:#293943;font-size:12px;line-height:1.6}.road-alert.danger{background:#652f32}.road-alert.warning{background:#684c26}.road-alert.success{background:#20513b}.clutch{height:50px;min-width:110px;background:#384c58;border:1px solid #91a2a9;border-radius:10px;color:#fff;touch-action:none;font-weight:800}.footer{padding:11px 20px;border-top:1px solid #344752;color:#93a3aa;font-size:10px;line-height:1.5;background:#111a21}.n11-edit-layer{position:fixed;inset:0;z-index:2147481900;pointer-events:none;display:none}.n11-edit-layer.active{display:block;pointer-events:none}.n11-hud-outline{position:fixed;border:2px dashed #f2b84e;background:#f2b84e12;pointer-events:auto;cursor:move;touch-action:none}.n11-hud-outline.selected{border:3px solid #44d7f0;background:#44d7f018}
+        @media(max-width:700px){.panel{left:10px;top:10px;width:calc(100vw - 20px);height:calc(100dvh - 20px);max-height:none;transform:none;border-radius:17px}.fab{right:14px;bottom:14px;width:50px;height:50px;border-radius:16px}.content{grid-template-columns:minmax(0,1fr);padding:12px;gap:10px}.titlebar{padding:14px}.brand{font-size:15px}.statusbar{padding:9px 14px}nav{padding:9px 12px;gap:5px}.tab{padding:10px 4px;font-size:11px}.section{padding:13px}.footer{padding:9px 13px}}@media(max-height:560px) and (min-width:701px){.panel{height:94vh;max-height:94vh}.content{padding:10px 14px;gap:9px}.titlebar{padding:10px 16px}.statusbar{padding:7px 16px}nav{padding:7px 16px}.section{padding:10px}.footer{padding:7px 16px}}
       </style>
-      <button class="fab" id="fab" type="button">N11 +</button>
-      <section class="panel" id="panel" aria-label="TEKHYAT N11 Extended Systems">
-        <header class="titlebar" id="titlebar"><div><div class="brand">TEKHYAT N11 · EXTENDED SYSTEMS</div><div class="sub">أنظمة القيادة والتحكم والمرور</div></div><div class="title-actions"><button class="iconbtn" data-action="hudEdit">HUD</button><button class="iconbtn" data-action="close">✕</button></div></header>
+      <button class="fab" id="fab" type="button" aria-label="فتح إعدادات اللعبة" title="الإعدادات">⚙</button>
+      <div class="backdrop" id="backdrop" aria-hidden="true"></div><section class="panel" id="panel" role="dialog" aria-modal="true" aria-label="إعدادات اللعبة">
+        <header class="titlebar" id="titlebar"><div><div class="brand">TEKHYAT N11</div><div class="sub">مركز القيادة والإعدادات</div></div><div class="title-actions"><button class="iconbtn" data-action="hudEdit" aria-label="محرر الواجهة">HUD</button><button class="iconbtn" data-action="close" aria-label="إغلاق الإعدادات">✕</button></div></header>
         <div class="statusbar"><span id="engineStatus">المحرك: يعمل</span><span class="pill" id="speedStatus">0 كم/س</span></div>
         <nav><button class="tab active" data-tab="vehicle">السيارة</button><button class="tab" data-tab="controls">التحكم</button><button class="tab" data-tab="road">الطريق</button><button class="tab" data-tab="hud">HUD</button></nav>
         <div class="content" id="content"></div>
-        <footer class="footer">الإضافات تعمل فوق محرك اللعبة الحالي. بعض حركات الأجزاء تحتاج عقد GLB منفصلة، وForce Feedback الحقيقي يحتاج إضافة Native.</footer>
+        <footer class="footer">تحفظ التغييرات تلقائياً على هذا الجهاز</footer>
       </section>`;
     this.fab = this.shadow.querySelector('#fab');
     this.panel = this.shadow.querySelector('#panel');
+    this.backdrop = this.shadow.querySelector('#backdrop');
     this.content = this.shadow.querySelector('#content');
     this.shadow.querySelector('#fab').addEventListener('click', () => this.toggle());
+    this.backdrop.addEventListener('click', () => this.toggle(false));
+    this._escape = (event) => { if (event.key === 'Escape' && this.panel.classList.contains('open')) this.toggle(false); };
+    window.addEventListener('keydown', this._escape);
     this.shadow.addEventListener('click', (event) => this._click(event));
     this.shadow.addEventListener('change', (event) => this._change(event));
     this.shadow.addEventListener('input', (event) => this._input(event));
@@ -61,7 +65,7 @@ export class FeatureUI {
     this.renderTab();
   }
 
-  toggle(force) { this.panel.classList.toggle('open', force ?? !this.panel.classList.contains('open')); }
+  toggle(force) { const open = force ?? !this.panel.classList.contains('open'); this.panel.classList.toggle('open', open); this.backdrop.classList.toggle('open', open); }
 
   _makeDraggable() {
     const bar = this.shadow.querySelector('#titlebar');
@@ -76,16 +80,16 @@ export class FeatureUI {
       if (!drag) return;
       const x = clamp(drag.left + event.clientX - drag.x, 4, innerWidth - this.panel.offsetWidth - 4);
       const y = clamp(drag.top + event.clientY - drag.y, 4, innerHeight - 90);
-      this.panel.style.left = `${x}px`; this.panel.style.right = 'auto'; this.panel.style.top = `${y}px`;
+      this.panel.style.left = `${x}px`; this.panel.style.right = 'auto'; this.panel.style.top = `${y}px`; this.panel.style.transform = 'none';
       this.settings.set('hud.panelX', x); this.settings.set('hud.panelY', y);
     });
     const end = () => { drag = null; };
     bar.addEventListener('pointerup', end); bar.addEventListener('pointercancel', end);
     const hud = this.settings.value.hud;
-    if (Number.isFinite(hud.panelX)) { this.panel.style.left = `${hud.panelX}px`; this.panel.style.right = 'auto'; }
-    if (Number.isFinite(hud.panelY)) this.panel.style.top = `${hud.panelY}px`;
+    if (Number.isFinite(hud.panelX)) { this.panel.style.left = `${hud.panelX}px`; this.panel.style.right = 'auto'; this.panel.style.transform = 'none'; }
+    if (Number.isFinite(hud.panelY)) { this.panel.style.top = `${hud.panelY}px`; if (Number.isFinite(hud.panelX)) this.panel.style.transform = 'none'; }
     this.panel.style.opacity = String(hud.opacity ?? 0.96);
-    this.panel.style.transform = `scale(${hud.scale ?? 1})`;
+    this.panel.style.scale = String(hud.scale ?? 1);
     if (hud.panelHidden) this.toggle(false);
   }
 
@@ -170,7 +174,7 @@ export class FeatureUI {
     const output = event.target.parentElement?.querySelector('output');
     if (output) output.value = `${value}${range === 'speedLimit' || range === 'cruiseTarget' ? ' كم/س' : ''}`;
     if (range === 'hud.opacity') this.panel.style.opacity = String(value);
-    if (range === 'hud.scale') this.panel.style.transform = `scale(${value})`;
+    if (range === 'hud.scale') this.panel.style.scale = String(value);
   }
 
   _pointerDown(event) {
@@ -300,12 +304,13 @@ export class FeatureUI {
     const tone = status.engine === 'RUNNING' ? 'good' : 'warn';
     speed.className = `pill ${tone}`;
     const road = this.road.getStatus();
-    this.fab.textContent = road.tone === 'danger' ? 'N11 !' : 'N11 +';
+    this.fab.textContent = '⚙';
   }
 
   dispose() {
     clearInterval(this._refreshTimer);
     window.removeEventListener('resize', this._resize);
+    window.removeEventListener('keydown', this._escape);
     this.controls.setClutch(0);
     this.host.remove();
   }
