@@ -172,7 +172,7 @@
     "راسوطة": "rasouta",
     "حي بن رضوان": "hi bn rdouan",
     "سواشات": "souachat",
-    "مقهى شرڨي": "mqha chrڨi",
+    "مقهى شرڨي": "Café Chergui",
     "ديار الغرب": "diar alghrb",
     "ديار الغرب 2": "diar alghrb 2",
     "البريدية": "albridia",
@@ -277,7 +277,7 @@
     "حي 324 مسكن": "hi 324 mskn",
     "الرستمية": "alrstmia",
     "2400 عدل بابا حسن": "2400 adl baba hsn",
-    "مسکن 144": "msکn 144",
+    "مسکن 144": "144 logements",
     "الإدريسي": "alidrisi",
     "روبر": "roubr",
     "حي بن زرڤة": "hi bn zrva",
@@ -411,7 +411,8 @@
     "إعدادات التحكم متاحة من قائمة الإعدادات.": "Les réglages des commandes sont disponibles dans le menu Paramètres.",
     "التحكم بالأسهم": "Commandes directionnelles",
     "انعطاف يسار": "Tourner à gauche",
-    "انعطاف يمين": "Tourner à droite"
+    "انعطاف يمين": "Tourner à droite",
+    "رایس حميدو": "Raïs Hamidou"
   },
   "references": {
     "0 كم/س": [
