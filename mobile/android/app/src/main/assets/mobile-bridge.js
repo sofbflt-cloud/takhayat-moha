@@ -17,8 +17,8 @@
     }
   } catch (_) {}
 
-  // Do not create a throwaway WebGL context here. The game renderer must own
-  // the first context: some Android WebViews/GPU drivers have a very small
+  // The game renderer must own the first context; this bridge must not reserve one.
+  // A throwaway context can exhaust low-budget Android WebView/GPU context limits.
   // context budget, and losing a probe context does not release it immediately.
   // Detect API availability without allocating a context; Three.js performs
   // the real capability check when it creates the game's renderer.
