@@ -12,8 +12,8 @@
     "patch:build": "node scripts/patch-build.mjs",
     "verify": "node scripts/verify-build.mjs",
     "check:release": "node scripts/check-release-inputs.mjs",
-    "build:dir": "npm run check:release && npm run patch:build && npm run verify && electron-builder --dir --x64",
-    "build:win": "npm run check:release && npm run patch:build && npm run verify && electron-builder --win nsis --x64",
+    "build:dir": "npm run check:release && npm run patch:build && npm run verify && electron-builder --dir --x64 --publish never",
+    "build:win": "npm run check:release && npm run patch:build && npm run verify && electron-builder --win nsis --x64 --publish never",
     "build": "npm test && npm run verify && npm run build:win",
     "mobile:verify": "node scripts/verify-mobile.mjs",
     "mobile:build:debug": "npm run mobile:verify && gradle -p mobile/android --no-daemon assembleDebug"
