@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import { spawnSync } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -12,6 +13,25 @@ const controls = read('game/features/controls.mjs');
 const bundleName = html.match(/src=["']\.\/assets\/(index-[^"']+\.js)["']/)?.[1];
 if (!bundleName) throw new Error('Game bundle reference is missing');
 const bundle = read(`game/assets/${bundleName}`);
+
+// Static string checks cannot detect a malformed minified engine bundle.
+// Parse it as an ES module with the same Node runtime used by CI.
+const syntaxCheck = spawnSync(process.execPath, ['--check', '--input-type=module', '-'], {
+  input: bundle,
+  encoding: 'utf8',
+  maxBuffer: 16 * 1024 * 1024
+});
+if (syntaxCheck.error || syntaxCheck.status !== 0) {
+  const parserOutput = syntaxCheck.error?.message || syntaxCheck.stderr || syntaxCheck.stdout || 'Unknown parser failure';
+  const parserMessage = parserOutput.match(/SyntaxError: ([^\r\n]+)/)?.[1] || parserOutput.slice(0, 500);
+  const parserLine = parserOutput.match(/\[stdin\]:(\d+)/)?.[1];
+  const caretLine = parserOutput.split(/\r?\n/).find((line) => /^\s*\^/.test(line));
+  const parserColumn = caretLine ? caretLine.indexOf('^') + 1 : null;
+  const location = parserLine ? `line ${parserLine}${parserColumn ? `, column ${parserColumn}` : ''}` : '';
+  throw new Error(`Game bundle has invalid JavaScript module syntax${location ? ` at ${location}` : ''}: ${parserMessage}`);
+
+}
+console.log(`PASS game bundle parses as an ES module (${bundleName})`);
 
 const hasAlgerianImport = fs.existsSync(path.join(root, 'assets/algerian-pack/manifest.json'));
 const readGlbDocument = (relative) => {
@@ -42,6 +62,7 @@ const checks = [
   ['unit tests present', fs.existsSync(path.join(root, 'test/features')) && fs.readdirSync(path.join(root, 'test/features')).filter((name) => name.endsWith('.test.mjs')).length >= 4],
   ['brand is exactly نطيرو and no prior visible N11 remains', (() => { const old = String.fromCharCode(78,49,49); return html.includes('<title>نطيرو</title>') && html.includes('content="نطيرو"') && bundle.includes('globalThis.__natiruWorldVersion=1') && !bundle.includes(old) && !html.includes(old) && html.includes('نطيرو: تجربة قيادة ثلاثية الأبعاد عبر طرق ومدن الجزائر'); })()],
   ['Algerian player catalogue includes a Hilux and minibus', ['taxi-sedan','van-compact','hatch-ace','hatch-milano','pickup-hilux','minibus-shvan'].every(id => bundle.includes('id:"' + id + '"'))],
+  ['vehicle catalogue preserves the words dictionary boundary', bundle.includes('"police-suv":{name:`SUV Police DZ`,engine:`3.0 Diesel`}},words:{نفطال:') && !bundle.includes('"police-suv":{name:`SUV Police DZ`,engine:`3.0 Diesel`}}{نفطال:')],
   ['Algerian inter-city route graph is packaged and injected', (() => { try { const routes = JSON.parse(read('game/features/algerian-routes.json')).routes; return routes.length >= 7 && routes.every(route => route.places.length >= 6 && bundle.includes(route.id)); } catch { return false; } })()],
   ['steering selection is mutually exclusive and saved', read('game/features/language.mjs').includes('tekh-steering-mode-setting') && read('game/features/language.mjs').includes('STEERING_MODE_KEY') && read('game/features/language.mjs').includes("document.getElementById('tekh-arrows-setting')?.remove()") && read('game/features/language.mjs').includes("document.getElementById('tekh-wheel-setting')?.remove()")],
   ['large arrows occupy the wheel zone and wheel mode hides them', read('game/features/mobile-controls.css').includes('width:clamp(64px,20vw,86px)') && read('game/features/mobile-controls.css').includes('data-steering-mode="wheel"') && read('game/features/mobile-controls.css').includes('data-steering-mode="arrows"')],

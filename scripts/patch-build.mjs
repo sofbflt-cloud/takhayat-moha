@@ -112,7 +112,15 @@ else if (!bundle.includes(trafficPathAfter)) throw new Error('Traffic GLB asset 
 
 const algerianCarLabels = '"police-sprinter":{name:`Sprinter Police DZ`,engine:`2.2 Diesel`},"bri-armored":{name:`BRI blindé`,engine:`3.0 Diesel`},"civil-protection":{name:`Protection civile`,engine:`3.0 Diesel`},"mercedes-zetros":{name:`Mercedes Zetros`,engine:`12.8 Diesel`},"police-suv":{name:`SUV Police DZ`,engine:`3.0 Diesel`}}';
 const algerianLabelAnchor = '"minibus-shvan":{name:`Minibus`,engine:`2.0 Diesel`}},words:';
-if (!bundle.includes('"police-sprinter":{name:')) bundle = replaceOnce(bundle, algerianLabelAnchor, '"minibus-shvan":{name:`Minibus`,engine:`2.0 Diesel`},' + algerianCarLabels, 'Algerian vehicle display labels');
+if (!bundle.includes('"police-sprinter":{name:')) bundle = replaceOnce(bundle, algerianLabelAnchor, '"minibus-shvan":{name:`Minibus`,engine:`2.0 Diesel`},' + algerianCarLabels + ',words:', 'Algerian vehicle display labels');
+
+// Repair the exact malformed boundary emitted by older versions of this patcher.
+// The previous replacement consumed `,words:` and left two object literals adjacent.
+const brokenWordsBoundary = '"police-suv":{name:`SUV Police DZ`,engine:`3.0 Diesel`}}{نفطال:';
+const fixedWordsBoundary = '"police-suv":{name:`SUV Police DZ`,engine:`3.0 Diesel`}},words:{نفطال:';
+if (bundle.includes(brokenWordsBoundary)) {
+  bundle = replaceOnce(bundle, brokenWordsBoundary, fixedWordsBoundary, 'restore the vehicle text catalogue boundary');
+}
 
 const algerianTrafficModels = [
   {id:"police-sprinter",file:"cars/police-sprinter.glb",weight:.018,heavy:!1,plateClass:3,yearFrom:2019,yearTo:2024,releaseSafe:!0},
