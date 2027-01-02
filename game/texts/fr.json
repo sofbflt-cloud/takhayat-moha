@@ -407,7 +407,11 @@
     "باب الواد! شميت ريحة السردين": "Bab El Oued ! Ça sent la sardine.",
     "بالعقل، هنا كلها دورات": "Doucement, cette route est pleine de virages.",
     "الرويبة؟ وقيلا فتنا الدار": "Rouïba ? On a peut-être dépassé la maison.",
-    "الجاية قريب ·": "Bientôt disponible ·"
+    "الجاية قريب ·": "Bientôt disponible ·",
+    "إعدادات التحكم متاحة من قائمة الإعدادات.": "Les réglages des commandes sont disponibles dans le menu Paramètres.",
+    "التحكم بالأسهم": "Commandes directionnelles",
+    "انعطاف يسار": "Tourner à gauche",
+    "انعطاف يمين": "Tourner à droite"
   },
   "references": {
     "0 كم/س": [
@@ -1679,6 +1683,18 @@
     ],
     "الجاية قريب ·": [
       "game/assets/index-BKADp_PW.js"
+    ],
+    "إعدادات التحكم متاحة من قائمة الإعدادات.": [
+      "game/features/boot.mjs"
+    ],
+    "التحكم بالأسهم": [
+      "game/features/touch-arrows.mjs"
+    ],
+    "انعطاف يسار": [
+      "game/features/touch-arrows.mjs"
+    ],
+    "انعطاف يمين": [
+      "game/features/touch-arrows.mjs"
     ]
   },
   "sources": [
