@@ -1,27 +1,28 @@
-# TEKHYAT N11 — Android application
+# نطيرو
 
-TEKHYAT N11 includes a native Android application under `mobile/android/`. The app hosts the existing Three.js/WebGL game in an accelerated Android WebView and packages the game and its assets locally in the APK.
+نطيرو لعبة قيادة وطرق جزائرية. تجمع بين القيادة داخل المدن، الطرق السريعة، حركة المرور، التحديات، والسيارات المتداولة في الشارع الجزائري.
 
-## Android compatibility
+## المدن والمسارات
 
-- Minimum Android version: **Android 5.0 (API 21)**.
-- The APK is a single, universal APK; the Android wrapper has no ABI-specific native libraries.
-- The game engine is Three.js r188 and requires **WebGL 2**. Actual playability therefore also depends on the device GPU, its graphics driver, and an up-to-date Android System WebView. Android version alone cannot guarantee WebGL 2 support.
-- The app checks WebGL 2 at startup. Unsupported devices display a compatibility explanation instead of leaving the player with a blank game screen.
-- The mobile profile starts with the low graphics preset, disables MSAA, and keeps the existing player settings if they were already selected.
-- If the renderer exits or loading fails, the app records the device, Android, WebView, JavaScript-console, HTTP, and renderer details. The diagnostic report can be copied from the in-app error prompt.
+تتضمن اللعبة مسارات مترابطة بين الجزائر العاصمة وتيبازة وتيزي وزو وبجاية وسطيف وقسنطينة وعنابة ووهران وتلمسان وباتنة وبسكرة. تعرض كل رحلة محطات وأسماء بلديات على امتداد المسار. بعض المسارات الجديدة مبنية على هندسة الطرق الموجودة داخل اللعبة مع أسماء نقاط مرور مستوحاة من الطرق الجزائرية؛ ليست خرائط مساحية أو إعادة بناء دقيقة لكل طريق.
 
-The Android and Windows desktop versions now open the game directly without an access-code screen. The Android shell keeps its native bridge for exit, clipboard, and Telegram actions. Game files are served from a local HTTPS origin through `WebViewAssetLoader`; direct file access is disabled.
+## السيارات
 
-## Editing game text and settings
+أضيفت سيارات قابلة للقيادة باستخدام نماذج موجودة ضمن أصول المشروع: سيارة أجرة قديمة، فان خفيف، سيارة مدينة صغيرة، وميلانو 95. روعي إدراج نسب الموديلات وتراخيصها في الاعتمادات داخل اللعبة.
 
-All editable display phrases are centralized in `game/texts/ar.json`. Change the value on the right side of an entry in `texts`, and keep the original phrase on the left unchanged. The `references` section maps each phrase to the original source file where it appears. The runtime loader applies the catalog to game text and dynamically created interface elements.
+## التحكم على الهاتف
 
-The original game settings interface is retained; the additional extension settings panel and HUD editor have been removed. The interface now supports Arabic and French with a persistent language switch, a faster introduction with a dedicated skip button, and refreshed mobile result and driving controls. Mobile steering supports the on-screen wheel and dedicated left/right buttons, while keyboard arrows and physical Gamepad/steering-wheel axes are supported. Android starts with balanced normal graphics and keeps adaptive quality scaling enabled.
+يمكن اختيار طريقة توجيه واحدة من الإعدادات:
+- الأسهم: زران كبيران في موضع المقود.
+- المقود: عجلة القيادة الأصلية في الموضع نفسه.
 
-## Build and verification
+لا تظهر الأسهم والمقود في وقت واحد. يتم حفظ الاختيار على الجهاز. دواسات الوقود والفرامل تبقى في موضعها.
 
-Build requirements: JDK 17, Android SDK Platform 35, Android Build Tools 35.0.0, and Gradle 8.11.1.
+## Android
+
+المشروع الأصلي للتطبيق موجود في `mobile/android/`. يستخدم التطبيق Android WebView مع WebViewAssetLoader، ويضم اللعبة وملفاتها محلياً داخل APK.
+
+متطلبات البناء: JDK 17، وAndroid SDK Platform 35، وBuild Tools 35.0.0، وGradle 8.11.1.
 
 ```bash
 npm test
@@ -30,24 +31,24 @@ npm run mobile:verify
 npm run mobile:build:debug
 ```
 
-The universal debug APK is produced at:
+اسم التطبيق الظاهر هو **نطيرو**. تم الإبقاء على معرّف الحزمة الداخلي الحالي حتى لا تتغير هوية تثبيت النسخ الموجودة.
 
-`mobile/android/app/build/outputs/apk/debug/app-debug.apk`
+## التوقيع الثابت
 
-GitHub Actions runs the feature tests, Android static verification, Android Lint (including minimum-API checks), builds the APK, verifies the package name/version/minimum SDK, and uploads the APK artifact.
+إصدار Release يستخدم مفتاح JKS نفسه المخزّن عبر أسرار GitHub Actions:
+`ANDROID_KEYSTORE_BASE64` و`ANDROID_KEYSTORE_PASSWORD` و`ANDROID_KEY_ALIAS` و`ANDROID_KEY_PASSWORD`.
+يجب الاحتفاظ بالمفتاح الأصلي وكلمة مروره في نسخة احتياطية آمنة؛ تحديثات التطبيق يجب أن تستخدم المفتاح نفسه.
 
-## Project layout
+## مصادر النماذج
 
-- `game/`: game client, maps, vehicle and traffic models, audio, fonts, Draco files, and extension modules.
-- `game/features/`: vehicle systems, road rules, controller input, HUD editor, settings UI, text loader, and bootstrap.
-- `game/texts/ar.json`: editable game text catalog and original-source references.
-- `mobile/android/`: native Android app, WebView asset host, bridge, manifest, icon, and Gradle configuration.
-- `.github/workflows/android-build.yml`: Android lint/build/artifact workflow.
-- `scripts/`: bundle patch, integrity checks, release preflight, and Android verification.
-- `test/features/`: Node.js unit tests for the game feature layer.
+تراخيص ونسب نماذج السيارات المضافة محفوظة في `game/models/traffic/manifest.json` وفي شاشة الاعتمادات داخل اللعبة. لا تحذف معلومات نسب النماذج عند تحديث الأصول.
 
-## Release and device testing
+## بنية المشروع
 
-The debug APK is suitable for installation and testing outside the Play Store. A Play Store release still requires a production signing key, release-signing configuration, store compliance checks, and physical-device testing.
-
-The CI build confirms compilation and packaging, not successful gameplay on every phone. The final compatibility matrix must be tested on real devices across Android versions, GPU families, and WebView providers. Devices without WebGL 2 are not supported by the current Three.js renderer; the app now reports that limitation explicitly.
+- `game/`: محرك اللعبة والأصول والخرائط والسيارات.
+- `game/features/`: أنظمة التحكم والطريق والترجمة ومسارات المدن.
+- `game/texts/`: قاموس العربية والفرنسية.
+- `mobile/android/`: تطبيق Android الأصلي.
+- `.github/workflows/`: عمليات التحقق والبناء.
+- `scripts/`: فحص سلامة البناء وتجهيز الحزمة.
+- `test/features/`: اختبارات وحدات الأنظمة.
