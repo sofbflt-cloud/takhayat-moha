@@ -6,13 +6,21 @@ import { RoadSystems } from './road-systems.mjs';
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-async function waitForRuntime(timeoutMs = 20000) {
+async function waitForRuntime(timeoutMs = 90000) {
   const started = performance.now();
   while (performance.now() - started < timeoutMs) {
     const api = window.__tekhyat;
     if (api?.game && api?.ready) {
-      await api.ready;
-      if (api.game?.input && api.game?.phys && typeof api.game?.step === 'function') return api;
+      const remaining = Math.max(1, timeoutMs - (performance.now() - started));
+      await new Promise((resolve, reject) => {
+        const timer = setTimeout(() => reject(new Error('انتهت مهلة تهيئة محرك نطيرو بعد تحميل موارد المركبات')), remaining);
+        Promise.resolve(api.ready).then(
+          (value) => { clearTimeout(timer); resolve(value); },
+          (error) => { clearTimeout(timer); reject(error); }
+        );
+      });
+      // Physics is created when a vehicle is spawned; it is not a startup prerequisite.
+      if (api.game?.input && typeof api.game?.step === 'function') return api;
     }
     await sleep(80);
   }
