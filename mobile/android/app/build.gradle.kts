@@ -22,8 +22,8 @@ android {
         applicationId = "dz.tekhyat.n11"
         minSdk = 21
         targetSdk = 35
-        versionCode = 150
-        versionName = "1.5.0"
+        versionCode = 140
+        versionName = "1.4.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 

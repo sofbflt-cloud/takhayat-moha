@@ -1,9 +1,7 @@
 package dz.tekhyat.n11;
 
 import android.annotation.SuppressLint;
-import android.app.ActivityManager;
 import android.app.AlertDialog;
-import android.app.ApplicationExitInfo;
 import android.content.ActivityNotFoundException;
 import android.content.ClipData;
 import android.content.ClipboardManager;
@@ -13,8 +11,6 @@ import android.graphics.Color;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
-import android.os.Handler;
-import android.os.Looper;
 import android.util.Log;
 import android.view.View;
 import android.view.Window;
@@ -39,15 +35,11 @@ import androidx.webkit.WebViewAssetLoader;
 import androidx.webkit.WebViewClientCompat;
 
 import java.io.ByteArrayInputStream;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayDeque;
-import java.util.List;
 import java.util.Locale;
 
 public final class MainActivity extends android.app.Activity {
@@ -69,19 +61,25 @@ public final class MainActivity extends android.app.Activity {
         getWindow().setStatusBarColor(Color.rgb(16, 24, 31));
         getWindow().setNavigationBarColor(Color.rgb(16, 24, 31));
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
-        applyImmersiveMode();
         recordDiagnostic("APP", "Started on " + Build.MANUFACTURER + " " + Build.MODEL
                 + ", Android " + Build.VERSION.RELEASE + " (API " + Build.VERSION.SDK_INT + ")");
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) inspectPreviousProcessExit();
 
-        webView = new WebView(this);
+        // The WebView provider can be missing, disabled or mid-update on some devices.
+        try {
+            webView = new WebView(this);
+        } catch (RuntimeException error) {
+            Log.e(TAG, "Unable to create WebView", error);
+            recordDiagnostic("APP", "WebView unavailable: " + error);
+            showWebViewUnavailableDialog();
+            return;
+        }
         webView.setBackgroundColor(Color.rgb(16, 24, 31));
         webView.setOverScrollMode(View.OVER_SCROLL_NEVER);
         webView.setVerticalScrollBarEnabled(false);
         webView.setHorizontalScrollBarEnabled(false);
         webView.setLayerType(View.LAYER_TYPE_HARDWARE, null);
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            webView.setRendererPriorityPolicy(WebView.RENDERER_PRIORITY_BOUND, true);
+            webView.setRendererPriorityPolicy(WebView.RENDERER_PRIORITY_IMPORTANT, true);
         }
 
         WebView.setWebContentsDebuggingEnabled(BuildConfig.DEBUG);
@@ -201,12 +199,26 @@ public final class MainActivity extends android.app.Activity {
         });
 
         setContentView(webView);
+        // Must run after the window has a DecorView, otherwise Android 11+ throws a NullPointerException.
+        applyImmersiveMode();
         if (getPreferences(Context.MODE_PRIVATE).getBoolean(PREF_ACTIVE, false)) {
             loadGame();
         } else {
             showActivationDialog();
         }
-        new Handler(Looper.getMainLooper()).postDelayed(this::showPreviousCrashNotice, 900);
+    }
+
+    private void showWebViewUnavailableDialog() {
+        new AlertDialog.Builder(this)
+                .setTitle("TEKHYAT N11")
+                .setMessage("تعذر تشغيل محرك العرض. حدّث أو فعّل Android System WebView وGoogle Chrome ثم أعد فتح التطبيق.")
+                .setCancelable(false)
+                .setNeutralButton("نسخ تقرير التشخيص", (dialog, which) -> {
+                    copyDiagnosticsToClipboard();
+                    finish();
+                })
+                .setPositiveButton("خروج", (dialog, which) -> finish())
+                .show();
     }
 
     private void loadGame() {
@@ -260,14 +272,15 @@ public final class MainActivity extends android.app.Activity {
 
     private void applyImmersiveMode() {
         Window window = getWindow();
+        View decorView = window.getDecorView(); // Creates the DecorView if it does not exist yet.
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            WindowInsetsController controller = window.getInsetsController();
+            WindowInsetsController controller = decorView.getWindowInsetsController();
             if (controller != null) {
                 controller.hide(WindowInsets.Type.statusBars() | WindowInsets.Type.navigationBars());
                 controller.setSystemBarsBehavior(WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
             }
         } else {
-            window.getDecorView().setSystemUiVisibility(
+            decorView.setSystemUiVisibility(
                     View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
                             | View.SYSTEM_UI_FLAG_FULLSCREEN
                             | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
@@ -305,98 +318,8 @@ public final class MainActivity extends android.app.Activity {
             while (recentDiagnostics.size() >= 80) recentDiagnostics.removeFirst();
             recentDiagnostics.addLast(entry);
         }
-        try {
-            File logFile = getFileStreamPath("tekhyat-diagnostics.log");
-            if (logFile.exists() && logFile.length() > 256 * 1024) logFile.delete();
-            try (FileOutputStream out = openFileOutput("tekhyat-diagnostics.log", MODE_APPEND)) {
-                out.write((entry + "\n").getBytes(StandardCharsets.UTF_8));
-                out.flush();
-            }
-        } catch (IOException error) {
-            Log.w(TAG, "Could not persist diagnostic event", error);
-        }
         Log.println("JS".equals(source) || source.startsWith("JS ") || "HTTP".equals(source)
                 ? Log.WARN : Log.INFO, TAG, entry);
-    }
-
-    @androidx.annotation.RequiresApi(api = Build.VERSION_CODES.R)
-    private void inspectPreviousProcessExit() {
-        try {
-            ActivityManager manager = (ActivityManager) getSystemService(ACTIVITY_SERVICE);
-            if (manager == null) return;
-            List<ApplicationExitInfo> exits = manager.getHistoricalProcessExitReasons(getPackageName(), 0, 5);
-            if (exits == null || exits.isEmpty()) return;
-            ApplicationExitInfo latest = exits.get(0);
-            long timestamp = latest.getTimestamp();
-            android.content.SharedPreferences prefs = getSharedPreferences("tekhyat-diagnostics", MODE_PRIVATE);
-            long seen = prefs.getLong("last_exit_timestamp", 0L);
-            if (timestamp <= seen) return;
-            prefs.edit().putLong("last_exit_timestamp", timestamp).apply();
-
-            int reason = latest.getReason();
-            String detail = "Previous process exit: reason=" + exitReasonName(reason)
-                    + ", status=" + latest.getStatus()
-                    + ", importance=" + latest.getImportance()
-                    + ", process=" + latest.getProcessName()
-                    + ", description=" + latest.getDescription();
-            recordDiagnostic("PROCESS_EXIT", detail);
-            if (reason != ApplicationExitInfo.REASON_EXIT_SELF
-                    && reason != ApplicationExitInfo.REASON_USER_REQUESTED) {
-                prefs.edit().putBoolean("pending_abnormal_exit", true)
-                        .putString("previous_exit_detail", detail).apply();
-            }
-        } catch (RuntimeException error) {
-            recordDiagnostic("EXIT_INFO_ERROR", error.toString());
-        }
-    }
-
-    @androidx.annotation.RequiresApi(api = Build.VERSION_CODES.R)
-    private static String exitReasonName(int reason) {
-        if (reason == ApplicationExitInfo.REASON_LOW_MEMORY) return "LOW_MEMORY";
-        if (reason == ApplicationExitInfo.REASON_CRASH) return "JAVA_CRASH";
-        if (reason == ApplicationExitInfo.REASON_CRASH_NATIVE) return "NATIVE_CRASH";
-        if (reason == ApplicationExitInfo.REASON_ANR) return "ANR";
-        if (reason == ApplicationExitInfo.REASON_INITIALIZATION_FAILURE) return "INITIALIZATION_FAILURE";
-        if (reason == ApplicationExitInfo.REASON_EXCESSIVE_RESOURCE_USAGE) return "EXCESSIVE_RESOURCE_USAGE";
-        if (reason == ApplicationExitInfo.REASON_DEPENDENCY_DIED) return "DEPENDENCY_DIED";
-        if (reason == ApplicationExitInfo.REASON_SIGNALED) return "SIGNALED";
-        if (reason == ApplicationExitInfo.REASON_EXIT_SELF) return "EXIT_SELF";
-        if (reason == ApplicationExitInfo.REASON_USER_REQUESTED) return "USER_REQUESTED";
-        return "OTHER(" + reason + ")";
-    }
-
-    private void showPreviousCrashNotice() {
-        android.content.SharedPreferences prefs = getSharedPreferences("tekhyat-diagnostics", MODE_PRIVATE);
-        boolean pendingJavaCrash = prefs.getBoolean("pending_java_crash", false);
-        boolean pendingExit = prefs.getBoolean("pending_abnormal_exit", false);
-        if (!pendingJavaCrash && !pendingExit) return;
-
-        String detail = prefs.getString("previous_exit_detail", "");
-        String message = pendingJavaCrash
-                ? "تم تسجيل استثناء داخل التطبيق. اضغط «نسخ تقرير الأعطال» لإرسال السبب التقني."
-                : "رصد Android أن العملية السابقة توقفت بشكل غير طبيعي. " + detail;
-        prefs.edit().putBoolean("pending_java_crash", false)
-                .putBoolean("pending_abnormal_exit", false).apply();
-
-        new AlertDialog.Builder(this)
-                .setTitle("تم رصد إغلاق غير طبيعي في المرة السابقة")
-                .setMessage(message)
-                .setPositiveButton("نسخ تقرير الأعطال", (dialog, which) -> copyDiagnosticsToClipboard())
-                .setNegativeButton("متابعة", (dialog, which) -> dialog.dismiss())
-                .setCancelable(false)
-                .show();
-    }
-
-    private String readTextFile(String name) {
-        try (FileInputStream input = openFileInput(name);
-             ByteArrayOutputStream output = new ByteArrayOutputStream()) {
-            byte[] buffer = new byte[4096];
-            int count;
-            while ((count = input.read(buffer)) > 0) output.write(buffer, 0, count);
-            return output.toString("UTF-8");
-        } catch (IOException ignored) {
-            return "";
-        }
     }
 
     private String buildDiagnosticReport() {
@@ -415,18 +338,13 @@ public final class MainActivity extends android.app.Activity {
         report.append('\n');
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             android.content.pm.PackageInfo webViewPackage = WebView.getCurrentWebViewPackage();
+            // Null when no provider is installed.
             if (webViewPackage != null) {
                 report.append("WebView: ").append(webViewPackage.packageName).append(" ")
                         .append(webViewPackage.versionName).append('\n');
             }
         }
-        report.append("\nPersisted Java crash (if any):\n");
-        String crash = readTextFile("tekhyat-crash.txt");
-        report.append(crash.isEmpty() ? "No Java uncaught exception recorded.\n" : crash).append('\n');
-        report.append("\nPersisted event log:\n");
-        String persisted = readTextFile("tekhyat-diagnostics.log");
-        report.append(persisted.isEmpty() ? "No persistent events recorded.\n" : persisted).append('\n');
-        report.append("\nRecent in-memory events:\n");
+        report.append("\nRecent events:\n");
         synchronized (recentDiagnostics) {
             for (String entry : recentDiagnostics) report.append(entry).append('\n');
         }
@@ -455,12 +373,6 @@ public final class MainActivity extends android.app.Activity {
         } catch (ActivityNotFoundException error) {
             Toast.makeText(this, "لا يوجد تطبيق لفتح هذا الرابط", Toast.LENGTH_SHORT).show();
         }
-    }
-
-    @Override
-    public void onTrimMemory(int level) {
-        super.onTrimMemory(level);
-        recordDiagnostic("MEMORY", "Android onTrimMemory level=" + level);
     }
 
     @Override
@@ -535,11 +447,7 @@ public final class MainActivity extends android.app.Activity {
                     byte[] html = readAll(assets.open(clean));
                     String source = new String(html, StandardCharsets.UTF_8);
                     String mobileScript = "<script src=\"../mobile-bridge.js\"></script>\n";
-                    if (!source.contains("</body>")) {
-                        throw new IOException("Game HTML has no closing body tag; cannot initialize Android WebGL bridge safely");
-                    }
-                    // Run after the game canvas exists, but before deferred module scripts execute.
-                    source = source.replace("</body>", mobileScript + "</body>");
+                    source = source.replace("<script type=\"module\" crossorigin", mobileScript + "<script type=\"module\" crossorigin");
                     String csp = "<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'\">";
                     source = source.replace("<head>", "<head>\n" + csp);
                     return new WebResourceResponse("text/html", "UTF-8", 200, "OK", headers(), new ByteArrayInputStream(source.getBytes(StandardCharsets.UTF_8)));
